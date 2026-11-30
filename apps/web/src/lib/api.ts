@@ -7,8 +7,14 @@ import type {
 import type { AppType } from "@shiba/api";
 import type { ErrorCode } from "@shiba/shared";
 
-export const API_URL: string =
-  import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+/** An empty value (CI without a repository variable) also falls back. */
+export function resolveApiUrl(value: string | undefined): string {
+  return value || "http://localhost:8080";
+}
+
+export const API_URL: string = resolveApiUrl(
+  import.meta.env.VITE_API_URL as string | undefined,
+);
 
 export const api = hc<AppType>(API_URL);
 
@@ -56,12 +62,22 @@ export async function unwrap<R extends ClientResponse<unknown>>(
     throw new ApiError(0, "network_error", message);
   }
 
-  if (response.ok) return (await response.json()) as SuccessBody<R>;
+  if (response.ok) {
+    try {
+      return (await response.json()) as SuccessBody<R>;
+    } catch {
+      throw new ApiError(
+        response.status,
+        "internal_error",
+        "Invalid response body",
+      );
+    }
+  }
 
-  const body = (await response.json().catch(() => ({}))) as ErrorBody;
+  const body = (await response.json().catch(() => null)) as ErrorBody | null;
   throw new ApiError(
     response.status,
-    (body.error?.code as ApiErrorCode | undefined) ?? "internal_error",
-    body.error?.message ?? response.statusText,
+    (body?.error?.code as ApiErrorCode | undefined) ?? "internal_error",
+    body?.error?.message ?? response.statusText,
   );
 }
