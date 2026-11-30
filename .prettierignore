@@ -5,3 +5,4 @@ package-lock.json
 .superpowers
 assets-legacy
 apps/api/drizzle
+apps/web/src/routeTree.gen.ts

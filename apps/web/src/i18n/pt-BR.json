@@ -1,0 +1,18 @@
+{
+  "header": {
+    "home": "Início do Shiba Delivery",
+    "myOrders": "Meus pedidos",
+    "panel": "Painel",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Com fome? O Shiba entrega.",
+    "subtitle": "Encontre restaurantes perto de você."
+  },
+  "wakeUp": {
+    "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
+  },
+  "demoNotice": {
+    "message": "Isto é uma demonstração. Não informe dados pessoais reais."
+  }
+}
