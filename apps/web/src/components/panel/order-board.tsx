@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { panelOrdersQuery } from "@/api/queries";
-import { api, unwrap } from "@/lib/api";
+import { ApiError, api, unwrap } from "@/lib/api";
 import { OrderCard } from "./order-card";
 import type { PanelData, PanelOrder } from "./types";
 
@@ -25,6 +25,7 @@ export function OrderBoard({ restaurantId, orders }: Props) {
     });
 
   const advance = useMutation({
+    mutationKey: ["panel-advance"],
     mutationFn: ({ order, next }: Vars) =>
       unwrap(
         api.panel.orders[":id"].status.$patch({
@@ -49,15 +50,21 @@ export function OrderBoard({ restaurantId, orders }: Props) {
             [order.status]: previous.orders[order.status].filter(
               (o) => o.id !== order.id,
             ),
-            [next]: [moved, ...previous.orders[next]],
+            [next]: [...previous.orders[next], moved].sort(
+              (a, b) => a.createdAt.localeCompare(b.createdAt) || a.id - b.id,
+            ),
           },
         });
       }
       return { previous };
     },
-    onError: (_err, _vars, ctx) => {
+    onError: (err, _vars, ctx) => {
       if (ctx?.previous) queryClient.setQueryData(key, ctx.previous);
-      toast.error(t("panel.conflict"));
+      toast.error(
+        err instanceof ApiError && err.status === 409
+          ? t("panel.conflict")
+          : t("panel.updateFailed"),
+      );
     },
     onSettled: (_data, _err, { order }) => {
       setPending(order.id, false);

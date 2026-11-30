@@ -145,6 +145,7 @@
     "now": "agora",
     "minutes": "{{count}} min",
     "conflict": "Este pedido já foi atualizado — atualizando",
-    "empty": "Sem pedidos"
+    "empty": "Sem pedidos",
+    "updateFailed": "Não foi possível atualizar o pedido — tente novamente"
   }
 }

@@ -145,6 +145,7 @@
     "now": "now",
     "minutes": "{{count}} min",
     "conflict": "This order was already updated — refreshing",
-    "empty": "No orders"
+    "empty": "No orders",
+    "updateFailed": "Couldn't update the order — try again"
   }
 }

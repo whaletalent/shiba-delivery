@@ -80,10 +80,28 @@ describe("restaurant panel", () => {
   });
 
   it("moves an order optimistically", async () => {
+    const older = {
+      ...order,
+      id: 5,
+      number: 40,
+      status: "preparing",
+      createdAt: "2026-11-30T11:00:00.000Z",
+    };
+    const newer = {
+      ...order,
+      id: 20,
+      number: 50,
+      status: "preparing",
+      createdAt: "2026-11-30T13:00:00.000Z",
+    };
     server.use(
-      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
-        HttpResponse.json(board()),
-      ),
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () => {
+        const b = board();
+        return HttpResponse.json({
+          ...b,
+          orders: { ...b.orders, preparing: [older, newer] },
+        });
+      }),
       http.patch(`${API_URL}/panel/orders/11/status`, async () => {
         await delay(200);
         return HttpResponse.json({ ...order, status: "preparing" });
@@ -97,13 +115,21 @@ describe("restaurant panel", () => {
       expect(within(column("Preparing")).getByText("#42")).toBeInTheDocument(),
     );
     expect(within(column("Received")).queryByText("#42")).toBeNull();
+    const numbers = within(column("Preparing"))
+      .getAllByText(/^#\d+$/)
+      .map((e) => e.textContent);
+    expect(numbers).toEqual(["#40", "#42", "#50"]);
   });
 
   it("rolls back on conflict", async () => {
+    let gets = 0;
     server.use(
-      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
-        HttpResponse.json(board()),
-      ),
+      http.get(`${API_URL}/panel/restaurants/3/orders`, async () => {
+        gets += 1;
+        // Hold every refetch so only the snapshot restore can bring the card back.
+        if (gets > 1) await delay("infinite");
+        return HttpResponse.json(board());
+      }),
       http.patch(`${API_URL}/panel/orders/11/status`, () =>
         HttpResponse.json(
           { error: { code: "invalid_transition", message: "no" } },
@@ -118,9 +144,30 @@ describe("restaurant panel", () => {
     expect(
       await screen.findByText("This order was already updated — refreshing"),
     ).toBeInTheDocument();
-    await waitFor(() =>
-      expect(within(column("Received")).getByText("#42")).toBeInTheDocument(),
+    await waitFor(() => expect(gets).toBeGreaterThan(1));
+    expect(within(column("Received")).getByText("#42")).toBeInTheDocument();
+    expect(within(column("Preparing")).queryByText("#42")).toBeNull();
+  });
+
+  it("shows a generic toast on other errors", async () => {
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
+        HttpResponse.json(board()),
+      ),
+      http.patch(`${API_URL}/panel/orders/11/status`, () =>
+        HttpResponse.json(
+          { error: { code: "internal_error", message: "boom" } },
+          { status: 500 },
+        ),
+      ),
     );
+    renderPanel();
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Move to Preparing" }),
+    );
+    expect(
+      await screen.findByText("Couldn't update the order — try again"),
+    ).toBeInTheDocument();
   });
 
   it("disables the button while advancing", async () => {

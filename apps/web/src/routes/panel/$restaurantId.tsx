@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { panelOrdersQuery } from "@/api/queries";
@@ -27,7 +27,16 @@ function PanelRestaurantPage() {
   const { t } = useTranslation();
   const { restaurantId } = Route.useParams();
   const id = /^\d+$/.test(restaurantId) ? Number(restaurantId) : 0;
-  const query = useQuery({ ...panelOrdersQuery(id), enabled: id > 0 });
+  const queryClient = useQueryClient();
+  const query = useQuery({
+    ...panelOrdersQuery(id),
+    enabled: id > 0,
+    // Don't let polling overwrite an optimistic move that is still in flight.
+    refetchInterval: () =>
+      queryClient.isMutating({ mutationKey: ["panel-advance"] }) > 0
+        ? false
+        : 5000,
+  });
 
   if (id === 0) return <NotFound />;
   if (query.isPending) return <Skeleton className="h-64 w-full" />;
