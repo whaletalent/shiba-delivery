@@ -5,17 +5,9 @@ import { z } from "zod";
 import type { Db } from "../db/client";
 import { apiError } from "../errors";
 import { createOrder, createReview, getOrder } from "../services/orders";
+import { validationHook } from "./validation";
 
 const uuidSchema = z.uuid();
-
-const validationHook = (
-  result: { success: boolean; error?: { message: string } },
-  c: Parameters<typeof apiError>[0],
-) => {
-  if (!result.success) {
-    return apiError(c, 400, "validation_error", result.error!.message);
-  }
-};
 
 export function orderRoutes(db: Db, now: () => Date) {
   return new Hono()

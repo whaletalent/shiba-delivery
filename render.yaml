@@ -1,0 +1,28 @@
+# Render Blueprint for the API (the web app is on GitHub Pages).
+# In Render: New > Blueprint, pick this repository. Then put the service's
+# address in the GitHub repository variable the web app reads (e.g. API_URL).
+services:
+  - type: web
+    name: shiba-delivery-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    # Secrets are set in the Render dashboard, never committed.
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://whaletalent.github.io
+    # Deploy a commit on main only after its CI checks pass.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - package.json
+        - package-lock.json
+        - tsconfig.base.json
+        - render.yaml

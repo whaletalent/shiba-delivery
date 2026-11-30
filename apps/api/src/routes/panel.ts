@@ -8,19 +8,11 @@ import { orderItems, orders, products, restaurants } from "../db/schema";
 import { apiError } from "../errors";
 import { firstName } from "../services/customer";
 import { parseId } from "./params";
+import { validationHook } from "./validation";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const statusBodySchema = z.object({ status: z.enum(ORDER_STATUSES) });
-
-const validationHook = (
-  result: { success: boolean; error?: { message: string } },
-  c: Parameters<typeof apiError>[0],
-) => {
-  if (!result.success) {
-    return apiError(c, 400, "validation_error", result.error!.message);
-  }
-};
 
 type OrderRow = typeof orders.$inferSelect;
 type PanelItem = { name: string; quantity: number; comment: string | null };
