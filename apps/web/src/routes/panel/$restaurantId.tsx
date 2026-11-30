@@ -1,0 +1,51 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import { panelOrdersQuery } from "@/api/queries";
+import { QueryError } from "@/components/common/query-error";
+import { OrderBoard } from "@/components/panel/order-board";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ApiError } from "@/lib/api";
+
+export const Route = createFileRoute("/panel/$restaurantId")({
+  component: PanelRestaurantPage,
+});
+
+function NotFound() {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-col items-center gap-3 py-10 text-center">
+      <h1 className="text-2xl font-bold">{t("panel.notFound")}</h1>
+      <Link to="/panel" className="text-brand font-medium underline">
+        {t("panel.backToList")}
+      </Link>
+    </div>
+  );
+}
+
+function PanelRestaurantPage() {
+  const { t } = useTranslation();
+  const { restaurantId } = Route.useParams();
+  const id = /^\d+$/.test(restaurantId) ? Number(restaurantId) : 0;
+  const query = useQuery({ ...panelOrdersQuery(id), enabled: id > 0 });
+
+  if (id === 0) return <NotFound />;
+  if (query.isPending) return <Skeleton className="h-64 w-full" />;
+  if (query.isError) {
+    return query.error instanceof ApiError && query.error.status === 404 ? (
+      <NotFound />
+    ) : (
+      <QueryError onRetry={() => void query.refetch()} />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h1 className="text-2xl font-bold">{query.data.restaurant.name}</h1>
+      <p className="bg-muted text-muted-foreground rounded-md px-3 py-2 text-sm">
+        {t("panel.demoNote")}
+      </p>
+      <OrderBoard restaurantId={id} orders={query.data.orders} />
+    </div>
+  );
+}

@@ -134,5 +134,17 @@
     "deliveredAlt": "Pedido entregue",
     "myOrdersEmpty": "Nenhum pedido ainda",
     "startOrdering": "Encontrar um restaurante"
+  },
+  "panel": {
+    "title": "Painel do restaurante",
+    "demoNote": "Painel de demonstração — qualquer pessoa pode mover pedidos.",
+    "pickRestaurant": "Escolha um restaurante para gerenciar os pedidos.",
+    "notFound": "Restaurante não encontrado",
+    "backToList": "Voltar aos painéis",
+    "moveTo": "Mover para {{status}}",
+    "now": "agora",
+    "minutes": "{{count}} min",
+    "conflict": "Este pedido já foi atualizado — atualizando",
+    "empty": "Sem pedidos"
   }
 }

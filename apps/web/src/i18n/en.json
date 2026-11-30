@@ -134,5 +134,17 @@
     "deliveredAlt": "Order delivered",
     "myOrdersEmpty": "No orders yet",
     "startOrdering": "Find a restaurant"
+  },
+  "panel": {
+    "title": "Restaurant panel",
+    "demoNote": "Demo panel — anyone can move orders.",
+    "pickRestaurant": "Choose a restaurant to manage its orders.",
+    "notFound": "Restaurant not found",
+    "backToList": "Back to panels",
+    "moveTo": "Move to {{status}}",
+    "now": "now",
+    "minutes": "{{count}} min",
+    "conflict": "This order was already updated — refreshing",
+    "empty": "No orders"
   }
 }
