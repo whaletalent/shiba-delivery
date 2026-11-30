@@ -143,4 +143,12 @@ describe("catalog", () => {
       expect(body).toMatchObject({ error: { code: "not_found" } });
     }
   });
+
+  it("returns 404 for an out-of-range restaurant id", async () => {
+    for (const id of ["99999999999", "0", "2147483648"]) {
+      const { res, body } = await get(`/restaurants/${id}`);
+      expect(res.status).toBe(404);
+      expect(body).toMatchObject({ error: { code: "not_found" } });
+    }
+  });
 });
