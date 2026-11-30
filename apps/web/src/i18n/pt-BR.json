@@ -147,5 +147,18 @@
     "conflict": "Este pedido já foi atualizado — atualizando",
     "empty": "Sem pedidos",
     "updateFailed": "Não foi possível atualizar o pedido — tente novamente"
+  },
+  "review": {
+    "stars_one": "{{count}} estrela",
+    "stars_other": "{{count}} estrelas",
+    "title": "Avalie seu pedido",
+    "rating": "Nota",
+    "comment": "Comentário (opcional)",
+    "submit": "Enviar avaliação",
+    "submitting": "Enviando…",
+    "ratingRequired": "Escolha uma nota de 1 a 5 estrelas.",
+    "yourReview": "Sua avaliação",
+    "alreadyReviewed": "Você já avaliou este pedido.",
+    "error": "Não foi possível enviar sua avaliação. Tente novamente."
   }
 }

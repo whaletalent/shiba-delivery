@@ -147,5 +147,18 @@
     "conflict": "This order was already updated — refreshing",
     "empty": "No orders",
     "updateFailed": "Couldn't update the order — try again"
+  },
+  "review": {
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "title": "Rate your order",
+    "rating": "Rating",
+    "comment": "Comment (optional)",
+    "submit": "Submit review",
+    "submitting": "Sending…",
+    "ratingRequired": "Choose a rating from 1 to 5 stars.",
+    "yourReview": "Your review",
+    "alreadyReviewed": "You already reviewed this order.",
+    "error": "Could not send your review. Try again."
   }
 }

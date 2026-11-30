@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { orderQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { ReviewForm, YourReview } from "@/components/order/review-form";
 import { OrderDetails } from "@/components/order/order-details";
 import { StatusTimeline } from "@/components/order/status-timeline";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -65,7 +66,12 @@ function OrderPage() {
         statusChangedAt={order.statusChangedAt}
       />
       <OrderDetails order={order} />
-      {/* Task 17 adds the review form here when delivered. */}
+      {order.status === "delivered" &&
+        (order.review ? (
+          <YourReview review={order.review} />
+        ) : (
+          <ReviewForm publicId={publicId} restaurantId={order.restaurant.id} />
+        ))}
     </div>
   );
 }
