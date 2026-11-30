@@ -17,9 +17,9 @@ export function OrderDetails({ order }: { order: OrderView }) {
       </Link>
       <h2 className="sr-only">{t("order.items")}</h2>
       <ul className="flex flex-col gap-2">
-        {order.items.map((item) => (
+        {order.items.map((item, i) => (
           <li
-            key={`${item.productId}-${item.comment ?? ""}`}
+            key={`${i}-${item.productId}`}
             className="flex justify-between gap-3"
           >
             <span className="flex flex-col">

@@ -1,18 +1,9 @@
-import type { OrderStatus } from "@shiba/shared";
+import type { InferResponseType } from "hono/client";
+import type { api } from "@/lib/api";
 
-export type PanelOrder = {
-  id: number;
-  number: number;
-  status: OrderStatus;
-  customerFirstName: string;
-  neighborhood: string;
-  items: { name: string; quantity: number; comment: string | null }[];
-  totalCents: number;
-  createdAt: string;
-  statusChangedAt: string;
-};
+export type PanelData = InferResponseType<
+  (typeof api.panel.restaurants)[":id"]["orders"]["$get"],
+  200
+>;
 
-export type PanelData = {
-  restaurant: { id: number; name: string };
-  orders: Record<OrderStatus, PanelOrder[]>;
-};
+export type PanelOrder = PanelData["orders"][keyof PanelData["orders"]][number];

@@ -4,7 +4,8 @@
     "myOrders": "My orders",
     "panel": "Panel",
     "language": "Language",
-    "cart": "Cart ({{count}} items)"
+    "cart_one": "Cart ({{count}} item)",
+    "cart_other": "Cart ({{count}} items)"
   },
   "home": {
     "title": "Fast and easy food delivery",
@@ -38,11 +39,16 @@
       "cep": "Enter a valid CEP, like 01000-000.",
       "complement": "Complement is too long.",
       "reference": "Reference is too long."
-    }
+    },
+    "description": "Enter the address where your order should be delivered."
   },
   "common": {
     "retry": "Try again",
-    "error": "Something went wrong."
+    "error": "Something went wrong.",
+    "reconnecting": "Connection lost. Reconnecting…",
+    "close": "Close",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide"
   },
   "restaurants": {
     "title": "Restaurants",

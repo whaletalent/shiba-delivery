@@ -4,7 +4,8 @@
     "myOrders": "Meus pedidos",
     "panel": "Painel",
     "language": "Idioma",
-    "cart": "Carrinho ({{count}} itens)"
+    "cart_one": "Carrinho ({{count}} item)",
+    "cart_other": "Carrinho ({{count}} itens)"
   },
   "home": {
     "title": "Delivery de comida rápido e fácil",
@@ -38,11 +39,16 @@
       "cep": "Informe um CEP válido, como 01000-000.",
       "complement": "Complemento muito longo.",
       "reference": "Referência muito longa."
-    }
+    },
+    "description": "Informe o endereço onde o pedido deve ser entregue."
   },
   "common": {
     "retry": "Tentar novamente",
-    "error": "Algo deu errado."
+    "error": "Algo deu errado.",
+    "reconnecting": "Conexão perdida. Reconectando…",
+    "close": "Fechar",
+    "previousSlide": "Slide anterior",
+    "nextSlide": "Próximo slide"
   },
   "restaurants": {
     "title": "Restaurantes",

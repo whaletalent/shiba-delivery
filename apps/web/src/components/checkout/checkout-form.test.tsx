@@ -146,6 +146,47 @@ describe("checkout", () => {
     expect(useCartStore.getState().items).toHaveLength(1);
   });
 
+  it("validates name and phone and clears errors as they are fixed", async () => {
+    const user = userEvent.setup();
+    let calls = 0;
+    server.use(
+      http.post(`${API_URL}/orders`, () => {
+        calls += 1;
+        return HttpResponse.json({ publicId: "abc123" }, { status: 201 });
+      }),
+    );
+    renderAt("/checkout");
+
+    await user.type(await screen.findByLabelText("Name"), "M");
+    await user.type(screen.getByLabelText("Phone"), "1198");
+    await user.click(screen.getByRole("button", { name: "Place order" }));
+
+    expect(await screen.findByText("Enter your name.")).toBeVisible();
+    expect(
+      screen.getByText("Enter a valid phone, like (11) 91234-5678."),
+    ).toBeVisible();
+    expect(screen.getByLabelText("Name")).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+
+    await user.type(screen.getByLabelText("Name"), "aria");
+    await waitFor(() =>
+      expect(screen.queryByText("Enter your name.")).not.toBeInTheDocument(),
+    );
+    expect(
+      screen.getByText("Enter a valid phone, like (11) 91234-5678."),
+    ).toBeVisible();
+
+    await user.type(screen.getByLabelText("Phone"), "7654321");
+    await waitFor(() =>
+      expect(
+        screen.queryByText("Enter a valid phone, like (11) 91234-5678."),
+      ).not.toBeInTheDocument(),
+    );
+    expect(calls).toBe(0);
+  });
+
   it("redirects when the cart is empty", async () => {
     useCartStore.setState({ restaurant: null, items: [] });
     const router = renderAt("/checkout");

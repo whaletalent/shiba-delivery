@@ -29,6 +29,15 @@ jobs:
       - run: npm ci
       - id: pages
         uses: actions/configure-pages@v6
+      # Without it the build silently points the site at http://localhost:8080.
+      - name: Require the API_URL repository variable
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "::error::API_URL repository variable is not set"
+            exit 1
+          fi
       - run: npm run build -w @shiba/web
         env:
           # "/<project>" on the default github.io URL, empty on a custom domain.

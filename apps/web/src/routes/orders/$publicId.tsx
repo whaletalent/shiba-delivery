@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { orderQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { Reconnecting } from "@/components/common/reconnecting";
 import { ReviewForm, YourReview } from "@/components/order/review-form";
 import { OrderDetails } from "@/components/order/order-details";
 import { StatusTimeline } from "@/components/order/status-timeline";
@@ -11,8 +12,25 @@ import { ApiError } from "@/lib/api";
 import { imageUrl } from "@/lib/image";
 
 export const Route = createFileRoute("/orders/$publicId")({
+  // Errors stay in the query cache; the page shows them through useQuery.
+  loader: ({ context: { queryClient }, params }) =>
+    queryClient.ensureQueryData(orderQuery(params.publicId)).then(
+      () => undefined,
+      () => undefined,
+    ),
+  pendingComponent: OrderSkeleton,
   component: OrderPage,
 });
+
+function OrderSkeleton() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Skeleton className="h-8 w-1/2" />
+      <Skeleton className="h-40 w-full" />
+      <Skeleton className="h-32 w-full" />
+    </div>
+  );
+}
 
 function NotFound() {
   const { t } = useTranslation();
@@ -31,16 +49,8 @@ function OrderPage() {
   const { publicId } = Route.useParams();
   const query = useQuery(orderQuery(publicId));
 
-  if (query.isPending) {
-    return (
-      <div className="flex flex-col gap-4">
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-32 w-full" />
-      </div>
-    );
-  }
-  if (query.isError) {
+  if (query.isPending) return <OrderSkeleton />;
+  if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
     ) : (
@@ -51,6 +61,7 @@ function OrderPage() {
   const order = query.data;
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6">
+      {query.isError && <Reconnecting />}
       <h1 className="text-2xl font-bold">
         {t("order.title", { number: order.number })}
       </h1>

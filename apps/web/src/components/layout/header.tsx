@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart } from "lucide-react";
+import { ClipboardList, ShoppingCart, Store } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { Button } from "@/components/ui/button";
@@ -30,19 +30,24 @@ export function Header() {
           />
         </Link>
         <nav className="ml-auto flex items-center gap-1 text-sm font-medium sm:gap-3">
+          {/* Icons on small screens, text from sm up; the text stays the accessible name. */}
           <Link
             to="/orders"
-            className="hover:text-brand px-2 py-1"
+            className="hover:text-brand flex items-center px-2 py-1"
             activeProps={{ className: "text-brand" }}
           >
-            {t("header.myOrders")}
+            <ClipboardList aria-hidden className="size-5 sm:hidden" />
+            <span className="sr-only sm:not-sr-only">
+              {t("header.myOrders")}
+            </span>
           </Link>
           <Link
             to="/panel"
-            className="hover:text-brand px-2 py-1"
+            className="hover:text-brand flex items-center px-2 py-1"
             activeProps={{ className: "text-brand" }}
           >
-            {t("header.panel")}
+            <Store aria-hidden className="size-5 sm:hidden" />
+            <span className="sr-only sm:not-sr-only">{t("header.panel")}</span>
           </Link>
           <div
             role="group"

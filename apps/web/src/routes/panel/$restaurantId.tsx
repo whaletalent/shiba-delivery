@@ -3,13 +3,28 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { panelOrdersQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { Reconnecting } from "@/components/common/reconnecting";
 import { OrderBoard } from "@/components/panel/order-board";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
+import { parseRouteId } from "@/lib/route-id";
 
 export const Route = createFileRoute("/panel/$restaurantId")({
+  loader: async ({ context: { queryClient }, params }) => {
+    const id = parseRouteId(params.restaurantId);
+    if (id === 0) return;
+    // Errors stay in the query cache; the page shows them through useQuery.
+    await queryClient
+      .ensureQueryData(panelOrdersQuery(id))
+      .catch(() => undefined);
+  },
+  pendingComponent: PanelSkeleton,
   component: PanelRestaurantPage,
 });
+
+function PanelSkeleton() {
+  return <Skeleton className="h-64 w-full" />;
+}
 
 function NotFound() {
   const { t } = useTranslation();
@@ -26,7 +41,7 @@ function NotFound() {
 function PanelRestaurantPage() {
   const { t } = useTranslation();
   const { restaurantId } = Route.useParams();
-  const id = /^\d+$/.test(restaurantId) ? Number(restaurantId) : 0;
+  const id = parseRouteId(restaurantId);
   const queryClient = useQueryClient();
   const query = useQuery({
     ...panelOrdersQuery(id),
@@ -39,8 +54,8 @@ function PanelRestaurantPage() {
   });
 
   if (id === 0) return <NotFound />;
-  if (query.isPending) return <Skeleton className="h-64 w-full" />;
-  if (query.isError) {
+  if (query.isPending) return <PanelSkeleton />;
+  if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
     ) : (
@@ -50,6 +65,7 @@ function PanelRestaurantPage() {
 
   return (
     <div className="flex flex-col gap-4">
+      {query.isError && <Reconnecting />}
       <h1 className="text-2xl font-bold">{query.data.restaurant.name}</h1>
       <p className="bg-muted text-muted-foreground rounded-md px-3 py-2 text-sm">
         {t("panel.demoNote")}

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useForm } from "@tanstack/react-form";
+import { revalidateLogic, useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { reviewInputSchema, type ReviewInput } from "@shiba/shared";
@@ -42,7 +41,6 @@ export function ReviewForm({
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [ratingMissing, setRatingMissing] = useState(false);
 
   const submit = useMutation({
     mutationFn: (body: ReviewInput) =>
@@ -68,16 +66,15 @@ export function ReviewForm({
   });
 
   const form = useForm({
-    defaultValues: { rating: 0, comment: "" },
+    defaultValues: { rating: 0, comment: "" } as ReviewInput,
+    validationLogic: revalidateLogic({
+      mode: "submit",
+      modeAfterSubmission: "change",
+    }),
+    validators: { onDynamic: reviewInputSchema },
     onSubmit: ({ value }) => {
-      const comment = value.comment.trim();
-      const parsed = reviewInputSchema.safeParse({
-        rating: value.rating,
-        ...(comment && { comment }),
-      });
-      setRatingMissing(!parsed.success && value.rating < 1);
-      if (!parsed.success) return;
-      submit.mutate(parsed.data);
+      const comment = value.comment?.trim();
+      submit.mutate({ rating: value.rating, ...(comment && { comment }) });
     },
   });
 
@@ -96,58 +93,60 @@ export function ReviewForm({
     >
       <h2 className="text-lg font-bold">{t("review.title")}</h2>
       <form.Field name="rating">
-        {(field) => (
-          <fieldset
-            className="flex flex-col gap-2"
-            aria-describedby={ratingMissing ? "review-rating-error" : undefined}
-          >
-            <legend
-              className="mb-1 text-sm font-medium"
-              id="review-rating-label"
+        {(field) => {
+          const ratingMissing = field.state.meta.errors.length > 0;
+          return (
+            <fieldset
+              className="flex flex-col gap-2"
+              aria-describedby={
+                ratingMissing ? "review-rating-error" : undefined
+              }
             >
-              {t("review.rating")}
-            </legend>
-            <div
-              role="radiogroup"
-              aria-labelledby="review-rating-label"
-              className="flex gap-1"
-            >
-              {[1, 2, 3, 4, 5].map((n) => (
-                <label
-                  key={n}
-                  className={`cursor-pointer text-3xl leading-none has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:ring-[3px] rounded ${
-                    n <= field.state.value
-                      ? "text-brand"
-                      : "text-muted-foreground/40"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="rating"
-                    value={n}
-                    checked={field.state.value === n}
-                    onChange={() => {
-                      field.handleChange(n);
-                      setRatingMissing(false);
-                    }}
-                    aria-label={t("review.stars", { count: n })}
-                    className="sr-only"
-                  />
-                  <span aria-hidden="true">★</span>
-                </label>
-              ))}
-            </div>
-            {ratingMissing && (
-              <p
-                id="review-rating-error"
-                role="alert"
-                className="text-destructive text-sm"
+              <legend
+                className="mb-1 text-sm font-medium"
+                id="review-rating-label"
               >
-                {t("review.ratingRequired")}
-              </p>
-            )}
-          </fieldset>
-        )}
+                {t("review.rating")}
+              </legend>
+              <div
+                role="radiogroup"
+                aria-labelledby="review-rating-label"
+                className="flex gap-1"
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <label
+                    key={n}
+                    className={`cursor-pointer text-3xl leading-none has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:ring-[3px] rounded ${
+                      n <= field.state.value
+                        ? "text-brand"
+                        : "text-muted-foreground/40"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="rating"
+                      value={n}
+                      checked={field.state.value === n}
+                      onChange={() => field.handleChange(n)}
+                      aria-label={t("review.stars", { count: n })}
+                      className="sr-only"
+                    />
+                    <span aria-hidden="true">★</span>
+                  </label>
+                ))}
+              </div>
+              {ratingMissing && (
+                <p
+                  id="review-rating-error"
+                  role="alert"
+                  className="text-destructive text-sm"
+                >
+                  {t("review.ratingRequired")}
+                </p>
+              )}
+            </fieldset>
+          );
+        }}
       </form.Field>
       <form.Field name="comment">
         {(field) => (
@@ -156,7 +155,7 @@ export function ReviewForm({
             <Textarea
               id="review-comment"
               maxLength={500}
-              value={field.state.value}
+              value={field.state.value ?? ""}
               onChange={(e) => field.handleChange(e.target.value)}
             />
           </div>
