@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -12,6 +12,7 @@ import { RestaurantCard } from "@/components/restaurants/restaurant-card";
 import { SearchBox } from "@/components/restaurants/search-box";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({
   city: z.string().optional(),
@@ -55,7 +56,11 @@ function RestaurantsPage() {
 
   const cities = useQuery(citiesQuery());
   const cityName = cities.data?.find((c) => c.key === city)?.city;
-  const restaurants = useQuery(restaurantsQuery({ city, category, q }));
+  // Keep showing the previous list (dimmed) while new filters load.
+  const restaurants = useQuery({
+    ...restaurantsQuery({ city, category, q }),
+    placeholderData: keepPreviousData,
+  });
 
   return (
     <div className="flex flex-col gap-5">
@@ -100,7 +105,14 @@ function RestaurantsPage() {
           </Link>
         </p>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div
+          data-testid="restaurant-list"
+          aria-busy={restaurants.isPlaceholderData || undefined}
+          className={cn(
+            "grid gap-3 transition-opacity sm:grid-cols-2",
+            restaurants.isPlaceholderData && "opacity-60",
+          )}
+        >
           {restaurants.data.map((r) => (
             <RestaurantCard key={r.id} restaurant={r} />
           ))}

@@ -118,6 +118,36 @@ describe("restaurants page", () => {
     );
   });
 
+  it("keeps the current list while a new category loads", async () => {
+    const user = userEvent.setup();
+    let release: () => void = () => {};
+    useApi(async (url) => {
+      if (url.searchParams.get("category") !== "japonesa") {
+        return HttpResponse.json([restaurant(1)]);
+      }
+      await new Promise<void>((r) => (release = r));
+      return HttpResponse.json([restaurant(2)]);
+    });
+    renderAt("/restaurants?city=sao%20paulo");
+
+    expect(await screen.findByText("Resto 1")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Japonesa" }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId("restaurant-list")).toHaveAttribute(
+        "aria-busy",
+        "true",
+      ),
+    );
+    expect(screen.getByText("Resto 1")).toBeInTheDocument();
+
+    release();
+    expect(await screen.findByText("Resto 2")).toBeInTheDocument();
+    expect(screen.getByTestId("restaurant-list")).not.toHaveAttribute(
+      "aria-busy",
+    );
+  });
+
   it("debounces search into q", async () => {
     const user = userEvent.setup();
     useApi(() => HttpResponse.json([restaurant(1)]));
