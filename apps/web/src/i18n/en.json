@@ -3,7 +3,8 @@
     "home": "Shiba Delivery home",
     "myOrders": "My orders",
     "panel": "Panel",
-    "language": "Language"
+    "language": "Language",
+    "cart": "Cart ({{count}} items)"
   },
   "home": {
     "title": "Fast and easy food delivery",
@@ -53,5 +54,44 @@
     "new": "New",
     "freeDelivery": "Free delivery",
     "empty": "No restaurants found. Try another city:"
+  },
+  "cart": {
+    "title": "Your cart",
+    "description": "Review the items in your cart.",
+    "empty": "Your cart is empty.",
+    "remove": "Remove {{name}}",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "checkout": "Checkout"
+  },
+  "restaurant": {
+    "notFound": "Restaurant not found",
+    "backToList": "Back to restaurants",
+    "closedNotice": "This restaurant is closed right now. Ordering is unavailable.",
+    "deliveryFee": "Delivery fee",
+    "menu": "Menu",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "add": "Add",
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+  },
+  "product": {
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "comment": "Comment (optional)",
+    "commentPlaceholder": "E.g. no onions",
+    "addFor": "Add · {{price}}",
+    "errors": {
+      "quantity": "Quantity must be between 1 and 30.",
+      "comment": "Comment must be at most 140 characters."
+    },
+    "added": "Added to cart",
+    "replaceTitle": "Start a new cart?",
+    "replaceBody": "Your cart has items from {{name}}. Start a new cart?",
+    "replaceConfirm": "Start new cart",
+    "cancel": "Cancel",
+    "description": "Choose quantity and add a comment."
   }
 }

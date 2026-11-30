@@ -3,7 +3,8 @@
     "home": "Início do Shiba Delivery",
     "myOrders": "Meus pedidos",
     "panel": "Painel",
-    "language": "Idioma"
+    "language": "Idioma",
+    "cart": "Carrinho ({{count}} itens)"
   },
   "home": {
     "title": "Delivery de comida rápido e fácil",
@@ -53,5 +54,44 @@
     "new": "Novo",
     "freeDelivery": "Entrega grátis",
     "empty": "Nenhum restaurante encontrado. Tente outra cidade:"
+  },
+  "cart": {
+    "title": "Seu carrinho",
+    "description": "Revise os itens do seu carrinho.",
+    "empty": "Seu carrinho está vazio.",
+    "remove": "Remover {{name}}",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Taxa de entrega",
+    "total": "Total",
+    "checkout": "Finalizar pedido"
+  },
+  "restaurant": {
+    "notFound": "Restaurante não encontrado",
+    "backToList": "Voltar aos restaurantes",
+    "closedNotice": "Este restaurante está fechado agora. Não é possível pedir.",
+    "deliveryFee": "Taxa de entrega",
+    "menu": "Cardápio",
+    "reviews": "Avaliações",
+    "noReviews": "Ainda não há avaliações.",
+    "add": "Adicionar",
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+  },
+  "product": {
+    "quantity": "Quantidade",
+    "increase": "Aumentar quantidade",
+    "decrease": "Diminuir quantidade",
+    "comment": "Observação (opcional)",
+    "commentPlaceholder": "Ex.: sem cebola",
+    "addFor": "Adicionar · {{price}}",
+    "errors": {
+      "quantity": "A quantidade deve ser entre 1 e 30.",
+      "comment": "A observação deve ter no máximo 140 caracteres."
+    },
+    "added": "Adicionado ao carrinho",
+    "replaceTitle": "Começar um novo carrinho?",
+    "replaceBody": "Seu carrinho tem itens de {{name}}. Começar um novo carrinho?",
+    "replaceConfirm": "Novo carrinho",
+    "cancel": "Cancelar",
+    "description": "Escolha a quantidade e adicione uma observação."
   }
 }

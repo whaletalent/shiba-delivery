@@ -1,15 +1,23 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ShoppingCart } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { CartSheet } from "@/components/cart/cart-sheet";
 import { Button } from "@/components/ui/button";
 import { LANGUAGES, type Language } from "@/i18n";
 import { imageUrl } from "@/lib/image";
 import { cn } from "@/lib/utils";
+import { useCartStore } from "@/stores/cart";
 
 const LANGUAGE_LABELS: Record<Language, string> = { en: "EN", "pt-BR": "PT" };
 
 export function Header() {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage;
+  const [cartOpen, setCartOpen] = useState(false);
+  const count = useCartStore((s) =>
+    s.items.reduce((n, i) => n + i.quantity, 0),
+  );
 
   return (
     <header className="border-b bg-white">
@@ -59,7 +67,26 @@ export function Header() {
               </Button>
             ))}
           </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="relative"
+            aria-label={t("header.cart", { count })}
+            onClick={() => setCartOpen(true)}
+          >
+            <ShoppingCart className="size-5" />
+            {count > 0 && (
+              <span
+                aria-hidden
+                className="bg-brand absolute -top-0.5 -right-0.5 flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
+              >
+                {count}
+              </span>
+            )}
+          </Button>
         </nav>
+        <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
       </div>
     </header>
   );
