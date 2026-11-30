@@ -1,6 +1,6 @@
 # Shiba Delivery modernization — design
 
-Date: 2026-11-30 · Status: draft for approval (builder check done)
+Date: 2026-11-30 · Status: approved (database: Neon)
 
 ## Intent
 
