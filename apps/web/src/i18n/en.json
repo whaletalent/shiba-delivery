@@ -39,7 +39,8 @@
       "cep": "Enter a valid CEP, like 01000-000.",
       "complement": "Complement is too long.",
       "reference": "Reference is too long."
-    }
+    },
+    "description": "Enter the address where your order should be delivered."
   },
   "common": {
     "retry": "Try again",

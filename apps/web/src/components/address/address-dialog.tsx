@@ -4,6 +4,7 @@ import { AddressForm } from "@/components/address/address-form";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -21,6 +22,9 @@ export function AddressDialog({ open, onOpenChange, onSaved }: Props) {
       <DialogContent className="max-h-dvh overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t("address.title")}</DialogTitle>
+          <DialogDescription className="sr-only">
+            {t("address.description")}
+          </DialogDescription>
         </DialogHeader>
         <AddressForm
           onSaved={(address) => {

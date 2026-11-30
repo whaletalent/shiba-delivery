@@ -39,7 +39,8 @@
       "cep": "Informe um CEP válido, como 01000-000.",
       "complement": "Complemento muito longo.",
       "reference": "Referência muito longa."
-    }
+    },
+    "description": "Informe o endereço onde o pedido deve ser entregue."
   },
   "common": {
     "retry": "Tentar novamente",

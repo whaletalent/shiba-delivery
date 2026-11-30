@@ -2,6 +2,7 @@ import { type OrderStatus, nextStatus } from "@shiba/shared";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/format";
+import { useNow } from "@/lib/use-now";
 import type { PanelOrder } from "./types";
 
 type Props = {
@@ -13,11 +14,11 @@ type Props = {
 export function OrderCard({ order, pending, onAdvance }: Props) {
   const { t, i18n } = useTranslation();
   const next = nextStatus(order.status);
+  // Polls often return identical data, so tick on our own to keep this fresh.
+  const now = useNow(30_000);
   const minutes = Math.max(
     0,
-    Math.floor(
-      (Date.now() - new Date(order.statusChangedAt).getTime()) / 60000,
-    ),
+    Math.floor((now - new Date(order.statusChangedAt).getTime()) / 60000),
   );
 
   return (

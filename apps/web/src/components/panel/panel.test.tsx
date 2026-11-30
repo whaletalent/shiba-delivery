@@ -7,7 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { delay, http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { routeTree } from "@/routeTree.gen";
 import { server, API_URL } from "@/test/msw";
@@ -35,6 +35,9 @@ const board = (o = order, status = "received") => ({
 
 beforeEach(async () => {
   await i18n.changeLanguage("en");
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 function renderPanel() {
@@ -77,6 +80,20 @@ describe("restaurant panel", () => {
     expect(
       within(received).getByRole("button", { name: "Move to Preparing" }),
     ).toBeInTheDocument();
+  });
+
+  it("advances the relative time between identical polls", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const changed = new Date().toISOString();
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
+        HttpResponse.json(board({ ...order, statusChangedAt: changed })),
+      ),
+    );
+    renderPanel();
+    expect(await screen.findByText("now")).toBeInTheDocument();
+    await vi.advanceTimersByTimeAsync(2 * 60_000 + 1000);
+    expect(await screen.findByText("2 min")).toBeInTheDocument();
   });
 
   it("moves an order optimistically", async () => {
