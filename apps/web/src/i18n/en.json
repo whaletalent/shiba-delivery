@@ -114,5 +114,25 @@
       "network_error": "Could not reach the server. Check your connection and try again.",
       "generic": "Could not place your order. Please try again."
     }
+  },
+  "order": {
+    "title": "Order #{{number}}",
+    "notFound": "Order not found",
+    "backHome": "Back to home",
+    "status": {
+      "received": "Received",
+      "preparing": "Preparing",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered"
+    },
+    "progress": "Order progress",
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "deliveryTo": "Delivery to {{neighborhood}}, {{city}}",
+    "deliveredAlt": "Order delivered",
+    "myOrdersEmpty": "No orders yet",
+    "startOrdering": "Find a restaurant"
   }
 }

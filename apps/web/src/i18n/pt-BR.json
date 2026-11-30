@@ -114,5 +114,25 @@
       "network_error": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
       "generic": "Não foi possível fazer seu pedido. Tente novamente."
     }
+  },
+  "order": {
+    "title": "Pedido #{{number}}",
+    "notFound": "Pedido não encontrado",
+    "backHome": "Voltar ao início",
+    "status": {
+      "received": "Recebido",
+      "preparing": "Preparando",
+      "out_for_delivery": "Saiu para entrega",
+      "delivered": "Entregue"
+    },
+    "progress": "Andamento do pedido",
+    "items": "Itens",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Taxa de entrega",
+    "total": "Total",
+    "deliveryTo": "Entrega em {{neighborhood}}, {{city}}",
+    "deliveredAlt": "Pedido entregue",
+    "myOrdersEmpty": "Nenhum pedido ainda",
+    "startOrdering": "Encontrar um restaurante"
   }
 }
