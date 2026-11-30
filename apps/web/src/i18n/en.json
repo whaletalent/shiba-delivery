@@ -3,16 +3,136 @@
     "home": "Shiba Delivery home",
     "myOrders": "My orders",
     "panel": "Panel",
-    "language": "Language"
+    "language": "Language",
+    "cart": "Cart ({{count}} items)"
   },
   "home": {
-    "title": "Hungry? Shiba delivers.",
-    "subtitle": "Find restaurants near you."
+    "title": "Fast and easy food delivery",
+    "subtitle": "From the best restaurants, straight to your door!",
+    "tagline": "Discover our restaurants",
+    "cta": "Find restaurants"
   },
   "wakeUp": {
     "message": "Waking up the demo server… (free hosting, up to a minute)"
   },
   "demoNotice": {
     "message": "This is a demo. Do not enter real personal data."
+  },
+  "address": {
+    "title": "Where should we deliver?",
+    "city": "City",
+    "cityPlaceholder": "Select a city",
+    "citiesError": "Could not load cities.",
+    "neighborhood": "Neighborhood",
+    "street": "Street",
+    "number": "Number",
+    "cep": "ZIP code (CEP)",
+    "complement": "Complement",
+    "reference": "Reference",
+    "optional": "optional",
+    "save": "Save address",
+    "errors": {
+      "neighborhood": "Enter the neighborhood.",
+      "street": "Enter the street.",
+      "number": "Enter the number.",
+      "cep": "Enter a valid CEP, like 01000-000.",
+      "complement": "Complement is too long.",
+      "reference": "Reference is too long."
+    }
+  },
+  "common": {
+    "retry": "Try again",
+    "error": "Something went wrong."
+  },
+  "restaurants": {
+    "title": "Restaurants",
+    "titleIn": "Restaurants in {{city}}",
+    "change": "Change",
+    "searchPlaceholder": "Search restaurants",
+    "categories": "Categories",
+    "closed": "Closed",
+    "new": "New",
+    "freeDelivery": "Free delivery",
+    "empty": "No restaurants found. Try another city:"
+  },
+  "cart": {
+    "title": "Your cart",
+    "description": "Review the items in your cart.",
+    "empty": "Your cart is empty.",
+    "remove": "Remove {{name}}",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "checkout": "Checkout"
+  },
+  "restaurant": {
+    "notFound": "Restaurant not found",
+    "backToList": "Back to restaurants",
+    "closedNotice": "This restaurant is closed right now. Ordering is unavailable.",
+    "deliveryFee": "Delivery fee",
+    "menu": "Menu",
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "add": "Add",
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+  },
+  "product": {
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "comment": "Comment (optional)",
+    "commentPlaceholder": "E.g. no onions",
+    "addFor": "Add · {{price}}",
+    "errors": {
+      "quantity": "Quantity must be between 1 and 30.",
+      "comment": "Comment must be at most 140 characters."
+    },
+    "added": "Added to cart",
+    "replaceTitle": "Start a new cart?",
+    "replaceBody": "Your cart has items from {{name}}. Start a new cart?",
+    "replaceConfirm": "Start new cart",
+    "cancel": "Cancel",
+    "description": "Choose quantity and add a comment."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "name": "Name",
+    "phone": "Phone",
+    "phonePlaceholder": "(00) 00000-0000",
+    "deliverTo": "Deliver to",
+    "edit": "Edit",
+    "addAddress": "Add a delivery address",
+    "placeOrder": "Place order",
+    "placing": "Placing order…",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Enter a valid phone, like (11) 91234-5678.",
+      "restaurant_closed": "This restaurant is closed right now. Try again later.",
+      "product_not_in_restaurant": "Some items are no longer available at this restaurant. Please review your cart.",
+      "rate_limited": "Too many attempts. Wait a moment and try again.",
+      "validation_error": "Some details are invalid. Check your information and try again.",
+      "network_error": "Could not reach the server. Check your connection and try again.",
+      "generic": "Could not place your order. Please try again."
+    }
+  },
+  "order": {
+    "title": "Order #{{number}}",
+    "notFound": "Order not found",
+    "backHome": "Back to home",
+    "status": {
+      "received": "Received",
+      "preparing": "Preparing",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered"
+    },
+    "progress": "Order progress",
+    "items": "Items",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "deliveryTo": "Delivery to {{neighborhood}}, {{city}}",
+    "deliveredAlt": "Order delivered",
+    "myOrdersEmpty": "No orders yet",
+    "startOrdering": "Find a restaurant"
   }
 }

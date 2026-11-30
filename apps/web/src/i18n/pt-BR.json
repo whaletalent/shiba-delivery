@@ -3,16 +3,136 @@
     "home": "Início do Shiba Delivery",
     "myOrders": "Meus pedidos",
     "panel": "Painel",
-    "language": "Idioma"
+    "language": "Idioma",
+    "cart": "Carrinho ({{count}} itens)"
   },
   "home": {
-    "title": "Com fome? O Shiba entrega.",
-    "subtitle": "Encontre restaurantes perto de você."
+    "title": "Delivery de comida rápido e fácil",
+    "subtitle": "Dos melhores restaurantes, direto para a sua casa!",
+    "tagline": "Conheça nossos restaurantes",
+    "cta": "Encontrar restaurantes"
   },
   "wakeUp": {
     "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
   },
   "demoNotice": {
     "message": "Isto é uma demonstração. Não informe dados pessoais reais."
+  },
+  "address": {
+    "title": "Onde devemos entregar?",
+    "city": "Cidade",
+    "cityPlaceholder": "Selecione uma cidade",
+    "citiesError": "Não foi possível carregar as cidades.",
+    "neighborhood": "Bairro",
+    "street": "Rua",
+    "number": "Número",
+    "cep": "CEP",
+    "complement": "Complemento",
+    "reference": "Referência",
+    "optional": "opcional",
+    "save": "Salvar endereço",
+    "errors": {
+      "neighborhood": "Informe o bairro.",
+      "street": "Informe a rua.",
+      "number": "Informe o número.",
+      "cep": "Informe um CEP válido, como 01000-000.",
+      "complement": "Complemento muito longo.",
+      "reference": "Referência muito longa."
+    }
+  },
+  "common": {
+    "retry": "Tentar novamente",
+    "error": "Algo deu errado."
+  },
+  "restaurants": {
+    "title": "Restaurantes",
+    "titleIn": "Restaurantes em {{city}}",
+    "change": "Alterar",
+    "searchPlaceholder": "Buscar restaurantes",
+    "categories": "Categorias",
+    "closed": "Fechado",
+    "new": "Novo",
+    "freeDelivery": "Entrega grátis",
+    "empty": "Nenhum restaurante encontrado. Tente outra cidade:"
+  },
+  "cart": {
+    "title": "Seu carrinho",
+    "description": "Revise os itens do seu carrinho.",
+    "empty": "Seu carrinho está vazio.",
+    "remove": "Remover {{name}}",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Taxa de entrega",
+    "total": "Total",
+    "checkout": "Finalizar pedido"
+  },
+  "restaurant": {
+    "notFound": "Restaurante não encontrado",
+    "backToList": "Voltar aos restaurantes",
+    "closedNotice": "Este restaurante está fechado agora. Não é possível pedir.",
+    "deliveryFee": "Taxa de entrega",
+    "menu": "Cardápio",
+    "reviews": "Avaliações",
+    "noReviews": "Ainda não há avaliações.",
+    "add": "Adicionar",
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+  },
+  "product": {
+    "quantity": "Quantidade",
+    "increase": "Aumentar quantidade",
+    "decrease": "Diminuir quantidade",
+    "comment": "Observação (opcional)",
+    "commentPlaceholder": "Ex.: sem cebola",
+    "addFor": "Adicionar · {{price}}",
+    "errors": {
+      "quantity": "A quantidade deve ser entre 1 e 30.",
+      "comment": "A observação deve ter no máximo 140 caracteres."
+    },
+    "added": "Adicionado ao carrinho",
+    "replaceTitle": "Começar um novo carrinho?",
+    "replaceBody": "Seu carrinho tem itens de {{name}}. Começar um novo carrinho?",
+    "replaceConfirm": "Novo carrinho",
+    "cancel": "Cancelar",
+    "description": "Escolha a quantidade e adicione uma observação."
+  },
+  "checkout": {
+    "title": "Finalizar pedido",
+    "name": "Nome",
+    "phone": "Telefone",
+    "phonePlaceholder": "(00) 00000-0000",
+    "deliverTo": "Entregar em",
+    "edit": "Editar",
+    "addAddress": "Adicione um endereço de entrega",
+    "placeOrder": "Fazer pedido",
+    "placing": "Enviando pedido…",
+    "errors": {
+      "name": "Informe seu nome.",
+      "phone": "Informe um telefone válido, como (11) 91234-5678.",
+      "restaurant_closed": "Este restaurante está fechado agora. Tente novamente mais tarde.",
+      "product_not_in_restaurant": "Alguns itens não estão mais disponíveis neste restaurante. Revise seu carrinho.",
+      "rate_limited": "Muitas tentativas. Aguarde um momento e tente novamente.",
+      "validation_error": "Alguns dados são inválidos. Confira as informações e tente novamente.",
+      "network_error": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
+      "generic": "Não foi possível fazer seu pedido. Tente novamente."
+    }
+  },
+  "order": {
+    "title": "Pedido #{{number}}",
+    "notFound": "Pedido não encontrado",
+    "backHome": "Voltar ao início",
+    "status": {
+      "received": "Recebido",
+      "preparing": "Preparando",
+      "out_for_delivery": "Saiu para entrega",
+      "delivered": "Entregue"
+    },
+    "progress": "Andamento do pedido",
+    "items": "Itens",
+    "subtotal": "Subtotal",
+    "deliveryFee": "Taxa de entrega",
+    "total": "Total",
+    "deliveryTo": "Entrega em {{neighborhood}}, {{city}}",
+    "deliveredAlt": "Pedido entregue",
+    "myOrdersEmpty": "Nenhum pedido ainda",
+    "startOrdering": "Encontrar um restaurante"
   }
 }
