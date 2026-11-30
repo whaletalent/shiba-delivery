@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as OrdersIndexRouteImport } from './routes/orders/index'
+import { Route as OrdersPublicIdRouteImport } from './routes/orders/$publicId'
 import { Route as PanelIndexRouteImport } from './routes/panel/index'
 import { Route as RestaurantsIndexRouteImport } from './routes/restaurants/index'
 import { Route as RestaurantsRestaurantIdRouteImport } from './routes/restaurants/$restaurantId'
@@ -29,6 +30,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const OrdersIndexRoute = OrdersIndexRouteImport.update({
   id: '/orders/',
   path: '/orders/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersPublicIdRoute = OrdersPublicIdRouteImport.update({
+  id: '/orders/$publicId',
+  path: '/orders/$publicId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PanelIndexRoute = PanelIndexRouteImport.update({
@@ -50,6 +56,7 @@ const RestaurantsRestaurantIdRoute = RestaurantsRestaurantIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/orders/$publicId': typeof OrdersPublicIdRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
   '/orders/': typeof OrdersIndexRoute
   '/panel/': typeof PanelIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/orders/$publicId': typeof OrdersPublicIdRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
   '/orders': typeof OrdersIndexRoute
   '/panel': typeof PanelIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/orders/$publicId': typeof OrdersPublicIdRoute
   '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
   '/orders/': typeof OrdersIndexRoute
   '/panel/': typeof PanelIndexRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/checkout'
+    | '/orders/$publicId'
     | '/restaurants/$restaurantId'
     | '/orders/'
     | '/panel/'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/checkout'
+    | '/orders/$publicId'
     | '/restaurants/$restaurantId'
     | '/orders'
     | '/panel'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/checkout'
+    | '/orders/$publicId'
     | '/restaurants/$restaurantId'
     | '/orders/'
     | '/panel/'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckoutRoute: typeof CheckoutRoute
+  OrdersPublicIdRoute: typeof OrdersPublicIdRoute
   RestaurantsRestaurantIdRoute: typeof RestaurantsRestaurantIdRoute
   OrdersIndexRoute: typeof OrdersIndexRoute
   PanelIndexRoute: typeof PanelIndexRoute
@@ -131,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/orders/$publicId': {
+      id: '/orders/$publicId'
+      path: '/orders/$publicId'
+      fullPath: '/orders/$publicId'
+      preLoaderRoute: typeof OrdersPublicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/panel/': {
       id: '/panel/'
       path: '/panel'
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckoutRoute: CheckoutRoute,
+  OrdersPublicIdRoute: OrdersPublicIdRoute,
   RestaurantsRestaurantIdRoute: RestaurantsRestaurantIdRoute,
   OrdersIndexRoute: OrdersIndexRoute,
   PanelIndexRoute: PanelIndexRoute,

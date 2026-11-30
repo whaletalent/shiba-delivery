@@ -93,5 +93,26 @@
     "replaceConfirm": "Start new cart",
     "cancel": "Cancel",
     "description": "Choose quantity and add a comment."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "name": "Name",
+    "phone": "Phone",
+    "phonePlaceholder": "(00) 00000-0000",
+    "deliverTo": "Deliver to",
+    "edit": "Edit",
+    "addAddress": "Add a delivery address",
+    "placeOrder": "Place order",
+    "placing": "Placing order…",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Enter a valid phone, like (11) 91234-5678.",
+      "restaurant_closed": "This restaurant is closed right now. Try again later.",
+      "product_not_in_restaurant": "Some items are no longer available at this restaurant. Please review your cart.",
+      "rate_limited": "Too many attempts. Wait a moment and try again.",
+      "validation_error": "Some details are invalid. Check your information and try again.",
+      "network_error": "Could not reach the server. Check your connection and try again.",
+      "generic": "Could not place your order. Please try again."
+    }
   }
 }

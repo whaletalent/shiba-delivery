@@ -93,5 +93,26 @@
     "replaceConfirm": "Novo carrinho",
     "cancel": "Cancelar",
     "description": "Escolha a quantidade e adicione uma observação."
+  },
+  "checkout": {
+    "title": "Finalizar pedido",
+    "name": "Nome",
+    "phone": "Telefone",
+    "phonePlaceholder": "(00) 00000-0000",
+    "deliverTo": "Entregar em",
+    "edit": "Editar",
+    "addAddress": "Adicione um endereço de entrega",
+    "placeOrder": "Fazer pedido",
+    "placing": "Enviando pedido…",
+    "errors": {
+      "name": "Informe seu nome.",
+      "phone": "Informe um telefone válido, como (11) 91234-5678.",
+      "restaurant_closed": "Este restaurante está fechado agora. Tente novamente mais tarde.",
+      "product_not_in_restaurant": "Alguns itens não estão mais disponíveis neste restaurante. Revise seu carrinho.",
+      "rate_limited": "Muitas tentativas. Aguarde um momento e tente novamente.",
+      "validation_error": "Alguns dados são inválidos. Confira as informações e tente novamente.",
+      "network_error": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
+      "generic": "Não foi possível fazer seu pedido. Tente novamente."
+    }
   }
 }
