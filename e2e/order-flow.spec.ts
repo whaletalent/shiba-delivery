@@ -14,7 +14,9 @@ async function fillAddress(page: Page, city: string) {
 test("customer orders, restaurant delivers, customer reviews", async ({
   page,
   context,
-}) => {
+}, testInfo) => {
+  // Unique per attempt/run: the in-memory DB survives retries and reused servers.
+  const first = `Ana${testInfo.retry}${Date.now().toString(36).slice(-4)}`;
   await page.goto("/");
   await page.getByRole("button", { name: "Find restaurants" }).click();
   await fillAddress(page, "São Paulo - SP");
@@ -46,7 +48,7 @@ test("customer orders, restaurant delivers, customer reviews", async ({
 
   await page.getByRole("button", { name: "Cart (3 items)" }).click();
   await page.getByRole("link", { name: "Checkout" }).click();
-  await page.getByLabel("Name", { exact: true }).fill("Ana Souza");
+  await page.getByLabel("Name", { exact: true }).fill(`${first} Souza`);
   await page.getByLabel("Phone").fill("11912345678");
   await page.getByRole("button", { name: "Place order" }).click();
 
@@ -57,17 +59,17 @@ test("customer orders, restaurant delivers, customer reviews", async ({
 
   const panel = await context.newPage();
   await panel.goto(`/panel/${restaurantId}`);
-  const card = panel.getByRole("listitem").filter({ hasText: "Ana ·" });
+  const card = panel.getByRole("listitem").filter({ hasText: `${first} ·` });
   await card.getByRole("button", { name: "Move to Preparing" }).click();
   await card.getByRole("button", { name: "Move to Out for delivery" }).click();
   await card.getByRole("button", { name: "Move to Delivered" }).click();
   await expect(
-    panel.getByRole("region", { name: "Delivered" }).getByText("Ana ·"),
+    panel.getByRole("region", { name: "Delivered" }).getByText(`${first} ·`),
   ).toBeVisible();
 
   await expect(current).toContainText("Delivered", { timeout: 10_000 });
 
-  await page.getByRole("radio", { name: "5 stars" }).check({ force: true });
+  await page.getByRole("radio", { name: "5 stars" }).locator("..").click();
   await page.getByLabel("Comment (optional)").fill("Muito bom");
   await page.getByRole("button", { name: "Submit review" }).click();
   await expect(page.getByText("Your review")).toBeVisible();
@@ -75,7 +77,7 @@ test("customer orders, restaurant delivers, customer reviews", async ({
   await page.goto(restaurantUrl);
   const review = page
     .getByRole("listitem")
-    .filter({ has: page.getByText("Ana", { exact: true }) });
+    .filter({ has: page.getByText(first, { exact: true }) });
   await expect(review).toContainText("Muito bom");
   await expect(review.getByRole("img", { name: "5 stars" })).toBeVisible();
 });
