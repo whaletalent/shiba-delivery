@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Stars } from "@/components/common/stars";
 import type { RestaurantDetail } from "@/components/restaurant/types";
 
 export function ReviewsList({
@@ -23,12 +24,7 @@ export function ReviewsList({
                   {date.format(new Date(r.createdAt))}
                 </time>
               </div>
-              <p className="text-brand" role="img" aria-label={`${r.rating}/5`}>
-                {"★".repeat(r.rating)}
-                <span className="text-muted-foreground/40">
-                  {"★".repeat(5 - r.rating)}
-                </span>
-              </p>
+              <Stars value={r.rating} />
               {r.comment && <p className="mt-1 text-sm">{r.comment}</p>}
             </li>
           ))}
