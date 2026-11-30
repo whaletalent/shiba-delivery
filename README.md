@@ -43,7 +43,7 @@ packages/shared/  Zod schemas, order status rules, city keys (@shiba/shared)
 e2e/              Playwright end-to-end tests
 ```
 
-- **Typed API client.** The API exports its `AppType`; the web app builds a Hono RPC client (`hc`) from it, so routes, params and responses are type-checked end to end. The request and response shapes are Zod schemas from `@shiba/shared`, used by the API to validate and by the web app for forms.
+- **Typed API client.** The API exports its `AppType`; the web app builds a Hono RPC client (`hc`) from it, so routes, params and responses are type-checked end to end. Request bodies are Zod schemas from `@shiba/shared`, used by the API to validate and by the web app for forms; response types are inferred from the Hono app, so the web app never redeclares them.
 - **URL as state.** TanStack Router keeps filters such as the search text and cuisine in typed search params, so a filtered list is a shareable link. The route tree is generated and committed.
 - **Server state.** TanStack Query holds API data through a set of query factories. The order page polls until the order is delivered, and the panel polls every 5 seconds, pausing while a move is in flight.
 - **Client state.** Zustand stores, persisted to `localStorage`: the address, the cart and the list of your orders.
@@ -52,7 +52,7 @@ e2e/              Playwright end-to-end tests
 **Data and hosting**
 
 - The web app is a static build on **GitHub Pages**. The API is a Docker image on **Render** (free tier) backed by a **Neon** Postgres database. Locally, the API runs on **PGlite** (Postgres compiled to WebAssembly), so no database needs installing.
-- On start the API runs the Drizzle migrations and seeds nine restaurants across three cities.
+- On start the API runs the Drizzle migrations and seeds nine restaurants across two cities (São Paulo and Rio de Janeiro).
 - **Demo hygiene.** Orders are deleted after 48 hours, write endpoints are rate limited per client, customers appear on reviews and the panel by first name only, and the delivery address is never exposed on the public order link. The footer reminds visitors not to enter real personal data.
 
 ## Tech stack
@@ -76,6 +76,26 @@ npm run dev
 ```
 
 The web app is at <http://localhost:5173> and the API at <http://localhost:8080>. The API keeps data in memory and seeds itself on every start. To keep data between restarts, set `PGLITE_DIR` to a folder; to use Postgres, set `DATABASE_URL`.
+
+## Environment variables
+
+None are needed locally. The defaults below are what `npm run dev` uses.
+
+**API** (`apps/api`, read in `src/env.ts` and `src/db/client.ts`)
+
+| Variable       | Default                                       | Purpose                                                                                  |
+| -------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `DATABASE_URL` | unset (PGlite)                                | Postgres connection string (Neon in production). When unset the API uses PGlite.         |
+| `PGLITE_DIR`   | unset (in memory)                             | Folder where PGlite keeps its data between restarts. Ignored when `DATABASE_URL` is set. |
+| `PORT`         | `8080`                                        | HTTP port.                                                                               |
+| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:4173` | Comma-separated list of web origins allowed to call the API.                             |
+
+**Web** (`apps/web`, read at build time)
+
+| Variable       | Default                 | Purpose                                                                                                                 |
+| -------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL` | `http://localhost:8080` | Base URL of the API. The Pages deploy sets it from the `API_URL` repository variable and fails if that is not set.      |
+| `BASE_PATH`    | `/`                     | Path the site is served from (`/<repo>` on the default github.io URL). The Pages deploy sets it from `configure-pages`. |
 
 ## Scripts
 
