@@ -8,190 +8,190 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as OrdersIndexRouteImport } from './routes/orders/index'
-import { Route as OrdersPublicIdRouteImport } from './routes/orders/$publicId'
-import { Route as PanelIndexRouteImport } from './routes/panel/index'
-import { Route as PanelRestaurantIdRouteImport } from './routes/panel/$restaurantId'
-import { Route as RestaurantsIndexRouteImport } from './routes/restaurants/index'
-import { Route as RestaurantsRestaurantIdRouteImport } from './routes/restaurants/$restaurantId'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as CheckoutRouteImport } from "./routes/checkout";
+import { Route as OrdersIndexRouteImport } from "./routes/orders/index";
+import { Route as OrdersPublicIdRouteImport } from "./routes/orders/$publicId";
+import { Route as PanelIndexRouteImport } from "./routes/panel/index";
+import { Route as PanelRestaurantIdRouteImport } from "./routes/panel/$restaurantId";
+import { Route as RestaurantsIndexRouteImport } from "./routes/restaurants/index";
+import { Route as RestaurantsRestaurantIdRouteImport } from "./routes/restaurants/$restaurantId";
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
+  id: "/checkout",
+  path: "/checkout",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const OrdersIndexRoute = OrdersIndexRouteImport.update({
-  id: '/orders/',
-  path: '/orders/',
+  id: "/orders/",
+  path: "/orders/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const OrdersPublicIdRoute = OrdersPublicIdRouteImport.update({
-  id: '/orders/$publicId',
-  path: '/orders/$publicId',
+  id: "/orders/$publicId",
+  path: "/orders/$publicId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const PanelIndexRoute = PanelIndexRouteImport.update({
-  id: '/panel/',
-  path: '/panel/',
+  id: "/panel/",
+  path: "/panel/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const PanelRestaurantIdRoute = PanelRestaurantIdRouteImport.update({
-  id: '/panel/$restaurantId',
-  path: '/panel/$restaurantId',
+  id: "/panel/$restaurantId",
+  path: "/panel/$restaurantId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const RestaurantsIndexRoute = RestaurantsIndexRouteImport.update({
-  id: '/restaurants/',
-  path: '/restaurants/',
+  id: "/restaurants/",
+  path: "/restaurants/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const RestaurantsRestaurantIdRoute = RestaurantsRestaurantIdRouteImport.update({
-  id: '/restaurants/$restaurantId',
-  path: '/restaurants/$restaurantId',
+  id: "/restaurants/$restaurantId",
+  path: "/restaurants/$restaurantId",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/checkout': typeof CheckoutRoute
-  '/orders/$publicId': typeof OrdersPublicIdRoute
-  '/panel/$restaurantId': typeof PanelRestaurantIdRoute
-  '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
-  '/orders/': typeof OrdersIndexRoute
-  '/panel/': typeof PanelIndexRoute
-  '/restaurants/': typeof RestaurantsIndexRoute
+  "/": typeof IndexRoute;
+  "/checkout": typeof CheckoutRoute;
+  "/orders/$publicId": typeof OrdersPublicIdRoute;
+  "/panel/$restaurantId": typeof PanelRestaurantIdRoute;
+  "/restaurants/$restaurantId": typeof RestaurantsRestaurantIdRoute;
+  "/orders/": typeof OrdersIndexRoute;
+  "/panel/": typeof PanelIndexRoute;
+  "/restaurants/": typeof RestaurantsIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/checkout': typeof CheckoutRoute
-  '/orders/$publicId': typeof OrdersPublicIdRoute
-  '/panel/$restaurantId': typeof PanelRestaurantIdRoute
-  '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
-  '/orders': typeof OrdersIndexRoute
-  '/panel': typeof PanelIndexRoute
-  '/restaurants': typeof RestaurantsIndexRoute
+  "/": typeof IndexRoute;
+  "/checkout": typeof CheckoutRoute;
+  "/orders/$publicId": typeof OrdersPublicIdRoute;
+  "/panel/$restaurantId": typeof PanelRestaurantIdRoute;
+  "/restaurants/$restaurantId": typeof RestaurantsRestaurantIdRoute;
+  "/orders": typeof OrdersIndexRoute;
+  "/panel": typeof PanelIndexRoute;
+  "/restaurants": typeof RestaurantsIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/checkout': typeof CheckoutRoute
-  '/orders/$publicId': typeof OrdersPublicIdRoute
-  '/panel/$restaurantId': typeof PanelRestaurantIdRoute
-  '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
-  '/orders/': typeof OrdersIndexRoute
-  '/panel/': typeof PanelIndexRoute
-  '/restaurants/': typeof RestaurantsIndexRoute
+  __root__: typeof rootRouteImport;
+  "/": typeof IndexRoute;
+  "/checkout": typeof CheckoutRoute;
+  "/orders/$publicId": typeof OrdersPublicIdRoute;
+  "/panel/$restaurantId": typeof PanelRestaurantIdRoute;
+  "/restaurants/$restaurantId": typeof RestaurantsRestaurantIdRoute;
+  "/orders/": typeof OrdersIndexRoute;
+  "/panel/": typeof PanelIndexRoute;
+  "/restaurants/": typeof RestaurantsIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/checkout'
-    | '/orders/$publicId'
-    | '/panel/$restaurantId'
-    | '/restaurants/$restaurantId'
-    | '/orders/'
-    | '/panel/'
-    | '/restaurants/'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/checkout"
+    | "/orders/$publicId"
+    | "/panel/$restaurantId"
+    | "/restaurants/$restaurantId"
+    | "/orders/"
+    | "/panel/"
+    | "/restaurants/";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/checkout'
-    | '/orders/$publicId'
-    | '/panel/$restaurantId'
-    | '/restaurants/$restaurantId'
-    | '/orders'
-    | '/panel'
-    | '/restaurants'
+    | "/"
+    | "/checkout"
+    | "/orders/$publicId"
+    | "/panel/$restaurantId"
+    | "/restaurants/$restaurantId"
+    | "/orders"
+    | "/panel"
+    | "/restaurants";
   id:
-    | '__root__'
-    | '/'
-    | '/checkout'
-    | '/orders/$publicId'
-    | '/panel/$restaurantId'
-    | '/restaurants/$restaurantId'
-    | '/orders/'
-    | '/panel/'
-    | '/restaurants/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/checkout"
+    | "/orders/$publicId"
+    | "/panel/$restaurantId"
+    | "/restaurants/$restaurantId"
+    | "/orders/"
+    | "/panel/"
+    | "/restaurants/";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  CheckoutRoute: typeof CheckoutRoute
-  OrdersPublicIdRoute: typeof OrdersPublicIdRoute
-  PanelRestaurantIdRoute: typeof PanelRestaurantIdRoute
-  RestaurantsRestaurantIdRoute: typeof RestaurantsRestaurantIdRoute
-  OrdersIndexRoute: typeof OrdersIndexRoute
-  PanelIndexRoute: typeof PanelIndexRoute
-  RestaurantsIndexRoute: typeof RestaurantsIndexRoute
+  IndexRoute: typeof IndexRoute;
+  CheckoutRoute: typeof CheckoutRoute;
+  OrdersPublicIdRoute: typeof OrdersPublicIdRoute;
+  PanelRestaurantIdRoute: typeof PanelRestaurantIdRoute;
+  RestaurantsRestaurantIdRoute: typeof RestaurantsRestaurantIdRoute;
+  OrdersIndexRoute: typeof OrdersIndexRoute;
+  PanelIndexRoute: typeof PanelIndexRoute;
+  RestaurantsIndexRoute: typeof RestaurantsIndexRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders/': {
-      id: '/orders/'
-      path: '/orders'
-      fullPath: '/orders/'
-      preLoaderRoute: typeof OrdersIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/orders/$publicId': {
-      id: '/orders/$publicId'
-      path: '/orders/$publicId'
-      fullPath: '/orders/$publicId'
-      preLoaderRoute: typeof OrdersPublicIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/panel/': {
-      id: '/panel/'
-      path: '/panel'
-      fullPath: '/panel/'
-      preLoaderRoute: typeof PanelIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/panel/$restaurantId': {
-      id: '/panel/$restaurantId'
-      path: '/panel/$restaurantId'
-      fullPath: '/panel/$restaurantId'
-      preLoaderRoute: typeof PanelRestaurantIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/restaurants/': {
-      id: '/restaurants/'
-      path: '/restaurants'
-      fullPath: '/restaurants/'
-      preLoaderRoute: typeof RestaurantsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/restaurants/$restaurantId': {
-      id: '/restaurants/$restaurantId'
-      path: '/restaurants/$restaurantId'
-      fullPath: '/restaurants/$restaurantId'
-      preLoaderRoute: typeof RestaurantsRestaurantIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/checkout": {
+      id: "/checkout";
+      path: "/checkout";
+      fullPath: "/checkout";
+      preLoaderRoute: typeof CheckoutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/orders/": {
+      id: "/orders/";
+      path: "/orders";
+      fullPath: "/orders/";
+      preLoaderRoute: typeof OrdersIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/orders/$publicId": {
+      id: "/orders/$publicId";
+      path: "/orders/$publicId";
+      fullPath: "/orders/$publicId";
+      preLoaderRoute: typeof OrdersPublicIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/panel/": {
+      id: "/panel/";
+      path: "/panel";
+      fullPath: "/panel/";
+      preLoaderRoute: typeof PanelIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/panel/$restaurantId": {
+      id: "/panel/$restaurantId";
+      path: "/panel/$restaurantId";
+      fullPath: "/panel/$restaurantId";
+      preLoaderRoute: typeof PanelRestaurantIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/restaurants/": {
+      id: "/restaurants/";
+      path: "/restaurants";
+      fullPath: "/restaurants/";
+      preLoaderRoute: typeof RestaurantsIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/restaurants/$restaurantId": {
+      id: "/restaurants/$restaurantId";
+      path: "/restaurants/$restaurantId";
+      fullPath: "/restaurants/$restaurantId";
+      preLoaderRoute: typeof RestaurantsRestaurantIdRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
@@ -204,7 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrdersIndexRoute: OrdersIndexRoute,
   PanelIndexRoute: PanelIndexRoute,
   RestaurantsIndexRoute: RestaurantsIndexRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();

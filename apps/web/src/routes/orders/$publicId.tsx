@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { orderQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { Reconnecting } from "@/components/common/reconnecting";
 import { ReviewForm, YourReview } from "@/components/order/review-form";
 import { OrderDetails } from "@/components/order/order-details";
 import { StatusTimeline } from "@/components/order/status-timeline";
@@ -40,7 +41,7 @@ function OrderPage() {
       </div>
     );
   }
-  if (query.isError) {
+  if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
     ) : (
@@ -51,6 +52,7 @@ function OrderPage() {
   const order = query.data;
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-6">
+      {query.isError && <Reconnecting />}
       <h1 className="text-2xl font-bold">
         {t("order.title", { number: order.number })}
       </h1>

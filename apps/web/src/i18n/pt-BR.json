@@ -42,7 +42,8 @@
   },
   "common": {
     "retry": "Tentar novamente",
-    "error": "Algo deu errado."
+    "error": "Algo deu errado.",
+    "reconnecting": "Conexão perdida. Reconectando…"
   },
   "restaurants": {
     "title": "Restaurantes",

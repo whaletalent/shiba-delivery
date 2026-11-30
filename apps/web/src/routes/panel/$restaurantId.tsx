@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { panelOrdersQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { Reconnecting } from "@/components/common/reconnecting";
 import { OrderBoard } from "@/components/panel/order-board";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
@@ -40,7 +41,7 @@ function PanelRestaurantPage() {
 
   if (id === 0) return <NotFound />;
   if (query.isPending) return <Skeleton className="h-64 w-full" />;
-  if (query.isError) {
+  if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
     ) : (
@@ -50,6 +51,7 @@ function PanelRestaurantPage() {
 
   return (
     <div className="flex flex-col gap-4">
+      {query.isError && <Reconnecting />}
       <h1 className="text-2xl font-bold">{query.data.restaurant.name}</h1>
       <p className="bg-muted text-muted-foreground rounded-md px-3 py-2 text-sm">
         {t("panel.demoNote")}

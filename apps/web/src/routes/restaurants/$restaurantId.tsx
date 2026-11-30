@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { restaurantQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { Reconnecting } from "@/components/common/reconnecting";
 import { MenuSection } from "@/components/restaurant/menu-section";
 import { ProductDialog } from "@/components/restaurant/product-dialog";
 import { ReviewsList } from "@/components/restaurant/reviews-list";
@@ -49,7 +50,7 @@ function RestaurantPage() {
       </div>
     );
   }
-  if (query.isError) {
+  if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
     ) : (
@@ -64,6 +65,7 @@ function RestaurantPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      {query.isError && <Reconnecting />}
       <img
         src={imageUrl(r.image)}
         alt=""

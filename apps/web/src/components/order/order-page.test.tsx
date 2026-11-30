@@ -113,6 +113,34 @@ describe("order page", () => {
     expect(calls).toBe(after);
   });
 
+  it("keeps showing the order when a poll fails", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let calls = 0;
+    server.use(
+      http.get(`${API_URL}/orders/abc123`, () => {
+        calls += 1;
+        return calls === 1
+          ? HttpResponse.json(baseOrder)
+          : HttpResponse.json(
+              { error: { code: "internal_error", message: "boom" } },
+              { status: 500 },
+            );
+      }),
+    );
+    renderAt("/orders/abc123");
+    await screen.findByRole("heading", { name: "Order #42" });
+    await vi.advanceTimersByTimeAsync(5000);
+    await waitFor(() => expect(calls).toBeGreaterThan(1));
+
+    expect(
+      await screen.findByText("Connection lost. Reconnecting…"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Order #42" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+  });
+
   it("shows not found for an unknown order", async () => {
     server.use(
       http.get(`${API_URL}/orders/nope`, () =>

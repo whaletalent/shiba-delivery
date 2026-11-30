@@ -42,7 +42,8 @@
   },
   "common": {
     "retry": "Try again",
-    "error": "Something went wrong."
+    "error": "Something went wrong.",
+    "reconnecting": "Connection lost. Reconnecting…"
   },
   "restaurants": {
     "title": "Restaurants",
