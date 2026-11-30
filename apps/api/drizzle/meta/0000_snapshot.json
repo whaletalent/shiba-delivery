@@ -40,7 +40,9 @@
         "categories_slug_unique": {
           "name": "categories_slug_unique",
           "nullsNotDistinct": false,
-          "columns": ["slug"]
+          "columns": [
+            "slug"
+          ]
         }
       },
       "policies": {},
@@ -82,8 +84,12 @@
           "name": "menu_sections_restaurant_id_restaurants_id_fk",
           "tableFrom": "menu_sections",
           "tableTo": "restaurants",
-          "columnsFrom": ["restaurant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "restaurant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -141,8 +147,12 @@
           "name": "order_items_order_id_orders_id_fk",
           "tableFrom": "order_items",
           "tableTo": "orders",
-          "columnsFrom": ["order_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -150,8 +160,12 @@
           "name": "order_items_product_id_products_id_fk",
           "tableFrom": "order_items",
           "tableTo": "products",
-          "columnsFrom": ["product_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "product_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -291,8 +305,12 @@
           "name": "orders_restaurant_id_restaurants_id_fk",
           "tableFrom": "orders",
           "tableTo": "restaurants",
-          "columnsFrom": ["restaurant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "restaurant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -302,7 +320,9 @@
         "orders_publicId_unique": {
           "name": "orders_publicId_unique",
           "nullsNotDistinct": false,
-          "columns": ["public_id"]
+          "columns": [
+            "public_id"
+          ]
         }
       },
       "policies": {},
@@ -361,8 +381,12 @@
           "name": "products_menu_section_id_menu_sections_id_fk",
           "tableFrom": "products",
           "tableTo": "menu_sections",
-          "columnsFrom": ["menu_section_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "menu_section_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -463,8 +487,12 @@
           "name": "restaurants_category_id_categories_id_fk",
           "tableFrom": "restaurants",
           "tableTo": "categories",
-          "columnsFrom": ["category_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -529,8 +557,12 @@
           "name": "reviews_order_id_orders_id_fk",
           "tableFrom": "reviews",
           "tableTo": "orders",
-          "columnsFrom": ["order_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "order_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -538,8 +570,12 @@
           "name": "reviews_restaurant_id_restaurants_id_fk",
           "tableFrom": "reviews",
           "tableTo": "restaurants",
-          "columnsFrom": ["restaurant_id"],
-          "columnsTo": ["id"],
+          "columnsFrom": [
+            "restaurant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -549,7 +585,9 @@
         "reviews_orderId_unique": {
           "name": "reviews_orderId_unique",
           "nullsNotDistinct": false,
-          "columns": ["order_id"]
+          "columns": [
+            "order_id"
+          ]
         }
       },
       "policies": {},

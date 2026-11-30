@@ -39,6 +39,9 @@ export async function createDb(
 
   if (databaseUrl) {
     const pool = new pg.Pool({ connectionString: databaseUrl });
+    // Neon drops idle connections on autosuspend; without a listener the
+    // idle-client 'error' event would crash the process.
+    pool.on("error", (err) => console.error("pg pool idle client error", err));
     const db = drizzlePg({ client: pool, schema, casing });
     return {
       db,

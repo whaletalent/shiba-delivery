@@ -4,3 +4,4 @@ coverage
 package-lock.json
 .superpowers
 assets-legacy
+apps/api/drizzle
