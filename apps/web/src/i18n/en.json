@@ -40,6 +40,18 @@
     }
   },
   "common": {
-    "retry": "Try again"
+    "retry": "Try again",
+    "error": "Something went wrong."
+  },
+  "restaurants": {
+    "title": "Restaurants",
+    "titleIn": "Restaurants in {{city}}",
+    "change": "Change",
+    "searchPlaceholder": "Search restaurants",
+    "categories": "Categories",
+    "closed": "Closed",
+    "new": "New",
+    "freeDelivery": "Free delivery",
+    "empty": "No restaurants found. Try another city:"
   }
 }
