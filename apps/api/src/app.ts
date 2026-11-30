@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import type { Db } from "./db/client";
 import { notFound, onError } from "./errors";
 import { catalogRoutes } from "./routes/catalog";
+import { orderRoutes } from "./routes/orders";
 
 export type AppDeps = {
   db: Db;
@@ -14,7 +15,8 @@ export function createApp(deps: AppDeps) {
   const app = new Hono()
     .use("*", cors({ origin: deps.corsOrigins }))
     .get("/health", (c) => c.json({ ok: true }))
-    .route("/", catalogRoutes(deps.db));
+    .route("/", catalogRoutes(deps.db))
+    .route("/", orderRoutes(deps.db, deps.now ?? (() => new Date())));
 
   app.notFound(notFound);
   app.onError(onError);
