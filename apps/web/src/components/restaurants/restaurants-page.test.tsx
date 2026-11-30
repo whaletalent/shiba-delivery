@@ -149,9 +149,10 @@ describe("restaurants page", () => {
 
   it("shows retry on error", async () => {
     const user = userEvent.setup();
-    let calls = 0;
+    // The route loader and the page's own query both hit the failing API.
+    let failing = true;
     useApi(() =>
-      ++calls === 1
+      failing
         ? HttpResponse.json(
             { error: { code: "internal", message: "boom" } },
             { status: 500 },
@@ -161,6 +162,7 @@ describe("restaurants page", () => {
     renderAt("/restaurants?city=sao%20paulo");
 
     expect(await screen.findByRole("alert")).toBeInTheDocument();
+    failing = false;
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("Resto 1")).toBeInTheDocument();
   });

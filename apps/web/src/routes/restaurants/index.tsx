@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { toCityKey } from "@shiba/shared";
-import { citiesQuery, restaurantsQuery } from "@/api/queries";
+import { categoriesQuery, citiesQuery, restaurantsQuery } from "@/api/queries";
 import { AddressDialog } from "@/components/address/address-dialog";
 import { QueryError } from "@/components/common/query-error";
 import { CategoryCarousel } from "@/components/restaurants/category-carousel";
@@ -21,8 +21,31 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/restaurants/")({
   validateSearch: searchSchema,
+  loaderDeps: ({ search }) => search,
+  // Starts the requests without awaiting them: search and category changes
+  // re-run this loader, and awaiting would hold the page (and the search box)
+  // until the API answers. The page keeps the previous list while it loads.
+  // Errors stay in the query cache; the page shows them through useQuery.
+  loader: ({ context: { queryClient }, deps: { city, category, q } }) => {
+    const ignore = () => undefined;
+    void queryClient
+      .ensureQueryData(restaurantsQuery({ city, category, q }))
+      .catch(ignore);
+    void queryClient.ensureQueryData(categoriesQuery()).catch(ignore);
+    void queryClient.ensureQueryData(citiesQuery()).catch(ignore);
+  },
   component: RestaurantsPage,
 });
+
+function ListSkeleton() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {[0, 1, 2, 3].map((i) => (
+        <Skeleton key={i} className="h-28 w-full" />
+      ))}
+    </div>
+  );
+}
 
 function RestaurantsPage() {
   const { t } = useTranslation();
@@ -62,12 +85,8 @@ function RestaurantsPage() {
         }
       />
       {restaurants.isPending ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-28 w-full" />
-          ))}
-        </div>
-      ) : restaurants.isError ? (
+        <ListSkeleton />
+      ) : !restaurants.data ? (
         <QueryError onRetry={() => void restaurants.refetch()} />
       ) : restaurants.data.length === 0 ? (
         <p className="text-muted-foreground py-10 text-center">

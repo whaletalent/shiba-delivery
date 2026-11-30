@@ -13,12 +13,32 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
 import { formatBRL } from "@/lib/format";
 import { imageUrl } from "@/lib/image";
+import { parseRouteId } from "@/lib/route-id";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/restaurants/$restaurantId")({
   validateSearch: z.object({ product: z.coerce.number().optional() }),
+  loader: async ({ context: { queryClient }, params }) => {
+    const id = parseRouteId(params.restaurantId);
+    if (id === 0) return;
+    // Errors stay in the query cache; the page shows them through useQuery.
+    await queryClient
+      .ensureQueryData(restaurantQuery(id))
+      .catch(() => undefined);
+  },
+  pendingComponent: RestaurantSkeleton,
   component: RestaurantPage,
 });
+
+function RestaurantSkeleton() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Skeleton className="h-48 w-full" />
+      <Skeleton className="h-8 w-1/2" />
+      <Skeleton className="h-32 w-full" />
+    </div>
+  );
+}
 
 function NotFound() {
   const { t } = useTranslation();
@@ -37,19 +57,11 @@ function RestaurantPage() {
   const { restaurantId } = Route.useParams();
   const { product: productId } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
-  const id = /^\d+$/.test(restaurantId) ? Number(restaurantId) : 0;
+  const id = parseRouteId(restaurantId);
   const query = useQuery({ ...restaurantQuery(id), enabled: id > 0 });
 
   if (id === 0) return <NotFound />;
-  if (query.isPending) {
-    return (
-      <div className="flex flex-col gap-4">
-        <Skeleton className="h-48 w-full" />
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-32 w-full" />
-      </div>
-    );
-  }
+  if (query.isPending) return <RestaurantSkeleton />;
   if (!query.data) {
     return query.error instanceof ApiError && query.error.status === 404 ? (
       <NotFound />
