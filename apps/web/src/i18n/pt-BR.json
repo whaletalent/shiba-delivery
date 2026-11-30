@@ -4,7 +4,8 @@
     "myOrders": "Meus pedidos",
     "panel": "Painel",
     "language": "Idioma",
-    "cart": "Carrinho ({{count}} itens)"
+    "cart_one": "Carrinho ({{count}} item)",
+    "cart_other": "Carrinho ({{count}} itens)"
   },
   "home": {
     "title": "Delivery de comida rápido e fácil",
@@ -43,7 +44,10 @@
   "common": {
     "retry": "Tentar novamente",
     "error": "Algo deu errado.",
-    "reconnecting": "Conexão perdida. Reconectando…"
+    "reconnecting": "Conexão perdida. Reconectando…",
+    "close": "Fechar",
+    "previousSlide": "Slide anterior",
+    "nextSlide": "Próximo slide"
   },
   "restaurants": {
     "title": "Restaurantes",

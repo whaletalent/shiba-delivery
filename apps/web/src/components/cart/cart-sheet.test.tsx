@@ -64,6 +64,23 @@ describe("cart sheet", () => {
     ).toHaveAttribute("href", "/checkout");
   });
 
+  it("pluralizes the cart label and translates the close button", async () => {
+    const user = userEvent.setup();
+    useCartStore.setState({ items: [item("1", "Pizza", 2500)] });
+    renderApp();
+
+    await user.click(
+      await screen.findByRole("button", { name: "Carrinho (1 item)" }),
+    );
+    const sheet = await screen.findByRole("dialog", { name: "Seu carrinho" });
+    await user.click(within(sheet).getByRole("button", { name: "Fechar" }));
+
+    await i18n.changeLanguage("en");
+    expect(
+      await screen.findByRole("button", { name: "Cart (1 item)" }),
+    ).toBeInTheDocument();
+  });
+
   it("removes items and shows the empty state", async () => {
     const user = userEvent.setup();
     renderApp();
