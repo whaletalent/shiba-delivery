@@ -96,6 +96,12 @@ describe("review form", () => {
       "Choose a rating from 1 to 5 stars.",
     );
     expect(posted).toBe(0);
+    await user.click(screen.getByRole("radio", { name: "4 stars" }));
+    await waitFor(() =>
+      expect(
+        screen.queryByText("Choose a rating from 1 to 5 stars."),
+      ).not.toBeInTheDocument(),
+    );
   });
 
   it("submits and shows the review", async () => {
