@@ -1,0 +1,6 @@
+dist
+build
+coverage
+package-lock.json
+.superpowers
+assets-legacy
