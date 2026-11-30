@@ -1,0 +1,18 @@
+{
+  "header": {
+    "home": "Shiba Delivery home",
+    "myOrders": "My orders",
+    "panel": "Panel",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Hungry? Shiba delivers.",
+    "subtitle": "Find restaurants near you."
+  },
+  "wakeUp": {
+    "message": "Waking up the demo server… (free hosting, up to a minute)"
+  },
+  "demoNotice": {
+    "message": "This is a demo. Do not enter real personal data."
+  }
+}
