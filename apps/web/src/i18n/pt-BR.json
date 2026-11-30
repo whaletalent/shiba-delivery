@@ -6,13 +6,40 @@
     "language": "Idioma"
   },
   "home": {
-    "title": "Com fome? O Shiba entrega.",
-    "subtitle": "Encontre restaurantes perto de você."
+    "title": "Delivery de comida rápido e fácil",
+    "subtitle": "Dos melhores restaurantes, direto para a sua casa!",
+    "tagline": "Conheça nossos restaurantes",
+    "cta": "Encontrar restaurantes"
   },
   "wakeUp": {
     "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
   },
   "demoNotice": {
     "message": "Isto é uma demonstração. Não informe dados pessoais reais."
+  },
+  "address": {
+    "title": "Onde devemos entregar?",
+    "city": "Cidade",
+    "cityPlaceholder": "Selecione uma cidade",
+    "citiesError": "Não foi possível carregar as cidades.",
+    "neighborhood": "Bairro",
+    "street": "Rua",
+    "number": "Número",
+    "cep": "CEP",
+    "complement": "Complemento",
+    "reference": "Referência",
+    "optional": "opcional",
+    "save": "Salvar endereço",
+    "errors": {
+      "neighborhood": "Informe o bairro.",
+      "street": "Informe a rua.",
+      "number": "Informe o número.",
+      "cep": "Informe um CEP válido, como 01000-000.",
+      "complement": "Complemento muito longo.",
+      "reference": "Referência muito longa."
+    }
+  },
+  "common": {
+    "retry": "Tentar novamente"
   }
 }

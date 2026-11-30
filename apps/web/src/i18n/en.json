@@ -6,13 +6,40 @@
     "language": "Language"
   },
   "home": {
-    "title": "Hungry? Shiba delivers.",
-    "subtitle": "Find restaurants near you."
+    "title": "Fast and easy food delivery",
+    "subtitle": "From the best restaurants, straight to your door!",
+    "tagline": "Discover our restaurants",
+    "cta": "Find restaurants"
   },
   "wakeUp": {
     "message": "Waking up the demo server… (free hosting, up to a minute)"
   },
   "demoNotice": {
     "message": "This is a demo. Do not enter real personal data."
+  },
+  "address": {
+    "title": "Where should we deliver?",
+    "city": "City",
+    "cityPlaceholder": "Select a city",
+    "citiesError": "Could not load cities.",
+    "neighborhood": "Neighborhood",
+    "street": "Street",
+    "number": "Number",
+    "cep": "ZIP code (CEP)",
+    "complement": "Complement",
+    "reference": "Reference",
+    "optional": "optional",
+    "save": "Save address",
+    "errors": {
+      "neighborhood": "Enter the neighborhood.",
+      "street": "Enter the street.",
+      "number": "Enter the number.",
+      "cep": "Enter a valid CEP, like 01000-000.",
+      "complement": "Complement is too long.",
+      "reference": "Reference is too long."
+    }
+  },
+  "common": {
+    "retry": "Try again"
   }
 }
