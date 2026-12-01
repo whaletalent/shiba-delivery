@@ -45,10 +45,6 @@ const jobs = [
     "side-salad.jpeg",
     "salada-de-quinoa.jpg",
   ].map((f) => [`products/${f}`, `products/${f.replace(/\.\w+$/, "")}`]),
-  // brand
-  ["ASSETS/logo.png", "brand/logo"],
-  ["ASSETS/logo2.png", "brand/logo-mark"],
-  ["ASSETS/endOrder.png", "brand/order-done"],
 ];
 
 for (const [src, dest] of jobs) {

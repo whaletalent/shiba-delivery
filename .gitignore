@@ -28,3 +28,8 @@ npm-debug.log*
 # local
 .superpowers/
 .data/
+test-results/
+playwright-report/
+graphify-out/
+.design/
+.reanimate/
