@@ -36,7 +36,10 @@ const TOTAL_CENTS =
 export function LiveOrder() {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // Reduced motion: the timeline waits for Play instead of moving on its own.
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const brl = (cents: number) => formatBRL(cents, i18n.language);
 
   useEffect(() => {
@@ -62,6 +65,8 @@ export function LiveOrder() {
             <div>
               <div
                 className="road__line"
+                // Back to the start in one jump, not a run backwards.
+                data-reset={step === 0}
                 style={{ "--progress": progress } as CSSProperties}
               >
                 <span className="road__fill" />

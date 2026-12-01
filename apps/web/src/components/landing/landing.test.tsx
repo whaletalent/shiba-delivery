@@ -42,8 +42,13 @@ const restaurant = (
   rating: { average: null, count: 0 },
 });
 const RESTAURANTS = [
+  { ...restaurant(4, "Bravo", "São Paulo", "mexicana", 600), open: false },
   restaurant(1, "Los Sombreros", "São Paulo", "mexicana", 550),
-  restaurant(2, "Ola Que Tal", "São Paulo", "mexicana", 350),
+  {
+    ...restaurant(2, "Ola Que Tal", "São Paulo", "mexicana", 350),
+    rating: { average: 4.5, count: 3 },
+  },
+  restaurant(5, "Okuyamah", "São Paulo", "mexicana", 700),
   restaurant(3, "Club Life", "Rio de Janeiro", "vegana", 830),
 ];
 
@@ -80,6 +85,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
   await i18n.changeLanguage("en");
 });
 
@@ -101,7 +107,7 @@ describe("landing page", () => {
     const rj = within(picker).getByRole("button", { name: /Rio de Janeiro/ });
     expect(sp).toHaveAttribute("aria-pressed", "true");
     expect(rj).toHaveAttribute("aria-pressed", "false");
-    await waitFor(() => expect(sp).toHaveTextContent("2 restaurants"));
+    await waitFor(() => expect(sp).toHaveTextContent("4 restaurants"));
     expect(rj).toHaveTextContent("1 restaurant");
     expect(
       screen.getByText(/^Delivery fees from R\$\s?3\.50$/),
@@ -153,10 +159,12 @@ describe("landing page", () => {
   it("lists cuisines with their restaurants from the API", async () => {
     renderLanding();
     expect(
-      await screen.findByRole("heading", { name: "2 cuisines, 3 kitchens" }),
+      await screen.findByRole("heading", { name: "2 cuisines, 5 kitchens" }),
     ).toBeInTheDocument();
     const mexicana = screen.getByRole("link", { name: /Mexicana/ });
-    expect(mexicana).toHaveTextContent("Los Sombreros, Ola Que Tal");
+    expect(mexicana).toHaveTextContent(
+      "Bravo, Los Sombreros, Ola Que Tal, Okuyamah",
+    );
     expect(mexicana).toHaveAttribute("href", "/restaurants?category=mexicana");
     // Peruana has no restaurant, so it is left out.
     expect(
@@ -198,5 +206,82 @@ describe("landing page", () => {
       screen.getByRole("button", { name: "Encontrar restaurantes" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pausar" })).toBeInTheDocument();
+  });
+
+  it("shows how it works and links it from the header on the landing", async () => {
+    renderLanding();
+    const how = await screen.findByRole("region", {
+      name: "Three taps to dinner",
+    });
+    expect(how).toHaveAttribute("id", "how");
+    expect(
+      within(how)
+        .getAllByRole("heading", { level: 3 })
+        .map((h) => h.textContent),
+    ).toEqual(["Pick your city", "Fill your cart", "Shiba runs"]);
+    const nav = within(screen.getByRole("navigation", { name: "Main" }));
+    const link = nav.getByRole("link", { name: "How it works" });
+    expect(link).toHaveAttribute("href", "/#how");
+    expect(link).not.toHaveAttribute("aria-current");
+  });
+
+  it("features three restaurants of the city, open ones first", async () => {
+    renderLanding();
+    const featured = await screen.findByRole("region", {
+      name: "Open tonight in São Paulo",
+    });
+    const cards = await within(featured).findAllByRole("link");
+    expect(cards.map((c) => c.querySelector("h3")?.textContent)).toEqual([
+      "Los Sombreros",
+      "Ola Que Tal",
+      "Okuyamah",
+    ]);
+    expect(cards[0]).toHaveAttribute("href", "/restaurants/1");
+    expect(cards[0]).toHaveTextContent("New");
+    expect(cards[1]).toHaveTextContent("Open");
+  });
+
+  it("teases the restaurant panel", async () => {
+    renderLanding();
+    const board = await screen.findByRole("region", {
+      name: "Kitchens run one board",
+    });
+    expect(
+      within(board).getByRole("link", { name: "Open the restaurant panel" }),
+    ).toHaveAttribute("href", "/panel");
+    expect(within(board).getByText("#1043 · Ana")).toBeInTheDocument();
+  });
+
+  it("jumps back to the start without animating", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    renderLanding();
+    const progress = await screen.findByRole("list", {
+      name: "Sample order progress",
+    });
+    const line = progress.parentElement!.querySelector(".road__line")!;
+    expect(line).toHaveAttribute("data-reset", "true");
+    act(() => vi.advanceTimersByTime(2600));
+    expect(line).toHaveAttribute("data-reset", "false");
+    act(() => vi.advanceTimersByTime(2600 * 3));
+    expect(line).toHaveAttribute("data-reset", "true");
+  });
+
+  it("starts the live order paused under reduced motion", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes("prefers-reduced-motion"),
+        }) as MediaQueryList,
+    );
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    renderLanding();
+    const progress = await screen.findByRole("list", {
+      name: "Sample order progress",
+    });
+    expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(2600 * 2));
+    expect(
+      progress.querySelector('[aria-current="step"]')?.textContent,
+    ).toContain("Received");
   });
 });

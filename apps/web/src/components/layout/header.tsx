@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CartSheet } from "@/components/cart/cart-sheet";
@@ -14,6 +14,10 @@ export function Header() {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage;
   const [cartOpen, setCartOpen] = useState(false);
+  // "How it works" is a section of the landing, so it is linked only there.
+  const isLanding = useRouterState({
+    select: (s) => s.location.pathname === "/",
+  });
   const count = useCartStore((s) =>
     s.items.reduce((n, i) => n + i.quantity, 0),
   );
@@ -27,6 +31,16 @@ export function Header() {
         <nav className="hdr__nav" aria-label={t("header.mainNav")}>
           {/* Link marks the active route with aria-current="page". */}
           <Link to="/restaurants">{t("header.restaurants")}</Link>
+          {isLanding && (
+            <Link
+              to="/"
+              hash="how"
+              activeOptions={{ includeHash: true }}
+              activeProps={{ "aria-current": undefined }}
+            >
+              {t("header.howItWorks")}
+            </Link>
+          )}
           <Link to="/orders">{t("header.myOrders")}</Link>
           <Link to="/panel">{t("header.forRestaurants")}</Link>
         </nav>

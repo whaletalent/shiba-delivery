@@ -8,7 +8,8 @@
     "language": "Idioma",
     "cartLabel": "Carrinho",
     "cart_one": "Carrinho ({{count}} item)",
-    "cart_other": "Carrinho ({{count}} itens)"
+    "cart_other": "Carrinho ({{count}} itens)",
+    "howItWorks": "Como funciona"
   },
   "home": {
     "rail": "DESDE 2019 · REFEITO EM 2026",
@@ -31,11 +32,34 @@
       "fogazza": "Fogazza quentinha",
       "ceviche": "Ceviche de Lima"
     },
+    "how": {
+      "title": "Três toques até o jantar",
+      "lead": "Sem conta, sem app para instalar. Seu carrinho e seus pedidos ficam neste navegador.",
+      "city": {
+        "title": "Escolha sua cidade",
+        "text": "São Paulo ou Rio de Janeiro. Só mostramos cozinhas que entregam para você."
+      },
+      "cart": {
+        "title": "Monte o carrinho",
+        "text": "Adicione pratos com um recado para a cozinha. Os preços vêm direto do restaurante."
+      },
+      "runs": {
+        "title": "O shiba corre",
+        "text": "Veja a cozinha levar seu pedido de recebido até a sua porta e depois avalie a refeição."
+      },
+      "note": "sem cebola"
+    },
     "kitchens": {
       "title_one": "{{cuisines}} culinárias, {{count}} cozinha",
       "title_other": "{{cuisines}} culinárias, {{count}} cozinhas",
       "fallbackTitle": "Culinárias e cozinhas",
       "seeAll": "Ver todos os restaurantes"
+    },
+    "featured": {
+      "title": "Abertos hoje em {{city}}",
+      "lead": "Cada cozinha define seu cardápio e sua taxa. As fechadas continuam mostrando o cardápio.",
+      "open": "Aberto",
+      "fee": "Entrega {{fee}}"
     },
     "live": {
       "title": "Acompanhe cada etapa, ao vivo",
@@ -50,6 +74,13 @@
       "pause": "Pausar",
       "play": "Continuar",
       "cta": "Comece seu pedido"
+    },
+    "board": {
+      "title": "As cozinhas usam um só quadro",
+      "lead": "Cada restaurante tem um painel: pedidos novos chegam em Recebido e um toque os leva adiante. Clientes aparecem só com o primeiro nome e o bairro.",
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} itens",
+      "cta": "Abrir o painel do restaurante"
     },
     "close": {
       "title": "Com fome? O shiba corre.",

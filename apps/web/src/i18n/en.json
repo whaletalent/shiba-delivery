@@ -8,7 +8,8 @@
     "language": "Language",
     "cartLabel": "Cart",
     "cart_one": "Cart ({{count}} item)",
-    "cart_other": "Cart ({{count}} items)"
+    "cart_other": "Cart ({{count}} items)",
+    "howItWorks": "How it works"
   },
   "home": {
     "rail": "EST. 2019 · REBUILT 2026",
@@ -31,11 +32,34 @@
       "fogazza": "Fresh fogazza",
       "ceviche": "Ceviche from Lima"
     },
+    "how": {
+      "title": "Three taps to dinner",
+      "lead": "No account, no app to install. Your cart and your orders stay in this browser.",
+      "city": {
+        "title": "Pick your city",
+        "text": "São Paulo or Rio de Janeiro. We only show kitchens that deliver to you."
+      },
+      "cart": {
+        "title": "Fill your cart",
+        "text": "Add dishes with a note for the kitchen. Prices come straight from the restaurant."
+      },
+      "runs": {
+        "title": "Shiba runs",
+        "text": "Watch the kitchen move your order from received to your door, then rate the meal."
+      },
+      "note": "no onions"
+    },
     "kitchens": {
       "title_one": "{{cuisines}} cuisines, {{count}} kitchen",
       "title_other": "{{cuisines}} cuisines, {{count}} kitchens",
       "fallbackTitle": "Cuisines and kitchens",
       "seeAll": "See all restaurants"
+    },
+    "featured": {
+      "title": "Open tonight in {{city}}",
+      "lead": "Each kitchen sets its own menu and fee. Closed ones still show their menu.",
+      "open": "Open",
+      "fee": "{{fee}} delivery"
     },
     "live": {
       "title": "Follow every step, live",
@@ -50,6 +74,13 @@
       "pause": "Pause",
       "play": "Play",
       "cta": "Start your order"
+    },
+    "board": {
+      "title": "Kitchens run one board",
+      "lead": "Each restaurant gets a panel: new orders land in Received, one tap moves them along. Customers only ever see a first name and a neighbourhood.",
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} items",
+      "cta": "Open the restaurant panel"
     },
     "close": {
       "title": "Hungry? Shiba runs.",
