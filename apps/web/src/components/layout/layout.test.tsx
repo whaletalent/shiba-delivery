@@ -142,3 +142,26 @@ describe("footer", () => {
     expect(footer.queryByRole("link")).not.toBeInTheDocument();
   });
 });
+
+describe("not found page", () => {
+  it("shows the 404 box inside the layout and follows the language", async () => {
+    renderApp("/nowhere");
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "This page took another road",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Back to the start" }),
+    ).toHaveAttribute("href", "/");
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "PT" }));
+    expect(
+      await screen.findByRole("heading", {
+        name: "Esta página pegou outro caminho",
+      }),
+    ).toBeInTheDocument();
+  });
+});

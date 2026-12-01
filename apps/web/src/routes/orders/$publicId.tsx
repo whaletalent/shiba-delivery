@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { orderQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { NotFoundState } from "@/components/common/states";
 import { OrderHero } from "@/components/order/order-hero";
 import { OrderTicket } from "@/components/order/order-ticket";
 import { RateLater } from "@/components/order/rate-later";
@@ -10,7 +11,6 @@ import { ReviewForm, YourReview } from "@/components/order/review-form";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
-import { imageUrl } from "@/lib/image";
 import "@/components/order/order.css";
 
 export const Route = createFileRoute("/orders/$publicId")({
@@ -38,13 +38,18 @@ function OrderSkeleton() {
 function NotFound() {
   const { t } = useTranslation();
   return (
-    <div className="gone">
-      <img src={imageUrl("brand/shiba.webp")} alt="" />
-      <h1 className="d">{t("order.notFound")}</h1>
-      <Link to="/" className={buttonVariants({ variant: "shu", size: "lg" })}>
-        {t("order.backHome")}
-      </Link>
-    </div>
+    <NotFoundState
+      title={t("order.notFound")}
+      body={t("order.notFoundBody")}
+      action={
+        <Link
+          to="/"
+          className={buttonVariants({ variant: "peach", size: "lg" })}
+        >
+          {t("order.backHome")}
+        </Link>
+      }
+    />
   );
 }
 

@@ -175,7 +175,12 @@ describe("order page", () => {
       }),
     );
     renderAt("/orders/nope");
-    expect(await screen.findByText("Order not found")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "This order took another road",
+      }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to home" })).toHaveAttribute(
       "href",
       "/",

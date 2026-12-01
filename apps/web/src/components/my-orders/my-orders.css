@@ -78,18 +78,6 @@
     .badge[data-status="out_for_delivery"] i {
       animation: blink 1.2s ease-in-out infinite;
     }
-    .empty {
-      display: grid;
-      justify-items: start;
-      gap: var(--space-3);
-      padding: var(--space-6);
-      border: 2px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-    }
-    .empty h2 {
-      margin: 0;
-      font: 400 26px/1.05 var(--font-display);
-    }
     .hint {
       display: grid;
       gap: var(--space-3);

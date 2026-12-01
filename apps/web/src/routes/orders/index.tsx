@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/common/states";
 import { MyOrderRow } from "@/components/my-orders/my-order-row";
 import { buttonVariants } from "@/components/ui/button";
 import { imageUrl } from "@/lib/image";
@@ -21,15 +22,18 @@ function MyOrdersPage() {
       </div>
       <div className="side">
         {orders.length === 0 ? (
-          <div className="empty">
-            <h2>{t("order.myOrdersEmpty")}</h2>
-            <Link
-              to="/"
-              className={buttonVariants({ variant: "ink", size: "lg" })}
-            >
-              {t("order.startOrdering")}
-            </Link>
-          </div>
+          <EmptyState
+            title={t("order.myOrdersEmpty")}
+            body={t("order.myOrdersEmptyBody")}
+            action={
+              <Link
+                to="/"
+                className={buttonVariants({ variant: "shu", size: "lg" })}
+              >
+                {t("order.startOrdering")}
+              </Link>
+            }
+          />
         ) : (
           <ul className="list">
             {orders.map((o) => (

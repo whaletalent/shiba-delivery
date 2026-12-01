@@ -33,17 +33,26 @@ const board = (o = order, status = "received") => ({
   },
 });
 
+const restaurants = [
+  { id: 3, name: "Los Sombreros" },
+  { id: 4, name: "Sushi Eterno" },
+];
+
 beforeEach(async () => {
   await i18n.changeLanguage("en");
+  // The board's restaurant picker lists every restaurant.
+  server.use(
+    http.get(`${API_URL}/restaurants`, () => HttpResponse.json(restaurants)),
+  );
 });
 afterEach(() => {
   vi.useRealTimers();
 });
 
-function renderPanel() {
+function renderPanel(path = "/panel/3") {
   const router = createRouter({
     routeTree,
-    history: createMemoryHistory({ initialEntries: ["/panel/3"] }),
+    history: createMemoryHistory({ initialEntries: [path] }),
     context: {
       queryClient: new QueryClient({
         defaultOptions: { queries: { retry: false } },
@@ -55,6 +64,7 @@ function renderPanel() {
       <RouterProvider router={router} />
     </QueryClientProvider>,
   );
+  return router;
 }
 
 const column = (name: string) =>
@@ -70,9 +80,18 @@ describe("restaurant panel", () => {
     renderPanel();
     expect(await screen.findByText("#42")).toBeInTheDocument();
     expect(
-      screen.getByText("Demo panel — anyone can move orders."),
+      screen.getByRole("heading", { level: 1, name: "Tonight's orders" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/^Demo panel: anyone can move orders\./),
     ).toBeInTheDocument();
     const received = column("Received");
+    expect(
+      within(received).getByRole("heading", { name: "Received1" }),
+    ).toBeInTheDocument();
+    expect(
+      within(column("Delivered")).getByText("Nothing here right now"),
+    ).toBeInTheDocument();
     expect(within(received).getByText("#42")).toBeInTheDocument();
     expect(within(received).getByText("Ana · Brás")).toBeInTheDocument();
     expect(within(received).getByText("now")).toBeInTheDocument();
@@ -218,5 +237,129 @@ describe("restaurant panel", () => {
         name: "Move to Preparing",
       }),
     ).toBeEnabled();
+  });
+
+  it("switches restaurants from the picker", async () => {
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
+        HttpResponse.json(board()),
+      ),
+      http.get(`${API_URL}/panel/restaurants/4/orders`, () =>
+        HttpResponse.json({
+          ...board(),
+          restaurant: { id: 4, name: "Sushi Eterno" },
+          orders: { ...board().orders, received: [] },
+        }),
+      ),
+    );
+    const router = renderPanel();
+    const picker = await screen.findByRole("combobox", { name: "Showing" });
+    expect(picker).toHaveValue("3");
+    await waitFor(() =>
+      expect(
+        within(picker).getByRole("option", { name: "Sushi Eterno" }),
+      ).toBeInTheDocument(),
+    );
+    await userEvent.selectOptions(picker, "4");
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe("/panel/4"),
+    );
+    await waitFor(() => expect(screen.queryByText("#42")).toBeNull());
+    expect(screen.getByRole("combobox", { name: "Showing" })).toHaveValue("4");
+    expect(screen.getByRole("link", { name: "Exit panel" })).toHaveAttribute(
+      "href",
+      "/panel",
+    );
+  });
+
+  it("shows the 404 box for an unknown restaurant", async () => {
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
+        HttpResponse.json(
+          { error: { code: "not_found", message: "Restaurant not found" } },
+          { status: 404 },
+        ),
+      ),
+    );
+    renderPanel();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "Restaurant not found",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Back to panels" }),
+    ).toHaveAttribute("href", "/panel");
+  });
+
+  it("offers a retry when the board fails to load", async () => {
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
+        HttpResponse.json(
+          { error: { code: "internal_error", message: "boom" } },
+          { status: 500 },
+        ),
+      ),
+    );
+    renderPanel();
+    const alert = await screen.findByRole("alert");
+    expect(
+      within(alert).getByText("Something went wrong."),
+    ).toBeInTheDocument();
+    expect(
+      within(alert).getByRole("button", { name: "Try again" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the board and shows reconnecting when a poll fails", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let gets = 0;
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, () => {
+        gets += 1;
+        return gets === 1
+          ? HttpResponse.json(board())
+          : HttpResponse.json(
+              { error: { code: "internal_error", message: "boom" } },
+              { status: 500 },
+            );
+      }),
+    );
+    renderPanel();
+    expect(await screen.findByText("#42")).toBeInTheDocument();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(
+      await screen.findByText("Connection lost. Reconnecting…"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("#42")).toBeInTheDocument();
+  });
+});
+
+describe("panel restaurant list", () => {
+  it("links each restaurant to its board", async () => {
+    server.use(
+      http.get(`${API_URL}/restaurants`, () =>
+        HttpResponse.json([
+          {
+            id: 3,
+            name: "Los Sombreros",
+            neighborhood: "Brás",
+            category: { title: "Mexicana" },
+          },
+        ]),
+      ),
+    );
+    renderPanel("/panel");
+    expect(
+      await screen.findByRole("link", { name: /Los Sombreros/ }),
+    ).toHaveAttribute("href", "/panel/3");
+    expect(screen.getByText("Mexicana · Brás")).toBeInTheDocument();
+  });
+
+  it("shows an empty state without restaurants", async () => {
+    server.use(http.get(`${API_URL}/restaurants`, () => HttpResponse.json([])));
+    renderPanel("/panel");
+    expect(await screen.findByText("No kitchens yet")).toBeInTheDocument();
   });
 });

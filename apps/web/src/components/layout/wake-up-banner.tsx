@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { LoaderCircle } from "lucide-react";
+import { HoppingDots } from "@/components/common/states";
 
 export const WAKE_UP_DELAY_MS = 3000;
 
@@ -23,12 +23,11 @@ export function WakeUpBanner() {
   if (!pending || !slow) return null;
 
   return (
-    <div
-      role="status"
-      className="bg-brand/10 text-foreground flex items-center justify-center gap-2 px-4 py-2 text-sm"
-    >
-      <LoaderCircle className="text-brand size-4 animate-spin" aria-hidden />
-      {t("wakeUp.message")}
+    <div className="wakebar">
+      <p role="status" className="wake m-0">
+        <HoppingDots />
+        {t("wakeUp.message")}
+      </p>
     </div>
   );
 }

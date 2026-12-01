@@ -1,9 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { restaurantsQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
+import { EmptyState } from "@/components/common/states";
+import { PanelBar } from "@/components/panel/panel-bar";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import "@/components/panel/panel.css";
 
 export const Route = createFileRoute("/panel/")({
   component: PanelPage,
@@ -14,24 +19,46 @@ function PanelPage() {
   const query = useQuery(restaurantsQuery({}));
 
   return (
-    <div className="wrap py-6">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold">{t("panel.title")}</h1>
-        <p className="text-muted-foreground">{t("panel.pickRestaurant")}</p>
+    <div className="pn">
+      <PanelBar />
+      <div className="wrap">
+        <div className="apptitle">
+          <h1 className="d">{t("panel.title")}</h1>
+          <p>{t("panel.pickRestaurant")}</p>
+        </div>
         {query.isPending ? (
           <Skeleton className="h-40 w-full" />
         ) : query.isError ? (
           <QueryError onRetry={() => void query.refetch()} />
+        ) : query.data.length === 0 ? (
+          <EmptyState
+            title={t("panel.noKitchens")}
+            body={t("panel.noKitchensBody")}
+            action={
+              <Link
+                to="/"
+                className={buttonVariants({ variant: "shu", size: "lg" })}
+              >
+                {t("notFound.back")}
+              </Link>
+            }
+          />
         ) : (
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="kitchens">
             {query.data.map((r) => (
               <li key={r.id}>
                 <Link
                   to="/panel/$restaurantId"
                   params={{ restaurantId: String(r.id) }}
-                  className="hover:border-brand block rounded-lg border p-3 font-medium"
+                  className="kitchen lift"
                 >
-                  {r.name}
+                  <span>
+                    <b>{r.name}</b>
+                    <small>
+                      {r.category.title} · {r.neighborhood}
+                    </small>
+                  </span>
+                  <ChevronRight aria-hidden className="size-5" />
                 </Link>
               </li>
             ))}

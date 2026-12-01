@@ -134,7 +134,8 @@
     "reconnecting": "Connection lost. Reconnecting…",
     "close": "Close",
     "previousSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "nextSlide": "Next slide",
+    "errorBody": "The demo server may still be waking up. Give it a moment and try again."
   },
   "restaurants": {
     "title": "Restaurants",
@@ -182,7 +183,8 @@
     "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
     "openNow": "Open now",
     "rating_one": "★ {{average}} · {{count}} review",
-    "rating_other": "★ {{average}} · {{count}} reviews"
+    "rating_other": "★ {{average}} · {{count}} reviews",
+    "notFoundBody": "The link may be old, or this kitchen is no longer in the demo."
   },
   "product": {
     "quantity": "Quantity",
@@ -230,7 +232,7 @@
   },
   "order": {
     "title": "Order #{{number}}",
-    "notFound": "Order not found",
+    "notFound": "This order took another road",
     "backHome": "Back to home",
     "status": {
       "received": "Received",
@@ -265,11 +267,13 @@
     "itemCount_other": "{{count}} items",
     "savedTitle": "Saved in this browser",
     "savedBody": "No account needed. Orders older than 48 hours are cleared from the demo.",
-    "orderAgain": "Order again"
+    "orderAgain": "Order again",
+    "notFoundBody": "The link may be old, or the order was cleared after 48 hours.",
+    "myOrdersEmptyBody": "Your first bowl is a few taps away. Orders you place show up here."
   },
   "panel": {
     "title": "Restaurant panel",
-    "demoNote": "Demo panel — anyone can move orders.",
+    "demoNote": "Demo panel: anyone can move orders. Customers show here by first name and neighbourhood only.",
     "pickRestaurant": "Choose a restaurant to manage its orders.",
     "notFound": "Restaurant not found",
     "backToList": "Back to panels",
@@ -277,8 +281,16 @@
     "now": "now",
     "minutes": "{{count}} min",
     "conflict": "This order was already updated — refreshing",
-    "empty": "No orders",
-    "updateFailed": "Couldn't update the order — try again"
+    "empty": "Nothing here right now",
+    "updateFailed": "Couldn't update the order — try again",
+    "kicker": "Kitchen panel",
+    "showing": "Showing",
+    "exit": "Exit panel",
+    "boardTitle": "Tonight's orders",
+    "boardSubtitle": "Last 24 hours · updates every 5 seconds",
+    "notFoundBody": "The link may be old, or this kitchen is no longer in the demo.",
+    "noKitchens": "No kitchens yet",
+    "noKitchensBody": "The demo has no restaurants right now. Come back in a moment."
   },
   "review": {
     "stars_one": "{{count}} star",
@@ -294,5 +306,10 @@
     "hint": "Your rating shows on the restaurant page with your first name.",
     "commentPlaceholder": "Crispy nachos, fast delivery…",
     "thanks": "Thanks for your review"
+  },
+  "notFound": {
+    "title": "This page took another road",
+    "body": "The link may be old or mistyped.",
+    "back": "Back to the start"
   }
 }

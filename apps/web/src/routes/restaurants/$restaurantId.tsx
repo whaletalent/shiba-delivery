@@ -6,6 +6,7 @@ import { z } from "zod";
 import { restaurantQuery } from "@/api/queries";
 import { CartAside } from "@/components/cart/cart-aside";
 import { QueryError } from "@/components/common/query-error";
+import { NotFoundState } from "@/components/common/states";
 import { Reconnecting } from "@/components/common/reconnecting";
 import { MenuSection } from "@/components/restaurant/menu-section";
 import { ProductDialog } from "@/components/restaurant/product-dialog";
@@ -14,7 +15,6 @@ import { ReviewsList } from "@/components/restaurant/reviews-list";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
-import { imageUrl } from "@/lib/image";
 import { parseRouteId } from "@/lib/route-id";
 import "@/components/restaurant/restaurant.css";
 
@@ -56,16 +56,18 @@ function RestaurantSkeleton() {
 function NotFound() {
   const { t } = useTranslation();
   return (
-    <div className="gone">
-      <img src={imageUrl("brand/shiba.webp")} alt="" />
-      <h1 className="d">{t("restaurant.notFound")}</h1>
-      <Link
-        to="/restaurants"
-        className={buttonVariants({ variant: "shu", size: "lg" })}
-      >
-        {t("restaurant.backToList")}
-      </Link>
-    </div>
+    <NotFoundState
+      title={t("restaurant.notFound")}
+      body={t("restaurant.notFoundBody")}
+      action={
+        <Link
+          to="/restaurants"
+          className={buttonVariants({ variant: "peach", size: "lg" })}
+        >
+          {t("restaurant.backToList")}
+        </Link>
+      }
+    />
   );
 }
 

@@ -134,7 +134,8 @@
     "reconnecting": "Conexão perdida. Reconectando…",
     "close": "Fechar",
     "previousSlide": "Slide anterior",
-    "nextSlide": "Próximo slide"
+    "nextSlide": "Próximo slide",
+    "errorBody": "O servidor da demo pode estar acordando. Espere um pouco e tente novamente."
   },
   "restaurants": {
     "title": "Restaurantes",
@@ -182,7 +183,8 @@
     "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
     "openNow": "Aberto agora",
     "rating_one": "★ {{average}} · {{count}} avaliação",
-    "rating_other": "★ {{average}} · {{count}} avaliações"
+    "rating_other": "★ {{average}} · {{count}} avaliações",
+    "notFoundBody": "O link pode estar antigo, ou esta cozinha não está mais na demo."
   },
   "product": {
     "quantity": "Quantidade",
@@ -230,7 +232,7 @@
   },
   "order": {
     "title": "Pedido #{{number}}",
-    "notFound": "Pedido não encontrado",
+    "notFound": "Este pedido pegou outro caminho",
     "backHome": "Voltar ao início",
     "status": {
       "received": "Recebido",
@@ -265,11 +267,13 @@
     "itemCount_other": "{{count}} itens",
     "savedTitle": "Salvo neste navegador",
     "savedBody": "Não precisa de conta. Pedidos com mais de 48 horas são apagados da demonstração.",
-    "orderAgain": "Pedir de novo"
+    "orderAgain": "Pedir de novo",
+    "notFoundBody": "O link pode estar antigo, ou o pedido foi apagado após 48 horas.",
+    "myOrdersEmptyBody": "Sua primeira tigela está a poucos toques. Os pedidos que você fizer aparecem aqui."
   },
   "panel": {
     "title": "Painel do restaurante",
-    "demoNote": "Painel de demonstração — qualquer pessoa pode mover pedidos.",
+    "demoNote": "Painel de demonstração: qualquer pessoa pode mover pedidos. Clientes aparecem aqui só pelo primeiro nome e bairro.",
     "pickRestaurant": "Escolha um restaurante para gerenciar os pedidos.",
     "notFound": "Restaurante não encontrado",
     "backToList": "Voltar aos painéis",
@@ -277,8 +281,16 @@
     "now": "agora",
     "minutes": "{{count}} min",
     "conflict": "Este pedido já foi atualizado — atualizando",
-    "empty": "Sem pedidos",
-    "updateFailed": "Não foi possível atualizar o pedido — tente novamente"
+    "empty": "Nada por aqui agora",
+    "updateFailed": "Não foi possível atualizar o pedido — tente novamente",
+    "kicker": "Painel da cozinha",
+    "showing": "Mostrando",
+    "exit": "Sair do painel",
+    "boardTitle": "Pedidos de hoje",
+    "boardSubtitle": "Últimas 24 horas · atualiza a cada 5 segundos",
+    "notFoundBody": "O link pode estar antigo, ou esta cozinha não está mais na demo.",
+    "noKitchens": "Nenhuma cozinha ainda",
+    "noKitchensBody": "A demo está sem restaurantes agora. Volte daqui a pouco."
   },
   "review": {
     "stars_one": "{{count}} estrela",
@@ -294,5 +306,10 @@
     "hint": "Sua nota aparece na página do restaurante com seu primeiro nome.",
     "commentPlaceholder": "Nachos crocantes, entrega rápida…",
     "thanks": "Obrigado pela avaliação"
+  },
+  "notFound": {
+    "title": "Esta página pegou outro caminho",
+    "body": "O link pode estar antigo ou com erro de digitação.",
+    "back": "Voltar ao início"
   }
 }

@@ -255,21 +255,6 @@
       max-height: calc(100dvh - 104px - var(--space-5));
     }
 
-    /* not found */
-    .gone {
-      display: grid;
-      justify-items: center;
-      gap: var(--space-3);
-      padding: var(--space-8) 0 var(--space-9);
-      text-align: center;
-    }
-    .gone img {
-      width: 180px;
-    }
-    .gone h1 {
-      font-size: clamp(32px, 4vw, 44px);
-    }
-
     @media (max-width: 1100px) {
       .layout {
         grid-template-columns: minmax(0, 1fr);

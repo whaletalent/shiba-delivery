@@ -286,21 +286,6 @@
       margin: 0;
       color: var(--ink-muted);
     }
-
-    /* not found */
-    .gone {
-      display: grid;
-      justify-items: center;
-      gap: var(--space-3);
-      padding: var(--space-8) 0;
-      text-align: center;
-    }
-    .gone img {
-      width: 160px;
-    }
-    .gone h1 {
-      font-size: clamp(32px, 4vw, 48px);
-    }
   }
 
   @media (max-width: 1024px) {

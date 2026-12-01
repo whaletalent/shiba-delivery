@@ -4,10 +4,16 @@ import { useTranslation } from "react-i18next";
 import { panelOrdersQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
 import { Reconnecting } from "@/components/common/reconnecting";
+import { Stamp } from "@/components/common/stamp";
+import { NotFoundState } from "@/components/common/states";
 import { OrderBoard } from "@/components/panel/order-board";
+import { PanelBar } from "@/components/panel/panel-bar";
+import type { PanelData } from "@/components/panel/types";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
 import { parseRouteId } from "@/lib/route-id";
+import "@/components/panel/panel.css";
 
 export const Route = createFileRoute("/panel/$restaurantId")({
   loader: async ({ context: { queryClient }, params }) => {
@@ -19,35 +25,45 @@ export const Route = createFileRoute("/panel/$restaurantId")({
       .catch(() => undefined);
   },
   pendingComponent: () => (
-    <div className="wrap py-6">
-      <PanelSkeleton />
+    <div className="pn">
+      <PanelBar />
+      <div className="wrap pt-7">
+        <PanelSkeleton />
+      </div>
     </div>
   ),
-  component: () => (
-    <div className="wrap py-6">
-      <PanelRestaurantPage />
-    </div>
-  ),
+  component: PanelRestaurantPage,
 });
 
 function PanelSkeleton() {
-  return <Skeleton className="h-64 w-full" />;
+  return (
+    <div className="board" aria-hidden="true">
+      {[0, 1, 2, 3].map((i) => (
+        <Skeleton key={i} className="h-64 rounded-[var(--radius-lg)]" />
+      ))}
+    </div>
+  );
 }
 
 function NotFound() {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-center">
-      <h1 className="text-2xl font-bold">{t("panel.notFound")}</h1>
-      <Link to="/panel" className="text-brand font-medium underline">
-        {t("panel.backToList")}
-      </Link>
-    </div>
+    <NotFoundState
+      title={t("panel.notFound")}
+      body={t("panel.notFoundBody")}
+      action={
+        <Link
+          to="/panel"
+          className={buttonVariants({ variant: "peach", size: "lg" })}
+        >
+          {t("panel.backToList")}
+        </Link>
+      }
+    />
   );
 }
 
 function PanelRestaurantPage() {
-  const { t } = useTranslation();
   const { restaurantId } = Route.useParams();
   const id = parseRouteId(restaurantId);
   const queryClient = useQueryClient();
@@ -61,24 +77,60 @@ function PanelRestaurantPage() {
         : 5000,
   });
 
-  if (id === 0) return <NotFound />;
-  if (query.isPending) return <PanelSkeleton />;
-  if (!query.data) {
-    return query.error instanceof ApiError && query.error.status === 404 ? (
-      <NotFound />
-    ) : (
-      <QueryError onRetry={() => void query.refetch()} />
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-4">
-      {query.isError && <Reconnecting />}
-      <h1 className="text-2xl font-bold">{query.data.restaurant.name}</h1>
-      <p className="bg-muted text-muted-foreground rounded-md px-3 py-2 text-sm">
+    <div className="pn">
+      <PanelBar current={query.data?.restaurant} />
+      {id === 0 ? (
+        <div className="wrap">
+          <NotFound />
+        </div>
+      ) : query.isPending ? (
+        <div className="wrap pt-7">
+          <PanelSkeleton />
+        </div>
+      ) : query.data ? (
+        <Board
+          restaurantId={id}
+          data={query.data}
+          reconnecting={query.isError}
+        />
+      ) : (
+        <div className="wrap">
+          {query.error instanceof ApiError && query.error.status === 404 ? (
+            <NotFound />
+          ) : (
+            <QueryError onRetry={() => void query.refetch()} />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Board({
+  restaurantId,
+  data,
+  reconnecting,
+}: {
+  restaurantId: number;
+  data: PanelData;
+  reconnecting: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="wrap">
+      <div className="apptitle">
+        <h1 className="d">{t("panel.boardTitle")}</h1>
+        <p>{t("panel.boardSubtitle")}</p>
+      </div>
+      {reconnecting && <Reconnecting className="mb-5" />}
+      <p className="note">
+        <span aria-hidden="true" className="flex-none">
+          <Stamp tone="violet">!</Stamp>
+        </span>
         {t("panel.demoNote")}
       </p>
-      <OrderBoard restaurantId={id} orders={query.data.orders} />
+      <OrderBoard restaurantId={restaurantId} orders={data.orders} />
     </div>
   );
 }
