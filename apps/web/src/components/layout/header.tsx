@@ -3,13 +3,17 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CartSheet } from "@/components/cart/cart-sheet";
+import { MobileMenu } from "@/components/layout/mobile-menu";
 import { LANGUAGES, type Language } from "@/i18n";
 import { imageUrl } from "@/lib/image";
 import { useCartStore } from "@/stores/cart";
 
 const LANGUAGE_LABELS: Record<Language, string> = { en: "EN", "pt-BR": "PT" };
 
-/** Sticky header: logo, main nav (hidden under 820px), language and cart pills. */
+/**
+ * Sticky header: logo, main nav (under 820px it moves into the burger menu),
+ * language and cart pills.
+ */
 export function Header() {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage;
@@ -67,6 +71,7 @@ export function Header() {
             <span className="cartpill__label">{t("header.cartLabel")}</span>
             <b className="num">{count}</b>
           </button>
+          <MobileMenu isLanding={isLanding} />
         </div>
         <CartSheet open={cartOpen} onOpenChange={setCartOpen} />
       </div>

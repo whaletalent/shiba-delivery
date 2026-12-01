@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -118,6 +118,72 @@ describe("header", () => {
     expect(
       h.getByRole("button", { name: "Carrinho (0 item)" }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("mobile menu", () => {
+  it("opens a focus-trapped sheet with the main links and closes on navigation", async () => {
+    const user = userEvent.setup();
+    renderApp("/restaurants");
+    const h = await header();
+
+    const burger = h.getByRole("button", { name: "Open menu" });
+    await user.click(burger);
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    const nav = within(dialog).getByRole("navigation", { name: "Menu" });
+    expect(
+      within(nav)
+        .getAllByRole("link")
+        .map((l) => [l.textContent, l.getAttribute("href")]),
+    ).toEqual([
+      ["Restaurants", "/restaurants"],
+      ["My orders", "/orders"],
+      ["For restaurants", "/panel"],
+    ]);
+    expect(
+      within(nav).getByRole("link", { name: "Restaurants" }),
+    ).toHaveAttribute("aria-current", "page");
+
+    // Focus starts inside the sheet and Tab keeps it there.
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    for (let i = 0; i < 6; i++) {
+      await user.tab();
+      expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    }
+
+    await user.click(within(nav).getByRole("link", { name: "My orders" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    expect(
+      await screen.findByRole("heading", { level: 1, name: /my orders/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("adds How it works on the landing and follows the language", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+    const h = await header();
+
+    await user.click(h.getByRole("button", { name: "PT" }));
+    await user.click(h.getByRole("button", { name: "Abrir menu" }));
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    expect(
+      within(dialog)
+        .getAllByRole("link")
+        .map((l) => l.textContent),
+    ).toEqual([
+      "Restaurantes",
+      "Como funciona",
+      "Meus pedidos",
+      "Para restaurantes",
+    ]);
+
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    expect(h.getByRole("button", { name: "Abrir menu" })).toHaveFocus();
   });
 });
 

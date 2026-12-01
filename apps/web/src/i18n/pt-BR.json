@@ -9,7 +9,10 @@
     "cartLabel": "Carrinho",
     "cart_one": "Carrinho ({{count}} item)",
     "cart_other": "Carrinho ({{count}} itens)",
-    "howItWorks": "Como funciona"
+    "howItWorks": "Como funciona",
+    "openMenu": "Abrir menu",
+    "menu": "Menu",
+    "menuNav": "Menu"
   },
   "home": {
     "rail": "DESDE 2019 · REFEITO EM 2026",

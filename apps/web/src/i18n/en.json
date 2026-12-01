@@ -9,7 +9,10 @@
     "cartLabel": "Cart",
     "cart_one": "Cart ({{count}} item)",
     "cart_other": "Cart ({{count}} items)",
-    "howItWorks": "How it works"
+    "howItWorks": "How it works",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "menuNav": "Menu"
   },
   "home": {
     "rail": "EST. 2019 · REBUILT 2026",

@@ -275,6 +275,50 @@
   .cartpill__icon {
     display: none;
   }
+  /* Burger (canvas Mobile.dc.html), only where .hdr__nav is hidden. */
+  .hdr__burger {
+    display: none;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+  .hdr__burger:active {
+    transform: scale(0.97);
+  }
+  .menubox {
+    color: var(--ink);
+  }
+  .menubox__title {
+    font: 400 28px/1 var(--font-display);
+  }
+  .menubox__nav {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  .menubox__nav a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    color: var(--ink);
+    font: 700 18px/1.25 var(--font-sans);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .menubox__nav a[aria-current="page"] {
+    background: var(--peach);
+    box-shadow: inset 4px 0 0 var(--shu);
+  }
   @media (hover: hover) and (pointer: fine) {
     .hdr__nav a:hover {
       background: var(--surface-alt);
@@ -286,6 +330,9 @@
     }
     .hdr__nav {
       display: none;
+    }
+    .hdr__burger {
+      display: grid;
     }
     .hdr__tools {
       margin-left: auto;
