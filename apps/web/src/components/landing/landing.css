@@ -128,24 +128,6 @@
       opacity: 0;
       animation: shb-blink 4.6s linear 1.8s infinite;
     }
-    .shb__hint {
-      position: absolute;
-      left: 50%;
-      bottom: -6px;
-      translate: -50% 0;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 229, 218, 0.14);
-      color: var(--peach);
-      font: 700 13px/1 var(--font-sans);
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      transition: opacity 400ms var(--ease-out);
-      animation: fadeUp 800ms var(--ease-out) 1600ms both;
-    }
-    .shb__hint[data-hidden="true"] {
-      opacity: 0;
-    }
 
     .sticker {
       position: absolute;
@@ -155,10 +137,7 @@
       display: block;
       width: calc(var(--s) * var(--sticker-k, 1));
       height: calc(var(--s) * var(--sticker-k, 1));
-      border-radius: 50%;
-      overflow: hidden;
-      border: 6px solid var(--surface-raised);
-      box-shadow: var(--shadow-lift);
+      filter: drop-shadow(0 14px 18px rgba(20, 0, 10, 0.35));
       animation:
         pop 700ms var(--ease-out) both,
         drift 7s ease-in-out infinite alternate;
@@ -166,7 +145,7 @@
     .sticker__in img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -638,8 +617,24 @@
     /* panel teaser */
     .kitchen {
       --focus: var(--focus-on-dark);
+      position: relative;
+      overflow: hidden;
       background: var(--nori);
       color: var(--peach);
+    }
+    /* a quiet linocut carp swimming behind the board, tone on tone */
+    .kitchen__carp {
+      position: absolute;
+      right: -8%;
+      top: 50%;
+      width: min(1100px, 95vw);
+      translate: 0 -50%;
+      opacity: 0.09;
+      pointer-events: none;
+      user-select: none;
+    }
+    .kitchen > .wrap {
+      position: relative;
     }
     .kitchen .sec__head p {
       color: #cfe1e8;
@@ -771,9 +766,6 @@
       .sticker:nth-child(5) {
         display: none;
       }
-      .sticker__in {
-        border-width: 4px;
-      }
       .cuis {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -796,12 +788,6 @@
       .sec {
         padding-top: var(--space-8);
         padding-bottom: var(--space-8);
-      }
-    }
-    /* No pointer to follow on touch screens: drop the hint. */
-    @media (pointer: coarse) {
-      .shb__hint {
-        display: none;
       }
     }
     /* Everything stays still and centred (the global rule only shortens). */

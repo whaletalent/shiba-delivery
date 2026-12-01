@@ -1,9 +1,9 @@
 import { useEffect, useState, type RefObject } from "react";
 
 /** Pointer position over the hero, each axis in -0.5…0.5 (0 is the centre). */
-export type HeroPointer = { px: number; py: number; moved: boolean };
+export type HeroPointer = { px: number; py: number };
 
-export const CENTRE: HeroPointer = { px: 0, py: 0, moved: false };
+export const CENTRE: HeroPointer = { px: 0, py: 0 };
 
 /** Touch screens and reduced motion get the idle animations only. */
 function canTrack(e: PointerEvent): boolean {
@@ -43,12 +43,11 @@ export function useHeroPointer(target: RefObject<HTMLElement | null>) {
       commit({
         px: (e.clientX - r.left) / r.width - 0.5,
         py: (e.clientY - r.top) / r.height - 0.5,
-        moved: true,
       });
     };
     const onLeave = () => {
       if (next.px === 0 && next.py === 0) return;
-      commit({ px: 0, py: 0, moved: next.moved });
+      commit(CENTRE);
     };
 
     el.addEventListener("pointermove", onMove);

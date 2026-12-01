@@ -3,17 +3,18 @@ import { imageUrl } from "@/lib/image";
 import { LayeredShiba } from "./layered-shiba";
 import { useHeroPointer } from "./use-hero-pointer";
 
-/** Food stickers around the shiba; `depth` is how far they follow the pointer. */
+/** Illustrated food around the shiba; `depth` is how far each follows the pointer. */
 const STICKERS = [
-  { src: "temaki", x: "6%", y: "8%", size: 150, depth: 26, rotate: -8 },
-  { src: "nachosg", x: "18%", y: "58%", size: 120, depth: 14, rotate: 6 },
-  { src: "sashimi", x: "76%", y: "6%", size: 140, depth: 22, rotate: 7 },
-  { src: "fogazza", x: "84%", y: "52%", size: 116, depth: 30, rotate: -5 },
-  { src: "quesa", x: "64%", y: "70%", size: 96, depth: 18, rotate: 10 },
+  { src: "nigiri", x: "5%", y: "6%", size: 170, depth: 26, rotate: -8 },
+  { src: "taco", x: "16%", y: "56%", size: 150, depth: 14, rotate: 6 },
+  { src: "hot-roll", x: "76%", y: "4%", size: 150, depth: 22, rotate: 7 },
+  { src: "onigiri", x: "84%", y: "50%", size: 140, depth: 30, rotate: -5 },
+  { src: "tomato", x: "66%", y: "72%", size: 96, depth: 18, rotate: 10 },
+  { src: "onion", x: "2%", y: "34%", size: 96, depth: 20, rotate: -12 },
 ];
 
 /**
- * The pointer-driven part of the hero (stickers, shiba, hint). It owns the
+ * The pointer-driven part of the hero (food stickers and the shiba). It owns the
  * pointer state, so a pointer frame re-renders only this subtree.
  */
 export function HeroStage({
@@ -47,7 +48,7 @@ export function HeroStage({
                 } as CSSProperties
               }
             >
-              <img src={imageUrl(`products/${s.src}.webp`)} alt="" />
+              <img src={imageUrl(`illustrations/${s.src}.svg`)} alt="" />
             </span>
           </span>
         );

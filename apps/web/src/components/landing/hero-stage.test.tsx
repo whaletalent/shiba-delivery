@@ -38,8 +38,6 @@ function renderStage() {
     circle: () => layer("circle").style.transform,
     body: () => layer("body").style.transform,
     dog: () => layer("dog").style.transform,
-    hint: () =>
-      view.container.querySelector(".shb__hint")?.getAttribute("data-hidden"),
   };
 }
 
@@ -69,13 +67,12 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("HeroStage pointer tracking", () => {
-  it("starts centred with the hint visible", () => {
+  it("starts centred", () => {
     const s = renderStage();
     expect(s.circle()).toBe("translate(0px)");
-    expect(s.hint()).toBe("false");
   });
 
-  it("moves the layers once per frame and hides the hint", () => {
+  it("moves the layers once per frame", () => {
     const s = renderStage();
     move(s.area);
     move(s.area);
@@ -87,17 +84,15 @@ describe("HeroStage pointer tracking", () => {
     // the body wrapper follows the circle; the dog moves relative to it
     expect(s.body()).toBe("translate(-7.5px, -5px)");
     expect(s.dog()).toBe("translate(11.5px, 7.5px) rotate(1.25deg)");
-    expect(s.hint()).toBe("true");
   });
 
-  it("goes back to the centre on pointer leave, keeping the hint hidden", () => {
+  it("goes back to the centre on pointer leave", () => {
     const s = renderStage();
     move(s.area);
     flushFrames();
     fireEvent.pointerLeave(s.area);
     flushFrames();
     expect(s.circle()).toBe("translate(0px)");
-    expect(s.hint()).toBe("true");
   });
 
   it("ignores touch and coarse pointers", () => {
@@ -106,7 +101,6 @@ describe("HeroStage pointer tracking", () => {
     media.coarse = true;
     move(s.area);
     expect(frames.size).toBe(0);
-    expect(s.hint()).toBe("false");
   });
 
   it("ignores the pointer under reduced motion", () => {

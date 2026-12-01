@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { OrderStatus } from "@shiba/shared";
 import { buttonVariants } from "@/components/ui/button";
+import { imageUrl } from "@/lib/image";
 
 type Ticket = { number: number; name: string; area: string; items: number };
 
@@ -40,6 +41,11 @@ export function PanelTeaser() {
   const { t } = useTranslation();
   return (
     <section className="sec kitchen" aria-labelledby="board-title">
+      <img
+        className="kitchen__carp"
+        src={imageUrl("illustrations/carp.svg")}
+        alt=""
+      />
       <div className="wrap">
         <div className="sec__head">
           <h2 id="board-title">{t("home.board.title")}</h2>
