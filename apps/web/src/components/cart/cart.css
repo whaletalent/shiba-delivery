@@ -1,0 +1,129 @@
+/*
+ * Cart contents shared by the restaurant page aside and the cart sheet
+ * (canvas Restaurant.dc.html `.cart`, Mobile.dc.html `.sheet`). Kept in the
+ * components layer so Tailwind utilities still win.
+ */
+@layer components {
+  .cartbox {
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+  .cartbox__title {
+    font: 400 28px/1 var(--font-display);
+    margin: 0 0 var(--space-1);
+  }
+  .cartbox__from {
+    margin: 0 0 var(--space-2);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .cartbox__lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cartbox__line {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    padding: var(--space-3) 0 var(--space-1);
+    border-bottom: 1px dashed var(--border-strong);
+    align-items: baseline;
+  }
+  .cartbox__q {
+    font-weight: 700;
+    color: var(--shu);
+  }
+  .cartbox__name {
+    overflow-wrap: anywhere;
+  }
+  .cartbox__line small {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .cartbox__remove {
+    grid-column: 2;
+    justify-self: start;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--violet);
+    font: 700 13px/1 var(--font-sans);
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .cartbox__sum {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: 0;
+    padding-top: var(--space-2);
+    color: var(--ink-muted);
+    font-size: 15px;
+  }
+  .cartbox__sum dd,
+  .cartbox__total dd {
+    margin: 0;
+  }
+  .cartbox__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--ink);
+    font: 700 22px/1 var(--font-sans);
+  }
+  .cartbox__go {
+    width: 100%;
+    margin-top: var(--space-5);
+  }
+  .cartbox__empty {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-2);
+    padding: var(--space-5) 0;
+  }
+  .cartbox__empty img {
+    width: 120px;
+  }
+  .cartbox__empty p {
+    margin: 0;
+  }
+  /* Restaurant page aside (desktop). */
+  .cartbox--aside {
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+  /* When the aside is height-capped, only the line list scrolls. */
+  .cartbox--aside .cartbox__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .cartbox--aside .cartbox__lines {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for the focus ring of the Remove buttons inside the scroller. */
+    margin: 0 -6px;
+    padding: 0 6px 6px;
+  }
+  .cartbox--aside .cartbox__go {
+    flex: none;
+  }
+  /* Grab handle of the bottom sheet (phones). */
+  .cartbox__grab {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border-strong);
+    margin: 0 auto var(--space-1);
+    opacity: 0.5;
+  }
+}

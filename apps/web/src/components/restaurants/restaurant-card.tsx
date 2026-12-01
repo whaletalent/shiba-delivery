@@ -1,59 +1,63 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { InferResponseType } from "hono/client";
-import { Badge } from "@/components/ui/badge";
+import { Arch } from "@/components/common/arch";
+import { Stamp } from "@/components/common/stamp";
 import type { api } from "@/lib/api";
 import { formatBRL } from "@/lib/format";
 import { imageUrl } from "@/lib/image";
-import { cn } from "@/lib/utils";
 
 type RestaurantSummary = InferResponseType<
   typeof api.restaurants.$get,
   200
 >[number];
 
+/** Photo card with a white panel overlapping it (home card language): stamp, name, cuisine, area, fee, rating. */
 export function RestaurantCard({
   restaurant: r,
 }: {
   restaurant: RestaurantSummary;
 }) {
   const { t, i18n } = useTranslation();
+  const isNew = r.rating.count === 0;
   return (
     <Link
       to="/restaurants/$restaurantId"
       params={{ restaurantId: String(r.id) }}
-      className="bg-card hover:bg-muted/50 flex gap-3 rounded-xl border p-3 transition-colors"
+      className="ocard card lift"
+      data-closed={!r.open}
     >
-      <img
-        src={imageUrl(r.image)}
-        alt=""
-        className={cn(
-          "size-20 shrink-0 rounded-lg object-cover",
-          !r.open && "grayscale",
+      {/* The stamp sits outside the arch so its rounded top cannot clip it. */}
+      <div className="card__media">
+        <Arch>
+          <img src={imageUrl(r.image)} alt="" />
+        </Arch>
+        {!r.open ? (
+          <Stamp>{t("restaurants.closed")}</Stamp>
+        ) : isNew ? (
+          <Stamp>{t("restaurants.new")}</Stamp>
+        ) : (
+          <Stamp tone="ramune">{t("restaurants.open")}</Stamp>
         )}
-      />
-      <div className="flex min-w-0 flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <h2 className="truncate font-semibold">{r.name}</h2>
-          {!r.open && (
-            <Badge variant="secondary">{t("restaurants.closed")}</Badge>
-          )}
-        </div>
-        <p className="text-muted-foreground text-sm">{r.category.title}</p>
-        <div className="flex items-center gap-3 text-sm">
-          {r.rating.count === 0 ? (
-            <Badge variant="outline">{t("restaurants.new")}</Badge>
-          ) : (
-            <span>
-              ★ {r.rating.average?.toFixed(1)} ({r.rating.count})
-            </span>
-          )}
-          <span className="text-muted-foreground">
+      </div>
+      <div className="ocard__body">
+        <h2>{r.name}</h2>
+        <p className="meta">
+          <span>{r.category.title}</span>
+          <span>{r.neighborhood}</span>
+          <span className="num">
             {r.deliveryFeeCents === 0
               ? t("restaurants.freeDelivery")
-              : formatBRL(r.deliveryFeeCents, i18n.language)}
+              : t("restaurants.fee", {
+                  price: formatBRL(r.deliveryFeeCents, i18n.language),
+                })}
           </span>
-        </div>
+          {!isNew && (
+            <b className="num">
+              ★ {r.rating.average?.toFixed(1)} ({r.rating.count})
+            </b>
+          )}
+        </p>
       </div>
     </Link>
   );

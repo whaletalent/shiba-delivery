@@ -1,23 +1,113 @@
 {
   "header": {
     "home": "Shiba Delivery home",
+    "mainNav": "Main",
+    "restaurants": "Restaurants",
     "myOrders": "My orders",
-    "panel": "Panel",
+    "forRestaurants": "For restaurants",
     "language": "Language",
+    "cartLabel": "Cart",
     "cart_one": "Cart ({{count}} item)",
-    "cart_other": "Cart ({{count}} items)"
+    "cart_other": "Cart ({{count}} items)",
+    "howItWorks": "How it works",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "menuNav": "Menu"
   },
   "home": {
-    "title": "Fast and easy food delivery",
-    "subtitle": "From the best restaurants, straight to your door!",
-    "tagline": "Discover our restaurants",
-    "cta": "Find restaurants"
+    "rail": "EST. 2019 · REBUILT 2026",
+    "title": "Ramen, tacos and sushi from São Paulo and Rio, at your door.",
+    "lead": "Neighbourhood kitchens and one very fast shiba. Pick your city, fill your cart and follow your order on a live timeline.",
+    "shibaAlt": "A shiba inu with its tongue out, leaning out of a red circle, hungry for dinner",
+    "finder": {
+      "label": "Where should we deliver?",
+      "cities": "City",
+      "count_one": "{{count}} restaurant",
+      "count_other": "{{count}} restaurants",
+      "fees": "Delivery fees from {{fee}}"
+    },
+    "cta": "Find restaurants",
+    "ribbon": {
+      "ramen": "Ramen in 30 minutes",
+      "tacos": "Tacos tonight",
+      "sushi": "Sushi at your door",
+      "fogazza": "Fresh fogazza",
+      "ceviche": "Ceviche from Lima"
+    },
+    "how": {
+      "title": "Three taps to dinner",
+      "lead": "No account, no app to install. Your cart and your orders stay in this browser.",
+      "city": {
+        "title": "Pick your city",
+        "text": "São Paulo or Rio de Janeiro. We only show kitchens that deliver to you."
+      },
+      "cart": {
+        "title": "Fill your cart",
+        "text": "Add dishes with a note for the kitchen. Prices come straight from the restaurant."
+      },
+      "runs": {
+        "title": "Shiba runs",
+        "text": "Watch the kitchen move your order from received to your door, then rate the meal."
+      },
+      "note": "no onions"
+    },
+    "kitchens": {
+      "title_one": "{{cuisines}} cuisines, {{count}} kitchen",
+      "title_other": "{{cuisines}} cuisines, {{count}} kitchens",
+      "fallbackTitle": "Cuisines and kitchens",
+      "seeAll": "See all restaurants"
+    },
+    "featured": {
+      "title": "Open tonight in {{city}}",
+      "lead": "Each kitchen sets its own menu and fee. Closed ones still show their menu.",
+      "open": "Open",
+      "fee": "{{fee}} delivery"
+    },
+    "live": {
+      "title": "Follow every step, live",
+      "lead": "The kitchen moves your order on its board and your screen follows within seconds. No refresh.",
+      "progress": "Sample order progress",
+      "line": {
+        "received": "The kitchen got your order",
+        "preparing": "{{restaurant}} is cooking",
+        "out_for_delivery": "Shiba is on the way",
+        "delivered": "Delivered. Rate your meal"
+      },
+      "pause": "Pause",
+      "play": "Play",
+      "cta": "Start your order"
+    },
+    "board": {
+      "title": "Kitchens run one board",
+      "lead": "Each restaurant gets a panel: new orders land in Received, one tap moves them along. Customers only ever see a first name and a neighbourhood.",
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} items",
+      "cta": "Open the restaurant panel"
+    },
+    "close": {
+      "title": "Hungry? Shiba runs.",
+      "lead": "Pick a city and see who is cooking tonight.",
+      "cta": "Find restaurants"
+    }
   },
   "wakeUp": {
-    "message": "Waking up the demo server… (free hosting, up to a minute)"
+    "message": "Waking up the demo server…",
+    "title": "Free hosting takes a nap",
+    "body": "After 15 quiet minutes the API sleeps. The first request takes up to a minute; this box shows after three seconds and leaves on its own."
   },
   "demoNotice": {
-    "message": "This is a demo. Do not enter real personal data."
+    "message": "Demo project: orders and reviews are deleted after 48 hours. Don't enter real personal data."
+  },
+  "footer": {
+    "tagline": "Food from neighbourhood kitchens in São Paulo and Rio de Janeiro, delivered by a shiba.",
+    "order": "Order",
+    "kitchens": "Kitchens",
+    "restaurantPanel": "Restaurant panel",
+    "source": "Source on GitHub",
+    "language": "Language",
+    "english": "English",
+    "portuguese": "Português (Brasil)",
+    "copyright": "© {{year}} Shiba Delivery"
   },
   "address": {
     "title": "Where should we deliver?",
@@ -47,8 +137,7 @@
     "error": "Something went wrong.",
     "reconnecting": "Connection lost. Reconnecting…",
     "close": "Close",
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "errorBody": "The demo server may still be waking up. Give it a moment and try again."
   },
   "restaurants": {
     "title": "Restaurants",
@@ -59,7 +148,17 @@
     "closed": "Closed",
     "new": "New",
     "freeDelivery": "Free delivery",
-    "empty": "No restaurants found. Try another city:"
+    "empty": "Or try another city:",
+    "deliveringTo": "Delivering to",
+    "pickAddress": "Tell us where to deliver.",
+    "setAddress": "Set address",
+    "open": "Open",
+    "fee": "{{price}} delivery",
+    "count_one": "{{count}} restaurant",
+    "count_other": "{{count}} restaurants",
+    "emptyTitle": "Nothing cooking for that",
+    "emptyBody": "Try another dish or clear the category.",
+    "showAll": "Show all restaurants"
   },
   "cart": {
     "title": "Your cart",
@@ -69,18 +168,24 @@
     "subtotal": "Subtotal",
     "deliveryFee": "Delivery fee",
     "total": "Total",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "from": "From {{name}}",
+    "removeShort": "Remove",
+    "emptyHint": "Pick a dish to start an order."
   },
   "restaurant": {
     "notFound": "Restaurant not found",
     "backToList": "Back to restaurants",
     "closedNotice": "This restaurant is closed right now. Ordering is unavailable.",
-    "deliveryFee": "Delivery fee",
     "menu": "Menu",
-    "reviews": "Reviews",
+    "reviews": "What people said",
     "noReviews": "No reviews yet.",
     "add": "Add",
-    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
+    "openNow": "Open now",
+    "rating_one": "★ {{average}} · {{count}} review",
+    "rating_other": "★ {{average}} · {{count}} reviews",
+    "notFoundBody": "The link may be old, or this kitchen is no longer in the demo."
   },
   "product": {
     "quantity": "Quantity",
@@ -119,11 +224,16 @@
       "validation_error": "Some details are invalid. Check your information and try again.",
       "network_error": "Could not reach the server. Check your connection and try again.",
       "generic": "Could not place your order. Please try again."
-    }
+    },
+    "back": "Back to {{name}}",
+    "who": "Who is eating?",
+    "where": "Where to?",
+    "closedTitle": "{{name}} just closed",
+    "closedBody": "Your cart is saved. Pick another kitchen or come back later."
   },
   "order": {
     "title": "Order #{{number}}",
-    "notFound": "Order not found",
+    "notFound": "This order took another road",
     "backHome": "Back to home",
     "status": {
       "received": "Received",
@@ -133,17 +243,38 @@
     },
     "progress": "Order progress",
     "items": "Items",
-    "subtotal": "Subtotal",
     "deliveryFee": "Delivery fee",
     "total": "Total",
     "deliveryTo": "Delivery to {{neighborhood}}, {{city}}",
-    "deliveredAlt": "Order delivered",
     "myOrdersEmpty": "No orders yet",
-    "startOrdering": "Find a restaurant"
+    "startOrdering": "Find a restaurant",
+    "headline": {
+      "received": "The kitchen got it",
+      "preparing": "{{restaurant}} is cooking",
+      "out_for_delivery": "Shiba is on the way",
+      "delivered": "Delivered. Itadakimasu!"
+    },
+    "subline": {
+      "received": "They will start cooking in a moment.",
+      "preparing": "Your order is in the pan.",
+      "out_for_delivery": "Left the kitchen at {{time}}. Heading to {{neighborhood}}.",
+      "delivered": "Arrived at {{time}}. Enjoy your meal."
+    },
+    "stepDone": "Done",
+    "stepNext": "Next",
+    "rateLaterTitle": "Rate your meal once it arrives",
+    "rateLaterBody": "This page updates by itself every few seconds. You can close it and come back from My orders.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "savedTitle": "Saved in this browser",
+    "savedBody": "No account needed. Orders older than 48 hours are cleared from the demo.",
+    "orderAgain": "Order again",
+    "notFoundBody": "The link may be old, or the order was cleared after 48 hours.",
+    "myOrdersEmptyBody": "Your first bowl is a few taps away. Orders you place show up here."
   },
   "panel": {
     "title": "Restaurant panel",
-    "demoNote": "Demo panel — anyone can move orders.",
+    "demoNote": "Demo panel: anyone can move orders. Customers show here by first name and neighbourhood only.",
     "pickRestaurant": "Choose a restaurant to manage its orders.",
     "notFound": "Restaurant not found",
     "backToList": "Back to panels",
@@ -151,20 +282,36 @@
     "now": "now",
     "minutes": "{{count}} min",
     "conflict": "This order was already updated — refreshing",
-    "empty": "No orders",
-    "updateFailed": "Couldn't update the order — try again"
+    "empty": "Nothing here right now",
+    "updateFailed": "Couldn't update the order — try again",
+    "kicker": "Kitchen panel",
+    "showing": "Showing",
+    "exit": "Exit panel",
+    "boardTitle": "Tonight's orders",
+    "boardSubtitle": "Last 24 hours · updates every 5 seconds",
+    "notFoundBody": "The link may be old, or this kitchen is no longer in the demo.",
+    "noKitchens": "No kitchens yet",
+    "noKitchensBody": "The demo has no restaurants right now. Come back in a moment.",
+    "choose": "Choose a restaurant"
   },
   "review": {
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars",
-    "title": "Rate your order",
+    "title": "How was {{name}}?",
     "rating": "Rating",
     "comment": "Comment (optional)",
     "submit": "Submit review",
     "submitting": "Sending…",
     "ratingRequired": "Choose a rating from 1 to 5 stars.",
-    "yourReview": "Your review",
     "alreadyReviewed": "You already reviewed this order.",
-    "error": "Could not send your review. Try again."
+    "error": "Could not send your review. Try again.",
+    "hint": "Your rating shows on the restaurant page with your first name.",
+    "commentPlaceholder": "Crispy nachos, fast delivery…",
+    "thanks": "Thanks for your review"
+  },
+  "notFound": {
+    "title": "This page took another road",
+    "body": "The link may be old or mistyped.",
+    "back": "Back to the start"
   }
 }

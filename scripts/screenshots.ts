@@ -10,7 +10,9 @@ import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "docs/screenshots");
-const API = "http://localhost:8080/health";
+// SHOT_API_PORT: use a fresh API (clean demo data) when :8080 is taken by a dev server.
+const API_PORT = process.env.SHOT_API_PORT ?? "8080";
+const API = `http://localhost:${API_PORT}/health`;
 const WEB = "http://localhost:5173";
 
 const children: ChildProcess[] = [];
@@ -23,10 +25,19 @@ async function isUp(url: string) {
   }
 }
 
-async function ensure(url: string, args: string[]) {
+async function ensure(
+  url: string,
+  args: string[],
+  env: NodeJS.ProcessEnv = {},
+) {
   if (await isUp(url)) return;
   children.push(
-    spawn("npm", args, { cwd: root, stdio: "ignore", detached: true }),
+    spawn("npm", args, {
+      cwd: root,
+      stdio: "ignore",
+      detached: true,
+      env: { ...process.env, ...env },
+    }),
   );
   for (let i = 0; i < 120; i++) {
     if (await isUp(url)) return;
@@ -86,8 +97,10 @@ async function placeOrder(
 
 async function main() {
   await mkdir(out, { recursive: true });
-  await ensure(API, ["run", "dev", "-w", "@shiba/api"]);
-  await ensure(WEB, ["run", "dev", "-w", "@shiba/web"]);
+  await ensure(API, ["run", "dev", "-w", "@shiba/api"], { PORT: API_PORT });
+  await ensure(WEB, ["run", "dev", "-w", "@shiba/web"], {
+    VITE_API_URL: `http://localhost:${API_PORT}`,
+  });
 
   const browser = await chromium.launch();
   const context = await browser.newContext({
@@ -98,6 +111,11 @@ async function main() {
   const page = await context.newPage();
 
   await page.goto("/");
+  // Landing hero: let the entrance animations settle first.
+  await page.getByRole("img", { name: /shiba inu/i }).waitFor();
+  await page.waitForTimeout(2500);
+  await save(page, "landing");
+
   await page.getByRole("button", { name: "Find restaurants" }).click();
   await setAddress(page, "São Paulo - SP");
   await page

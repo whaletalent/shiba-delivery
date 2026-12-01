@@ -39,12 +39,21 @@ describe("WakeUpBanner", () => {
     expect(screen.queryByText(BANNER)).not.toBeInTheDocument();
 
     await act(() => vi.advanceTimersByTimeAsync(1));
-    expect(screen.getByText(BANNER)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(BANNER);
+    // Floating card (fixed, styled by .wakebox) so the page does not jump.
+    expect(screen.getByRole("status").closest(".wakebox")).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Free hosting takes a nap" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/After 15 quiet minutes/)).toBeInTheDocument();
 
     await act(async () => {
       resolve("ok");
       await vi.advanceTimersByTimeAsync(0);
     });
     expect(screen.queryByText(BANNER)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Free hosting takes a nap" }),
+    ).not.toBeInTheDocument();
   });
 });

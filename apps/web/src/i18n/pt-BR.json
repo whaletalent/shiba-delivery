@@ -1,23 +1,113 @@
 {
   "header": {
     "home": "Início do Shiba Delivery",
+    "mainNav": "Principal",
+    "restaurants": "Restaurantes",
     "myOrders": "Meus pedidos",
-    "panel": "Painel",
+    "forRestaurants": "Para restaurantes",
     "language": "Idioma",
+    "cartLabel": "Carrinho",
     "cart_one": "Carrinho ({{count}} item)",
-    "cart_other": "Carrinho ({{count}} itens)"
+    "cart_other": "Carrinho ({{count}} itens)",
+    "howItWorks": "Como funciona",
+    "openMenu": "Abrir menu",
+    "menu": "Menu",
+    "menuNav": "Menu"
   },
   "home": {
-    "title": "Delivery de comida rápido e fácil",
-    "subtitle": "Dos melhores restaurantes, direto para a sua casa!",
-    "tagline": "Conheça nossos restaurantes",
-    "cta": "Encontrar restaurantes"
+    "rail": "DESDE 2019 · REFEITO EM 2026",
+    "title": "Lámen, tacos e sushi de São Paulo e do Rio, na sua porta.",
+    "lead": "Cozinhas de bairro e um shiba muito rápido. Escolha sua cidade, monte o carrinho e acompanhe o pedido numa linha do tempo ao vivo.",
+    "shibaAlt": "Um shiba inu com a língua de fora, saindo de um círculo vermelho, com fome de jantar",
+    "finder": {
+      "label": "Onde devemos entregar?",
+      "cities": "Cidade",
+      "count_one": "{{count}} restaurante",
+      "count_other": "{{count}} restaurantes",
+      "fees": "Taxas de entrega a partir de {{fee}}"
+    },
+    "cta": "Encontrar restaurantes",
+    "ribbon": {
+      "ramen": "Lámen em 30 minutos",
+      "tacos": "Tacos hoje à noite",
+      "sushi": "Sushi na sua porta",
+      "fogazza": "Fogazza quentinha",
+      "ceviche": "Ceviche de Lima"
+    },
+    "how": {
+      "title": "Três toques até o jantar",
+      "lead": "Sem conta, sem app para instalar. Seu carrinho e seus pedidos ficam neste navegador.",
+      "city": {
+        "title": "Escolha sua cidade",
+        "text": "São Paulo ou Rio de Janeiro. Só mostramos cozinhas que entregam para você."
+      },
+      "cart": {
+        "title": "Monte o carrinho",
+        "text": "Adicione pratos com um recado para a cozinha. Os preços vêm direto do restaurante."
+      },
+      "runs": {
+        "title": "O shiba corre",
+        "text": "Veja a cozinha levar seu pedido de recebido até a sua porta e depois avalie a refeição."
+      },
+      "note": "sem cebola"
+    },
+    "kitchens": {
+      "title_one": "{{cuisines}} culinárias, {{count}} cozinha",
+      "title_other": "{{cuisines}} culinárias, {{count}} cozinhas",
+      "fallbackTitle": "Culinárias e cozinhas",
+      "seeAll": "Ver todos os restaurantes"
+    },
+    "featured": {
+      "title": "Abertos hoje em {{city}}",
+      "lead": "Cada cozinha define seu cardápio e sua taxa. As fechadas continuam mostrando o cardápio.",
+      "open": "Aberto",
+      "fee": "Entrega {{fee}}"
+    },
+    "live": {
+      "title": "Acompanhe cada etapa, ao vivo",
+      "lead": "A cozinha move seu pedido no quadro dela e a sua tela acompanha em segundos. Sem recarregar.",
+      "progress": "Progresso do pedido de exemplo",
+      "line": {
+        "received": "A cozinha recebeu seu pedido",
+        "preparing": "{{restaurant}} está cozinhando",
+        "out_for_delivery": "O shiba está a caminho",
+        "delivered": "Entregue. Avalie sua refeição"
+      },
+      "pause": "Pausar",
+      "play": "Continuar",
+      "cta": "Comece seu pedido"
+    },
+    "board": {
+      "title": "As cozinhas usam um só quadro",
+      "lead": "Cada restaurante tem um painel: pedidos novos chegam em Recebido e um toque os leva adiante. Clientes aparecem só com o primeiro nome e o bairro.",
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} itens",
+      "cta": "Abrir o painel do restaurante"
+    },
+    "close": {
+      "title": "Com fome? O shiba corre.",
+      "lead": "Escolha uma cidade e veja quem está cozinhando hoje.",
+      "cta": "Encontrar restaurantes"
+    }
   },
   "wakeUp": {
-    "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
+    "message": "Acordando o servidor da demo…",
+    "title": "A hospedagem gratuita tira uma soneca",
+    "body": "Depois de 15 minutos sem uso a API dorme. A primeira requisição leva até um minuto; este aviso aparece após três segundos e some sozinho."
   },
   "demoNotice": {
-    "message": "Isto é uma demonstração. Não informe dados pessoais reais."
+    "message": "Projeto de demonstração: pedidos e avaliações são apagados após 48 horas. Não informe dados pessoais reais."
+  },
+  "footer": {
+    "tagline": "Comida de cozinhas de bairro em São Paulo e no Rio de Janeiro, entregue por um shiba.",
+    "order": "Pedir",
+    "kitchens": "Cozinhas",
+    "restaurantPanel": "Painel do restaurante",
+    "source": "Código no GitHub",
+    "language": "Idioma",
+    "english": "English",
+    "portuguese": "Português (Brasil)",
+    "copyright": "© {{year}} Shiba Delivery"
   },
   "address": {
     "title": "Onde devemos entregar?",
@@ -47,8 +137,7 @@
     "error": "Algo deu errado.",
     "reconnecting": "Conexão perdida. Reconectando…",
     "close": "Fechar",
-    "previousSlide": "Slide anterior",
-    "nextSlide": "Próximo slide"
+    "errorBody": "O servidor da demo pode estar acordando. Espere um pouco e tente novamente."
   },
   "restaurants": {
     "title": "Restaurantes",
@@ -59,7 +148,17 @@
     "closed": "Fechado",
     "new": "Novo",
     "freeDelivery": "Entrega grátis",
-    "empty": "Nenhum restaurante encontrado. Tente outra cidade:"
+    "empty": "Ou tente outra cidade:",
+    "deliveringTo": "Entregando em",
+    "pickAddress": "Diga onde devemos entregar.",
+    "setAddress": "Definir endereço",
+    "open": "Aberto",
+    "fee": "Entrega {{price}}",
+    "count_one": "{{count}} restaurante",
+    "count_other": "{{count}} restaurantes",
+    "emptyTitle": "Nada no fogo por aqui",
+    "emptyBody": "Tente outro prato ou limpe a categoria.",
+    "showAll": "Ver todos os restaurantes"
   },
   "cart": {
     "title": "Seu carrinho",
@@ -69,18 +168,24 @@
     "subtotal": "Subtotal",
     "deliveryFee": "Taxa de entrega",
     "total": "Total",
-    "checkout": "Finalizar pedido"
+    "checkout": "Finalizar pedido",
+    "from": "De {{name}}",
+    "removeShort": "Remover",
+    "emptyHint": "Escolha um prato para começar um pedido."
   },
   "restaurant": {
     "notFound": "Restaurante não encontrado",
     "backToList": "Voltar aos restaurantes",
     "closedNotice": "Este restaurante está fechado agora. Não é possível pedir.",
-    "deliveryFee": "Taxa de entrega",
     "menu": "Cardápio",
-    "reviews": "Avaliações",
+    "reviews": "O que disseram",
     "noReviews": "Ainda não há avaliações.",
     "add": "Adicionar",
-    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
+    "openNow": "Aberto agora",
+    "rating_one": "★ {{average}} · {{count}} avaliação",
+    "rating_other": "★ {{average}} · {{count}} avaliações",
+    "notFoundBody": "O link pode estar antigo, ou esta cozinha não está mais na demo."
   },
   "product": {
     "quantity": "Quantidade",
@@ -119,11 +224,16 @@
       "validation_error": "Alguns dados são inválidos. Confira as informações e tente novamente.",
       "network_error": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
       "generic": "Não foi possível fazer seu pedido. Tente novamente."
-    }
+    },
+    "back": "Voltar para {{name}}",
+    "who": "Quem vai comer?",
+    "where": "Para onde?",
+    "closedTitle": "{{name}} acabou de fechar",
+    "closedBody": "Seu carrinho está salvo. Escolha outra cozinha ou volte mais tarde."
   },
   "order": {
     "title": "Pedido #{{number}}",
-    "notFound": "Pedido não encontrado",
+    "notFound": "Este pedido pegou outro caminho",
     "backHome": "Voltar ao início",
     "status": {
       "received": "Recebido",
@@ -133,17 +243,38 @@
     },
     "progress": "Andamento do pedido",
     "items": "Itens",
-    "subtotal": "Subtotal",
     "deliveryFee": "Taxa de entrega",
     "total": "Total",
     "deliveryTo": "Entrega em {{neighborhood}}, {{city}}",
-    "deliveredAlt": "Pedido entregue",
     "myOrdersEmpty": "Nenhum pedido ainda",
-    "startOrdering": "Encontrar um restaurante"
+    "startOrdering": "Encontrar um restaurante",
+    "headline": {
+      "received": "A cozinha recebeu",
+      "preparing": "{{restaurant}} está cozinhando",
+      "out_for_delivery": "O Shiba está a caminho",
+      "delivered": "Entregue. Itadakimasu!"
+    },
+    "subline": {
+      "received": "O preparo começa em instantes.",
+      "preparing": "Seu pedido está no fogo.",
+      "out_for_delivery": "Saiu da cozinha às {{time}}. Indo para {{neighborhood}}.",
+      "delivered": "Chegou às {{time}}. Bom apetite!"
+    },
+    "stepDone": "Feito",
+    "stepNext": "Em seguida",
+    "rateLaterTitle": "Avalie sua refeição quando ela chegar",
+    "rateLaterBody": "Esta página se atualiza sozinha a cada poucos segundos. Você pode fechá-la e voltar por Meus pedidos.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} itens",
+    "savedTitle": "Salvo neste navegador",
+    "savedBody": "Não precisa de conta. Pedidos com mais de 48 horas são apagados da demonstração.",
+    "orderAgain": "Pedir de novo",
+    "notFoundBody": "O link pode estar antigo, ou o pedido foi apagado após 48 horas.",
+    "myOrdersEmptyBody": "Sua primeira tigela está a poucos toques. Os pedidos que você fizer aparecem aqui."
   },
   "panel": {
     "title": "Painel do restaurante",
-    "demoNote": "Painel de demonstração — qualquer pessoa pode mover pedidos.",
+    "demoNote": "Painel de demonstração: qualquer pessoa pode mover pedidos. Clientes aparecem aqui só pelo primeiro nome e bairro.",
     "pickRestaurant": "Escolha um restaurante para gerenciar os pedidos.",
     "notFound": "Restaurante não encontrado",
     "backToList": "Voltar aos painéis",
@@ -151,20 +282,36 @@
     "now": "agora",
     "minutes": "{{count}} min",
     "conflict": "Este pedido já foi atualizado — atualizando",
-    "empty": "Sem pedidos",
-    "updateFailed": "Não foi possível atualizar o pedido — tente novamente"
+    "empty": "Nada por aqui agora",
+    "updateFailed": "Não foi possível atualizar o pedido — tente novamente",
+    "kicker": "Painel da cozinha",
+    "showing": "Mostrando",
+    "exit": "Sair do painel",
+    "boardTitle": "Pedidos de hoje",
+    "boardSubtitle": "Últimas 24 horas · atualiza a cada 5 segundos",
+    "notFoundBody": "O link pode estar antigo, ou esta cozinha não está mais na demo.",
+    "noKitchens": "Nenhuma cozinha ainda",
+    "noKitchensBody": "A demo está sem restaurantes agora. Volte daqui a pouco.",
+    "choose": "Escolha um restaurante"
   },
   "review": {
     "stars_one": "{{count}} estrela",
     "stars_other": "{{count}} estrelas",
-    "title": "Avalie seu pedido",
+    "title": "O que achou de {{name}}?",
     "rating": "Nota",
     "comment": "Comentário (opcional)",
     "submit": "Enviar avaliação",
     "submitting": "Enviando…",
     "ratingRequired": "Escolha uma nota de 1 a 5 estrelas.",
-    "yourReview": "Sua avaliação",
     "alreadyReviewed": "Você já avaliou este pedido.",
-    "error": "Não foi possível enviar sua avaliação. Tente novamente."
+    "error": "Não foi possível enviar sua avaliação. Tente novamente.",
+    "hint": "Sua nota aparece na página do restaurante com seu primeiro nome.",
+    "commentPlaceholder": "Nachos crocantes, entrega rápida…",
+    "thanks": "Obrigado pela avaliação"
+  },
+  "notFound": {
+    "title": "Esta página pegou outro caminho",
+    "body": "O link pode estar antigo ou com erro de digitação.",
+    "back": "Voltar ao início"
   }
 }

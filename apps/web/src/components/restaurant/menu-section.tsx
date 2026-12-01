@@ -1,59 +1,93 @@
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import type { Product, RestaurantDetail } from "@/components/restaurant/types";
-import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/format";
 import { imageUrl } from "@/lib/image";
 
+/** Decorative Japanese subtitle per cuisine (aria-hidden, not translated). */
+const CUISINE_JP: Record<string, string> = {
+  mexicana: "メキシコ料理",
+  italiana: "イタリア料理",
+  japonesa: "日本料理",
+  vegana: "ヴィーガン",
+  peruana: "ペルー料理",
+};
+const MENU_JP = "メニュー";
+
 type Props = {
   menu: RestaurantDetail["menu"];
+  category: string;
   open: boolean;
   onSelect: (product: Product) => void;
 };
 
-export function MenuSection({ menu, open, onSelect }: Props) {
+/**
+ * One section per menu group; each dish is a button that opens its dialog.
+ * Its name is "Add {dish}"; description and price are its description.
+ */
+export function MenuSection({ menu, category, open, onSelect }: Props) {
   const { t, i18n } = useTranslation();
+  const jp = CUISINE_JP[category] ?? MENU_JP;
+  const idBase = useId();
   return (
-    <div className="flex flex-col gap-6">
+    <>
       {menu.map((section) => (
-        <section key={section.id} className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">{section.title}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {section.products.map((p) => (
-              <li
-                key={p.id}
-                className="bg-card flex gap-3 rounded-xl border p-3"
-              >
-                <img
-                  src={imageUrl(p.image)}
-                  alt=""
-                  className="size-20 shrink-0 rounded-lg object-cover"
-                />
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <h3 className="font-semibold">{p.name}</h3>
-                  <p className="text-muted-foreground line-clamp-2 text-sm">
-                    {p.description}
-                  </p>
-                  <div className="mt-auto flex items-center justify-between gap-2">
-                    <span className="font-medium">
-                      {formatBRL(p.priceCents, i18n.language)}
+        <section key={section.id} className="sec">
+          <h2>
+            {section.title} <span aria-hidden="true">{jp}</span>
+          </h2>
+          <ul className="items">
+            {section.products.map((p) => {
+              const descId = `${idBase}-${p.id}-desc`;
+              const priceId = `${idBase}-${p.id}-price`;
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    className="item"
+                    disabled={!open}
+                    aria-label={`${t("restaurant.add")} ${p.name}`}
+                    aria-describedby={
+                      p.description ? `${descId} ${priceId}` : priceId
+                    }
+                    onClick={() => onSelect(p)}
+                  >
+                    <span className="item__img">
+                      <img src={imageUrl(p.image)} alt="" />
                     </span>
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={!open}
-                      aria-label={`${t("restaurant.add")} ${p.name}`}
-                      className="bg-brand hover:bg-brand/90 text-white"
-                      onClick={() => onSelect(p)}
-                    >
-                      {t("restaurant.add")}
-                    </Button>
-                  </div>
-                </div>
-              </li>
-            ))}
+                    <span className="item__body">
+                      <span className="item__name">{p.name}</span>
+                      {p.description && (
+                        <span id={descId} className="item__desc">
+                          {p.description}
+                        </span>
+                      )}
+                      <span className="item__foot">
+                        <span id={priceId} className="item__price num">
+                          {formatBRL(p.priceCents, i18n.language)}
+                        </span>
+                        <span className="plus" aria-hidden="true">
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.6"
+                            strokeLinecap="round"
+                          >
+                            <path d="M12 5v14M5 12h14" />
+                          </svg>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
-    </div>
+    </>
   );
 }

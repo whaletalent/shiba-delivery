@@ -74,8 +74,13 @@ describe("review form", () => {
       ),
     );
     renderOrder();
-    await screen.findByRole("heading", { name: "Order #42" });
-    expect(screen.queryByText("Rate your order")).not.toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        name: "Rate your meal once it arrives",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Submit review" })).toBeNull();
   });
 
   it("requires a rating", async () => {
@@ -120,11 +125,16 @@ describe("review form", () => {
     renderOrder();
     const user = userEvent.setup();
     expect(await screen.findByRole("radiogroup")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "How was Los Sombreros?" }),
+    ).toBeInTheDocument();
     expect(screen.getAllByRole("radio")).toHaveLength(5);
     await user.click(screen.getByRole("radio", { name: "4 stars" }));
     await user.type(screen.getByLabelText("Comment (optional)"), "Great tacos");
     await user.click(screen.getByRole("button", { name: "Submit review" }));
-    expect(await screen.findByText("Your review")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Thanks for your review" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("Great tacos")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "4 stars" })).toBeInTheDocument();
     expect(body).toEqual({ rating: 4, comment: "Great tacos" });
@@ -150,7 +160,7 @@ describe("review form", () => {
     await user.click(await screen.findByRole("radio", { name: "5 stars" }));
     await user.click(screen.getByRole("button", { name: "Submit review" }));
     await waitFor(() =>
-      expect(screen.getByText("Your review")).toBeInTheDocument(),
+      expect(screen.getByText("Thanks for your review")).toBeInTheDocument(),
     );
     expect(screen.getByText("Great tacos")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();

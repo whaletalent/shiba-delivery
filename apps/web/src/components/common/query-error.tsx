@@ -1,19 +1,22 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { ServerState } from "./states";
 
 type Props = { onRetry: () => void };
 
+/** Failed request: the wine server box with a retry button. */
 export function QueryError({ onRetry }: Props) {
   const { t } = useTranslation();
   return (
-    <div
+    <ServerState
       role="alert"
-      className="flex flex-col items-center gap-3 py-10 text-center"
-    >
-      <p className="text-muted-foreground">{t("common.error")}</p>
-      <Button variant="outline" onClick={onRetry}>
-        {t("common.retry")}
-      </Button>
-    </div>
+      title={t("common.error")}
+      body={t("common.errorBody")}
+      action={
+        <Button variant="peach" size="lg" onClick={onRetry}>
+          {t("common.retry")}
+        </Button>
+      }
+    />
   );
 }

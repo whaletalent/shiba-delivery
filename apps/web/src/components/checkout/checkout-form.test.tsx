@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -24,8 +24,30 @@ const address = {
   cep: "01000-000",
 };
 
+const detail = (over: object = {}) => ({
+  id: 1,
+  name: "Resto",
+  description: null,
+  open: true,
+  deliveryFeeCents: 500,
+  city: "São Paulo",
+  state: "SP",
+  neighborhood: "Centro",
+  street: "Rua B",
+  number: "1",
+  image: "restaurants/x.webp",
+  category: { slug: "italiana", title: "Italiana" },
+  rating: { average: null, count: 0 },
+  menu: [],
+  latestReviews: [],
+  ...over,
+});
+
 beforeEach(async () => {
   await i18n.changeLanguage("en");
+  server.use(
+    http.get(`${API_URL}/restaurants/1`, () => HttpResponse.json(detail())),
+  );
   useCartStore.setState({
     restaurant: { id: 1, name: "Resto", deliveryFeeCents: 500 },
     items: [
@@ -141,9 +163,70 @@ describe("checkout", () => {
     await fillAndSubmit(user);
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "This restaurant is closed right now.",
+      "Resto just closed",
     );
+    expect(screen.getByRole("button", { name: "Place order" })).toBeDisabled();
     expect(useCartStore.getState().items).toHaveLength(1);
+  });
+
+  it("blocks ordering when the restaurant is already closed", async () => {
+    server.use(
+      http.get(`${API_URL}/restaurants/1`, () =>
+        HttpResponse.json(detail({ open: false })),
+      ),
+    );
+    renderAt("/checkout");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Resto just closed",
+    );
+    expect(screen.getByRole("button", { name: "Place order" })).toBeDisabled();
+  });
+
+  it("shows other order errors in the summary", async () => {
+    const user = userEvent.setup();
+    server.use(
+      http.post(`${API_URL}/orders`, () =>
+        HttpResponse.json(
+          { error: { code: "rate_limited", message: "slow down" } },
+          { status: 429 },
+        ),
+      ),
+    );
+    renderAt("/checkout");
+
+    await fillAndSubmit(user);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Too many attempts.",
+    );
+    expect(
+      screen.getByRole("button", { name: "Place order" }),
+    ).not.toBeDisabled();
+  });
+
+  it("shows the contact and address panels beside the summary", async () => {
+    renderAt("/checkout");
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Checkout" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Back to Resto" })).toHaveAttribute(
+      "href",
+      "/restaurants/1",
+    );
+    expect(
+      screen.getByRole("heading", { name: "Who is eating?" }),
+    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Where to?" })).toBeVisible();
+    expect(screen.getByText("Rua A, 10")).toBeVisible();
+    const summary = screen.getByRole("complementary", { name: "Resto" });
+    expect(await within(summary).findByText("Italiana · Centro")).toBeVisible();
+    expect(within(summary).getByText("no onions")).toBeVisible();
+    // The total sits next to the label but stays out of the button's name.
+    expect(
+      screen.getByRole("button", { name: "Place order" }),
+    ).toHaveTextContent(/Place order\s*·\s*R\$55\.00/);
   });
 
   it("validates name and phone and clears errors as they are fixed", async () => {

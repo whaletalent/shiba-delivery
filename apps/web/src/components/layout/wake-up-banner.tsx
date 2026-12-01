@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { LoaderCircle } from "lucide-react";
+import { ServerState } from "@/components/common/states";
 
 export const WAKE_UP_DELAY_MS = 3000;
 
-/** Non-blocking notice shown while any request has been pending ≥ 3 s. */
+/**
+ * Non-blocking wine box (canvas `.box--wake`) shown while any request has
+ * been pending ≥ 3 s. It floats at the bottom of the viewport (out of the page
+ * flow) so the content underneath does not jump.
+ */
 export function WakeUpBanner() {
   const { t } = useTranslation();
   const pending = useIsFetching() + useIsMutating() > 0;
@@ -22,13 +26,14 @@ export function WakeUpBanner() {
 
   if (!pending || !slow) return null;
 
+  // Nothing to retry yet: the request is still pending, so no action.
   return (
-    <div
-      role="status"
-      className="bg-brand/10 text-foreground flex items-center justify-center gap-2 px-4 py-2 text-sm"
-    >
-      <LoaderCircle className="text-brand size-4 animate-spin" aria-hidden />
-      {t("wakeUp.message")}
+    <div className="wakebox">
+      <ServerState
+        pill={t("wakeUp.message")}
+        title={t("wakeUp.title")}
+        body={t("wakeUp.body")}
+      />
     </div>
   );
 }

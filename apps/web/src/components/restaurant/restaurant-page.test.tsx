@@ -99,6 +99,14 @@ describe("restaurant page", () => {
     expect(screen.getByText("Tasty!")).toBeInTheDocument();
   });
 
+  it("names each dish card 'Add {dish}' and describes it with its description and price", async () => {
+    useRestaurants(detail(1));
+    renderAt("/restaurants/1");
+
+    const card = await screen.findByRole("button", { name: "Add Margherita" });
+    expect(card).toHaveAccessibleDescription("Tomato and basil R$25.00");
+  });
+
   it("opens the dialog from a product card and closes by clearing the URL", async () => {
     const user = userEvent.setup();
     useRestaurants(detail(1));
@@ -203,10 +211,82 @@ describe("restaurant page", () => {
     expect(
       await screen.findByText(/This restaurant is closed right now/),
     ).toBeInTheDocument();
+    expect(screen.getByText("Closed")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Add Margherita" }),
     ).toBeDisabled();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("shows the cover, facts and back link", async () => {
+    useRestaurants(detail(1));
+    renderAt("/restaurants/1");
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Resto 1" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Open now")).toBeInTheDocument();
+    expect(screen.getByText("★ 4.5 · 1 review")).toBeInTheDocument();
+    expect(screen.getByText("Centro, São Paulo")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Restaurants in São Paulo" }),
+    ).toHaveAttribute("href", "/restaurants?city=sao+paulo");
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Pizzas" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "What people said" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the cart beside the menu and removes items from it", async () => {
+    const user = userEvent.setup();
+    useCartStore.setState({
+      restaurant: { id: 1, name: "Resto 1", deliveryFeeCents: 500 },
+      items: [
+        {
+          key: "k",
+          productId: 10,
+          name: "Margherita",
+          description: "",
+          priceCents: 2500,
+          image: "x",
+          quantity: 2,
+          comment: "no basil",
+        },
+      ],
+    });
+    useRestaurants(detail(1));
+    renderAt("/restaurants/1");
+
+    const aside = await screen.findByRole("complementary", {
+      name: "Your cart",
+    });
+    expect(within(aside).getByText("From Resto 1")).toBeInTheDocument();
+    expect(within(aside).getByText("no basil")).toBeInTheDocument();
+    expect(aside).toHaveTextContent(/Total\s*R\$\s?55\.00/);
+    expect(
+      within(aside).getByRole("link", { name: "Checkout" }),
+    ).toHaveAttribute("href", "/checkout");
+
+    await user.click(
+      within(aside).getByRole("button", { name: "Remove Margherita" }),
+    );
+    expect(within(aside).getByText("Your cart is empty.")).toBeInTheDocument();
+    expect(
+      within(aside).queryByRole("link", { name: "Checkout" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("cancel closes the product dialog without adding", async () => {
+    const user = userEvent.setup();
+    useRestaurants(detail(1));
+    const router = renderAt("/restaurants/1?product=10");
+
+    const dialog = await screen.findByRole("dialog", { name: "Margherita" });
+    await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(router.state.location.search).toEqual({}));
+    expect(useCartStore.getState().items).toEqual([]);
   });
 
   it("shows not found for an unknown restaurant", async () => {

@@ -1,9 +1,10 @@
 import { ORDER_STATUSES, type OrderStatus } from "@shiba/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { panelOrdersQuery } from "@/api/queries";
+import { STATUS_COLOR } from "@/components/order/status";
 import { ApiError, api, unwrap } from "@/lib/api";
 import { OrderCard } from "./order-card";
 import type { PanelData, PanelOrder } from "./types";
@@ -73,28 +74,25 @@ export function OrderBoard({ restaurantId, orders }: Props) {
   });
 
   return (
-    <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+    <div className="board">
       {ORDER_STATUSES.map((status) => (
         <section
           key={status}
           aria-labelledby={`col-${status}`}
-          className="bg-muted/40 min-w-64 flex-1 snap-start rounded-lg p-2 md:min-w-0"
+          className="col"
+          style={{ "--c": STATUS_COLOR[status] } as CSSProperties}
         >
-          <h2
-            id={`col-${status}`}
-            className="mb-2 flex items-center justify-between px-1 font-semibold"
-          >
-            <span>{t(`order.status.${status}`)}</span>
-            <span className="text-muted-foreground text-sm">
-              {orders[status].length}
-            </span>
+          <h2 id={`col-${status}`} className="col__h">
+            <b>
+              <i aria-hidden="true" />
+              {t(`order.status.${status}`)}
+            </b>
+            <span>{orders[status].length}</span>
           </h2>
           {orders[status].length === 0 ? (
-            <p className="text-muted-foreground px-1 text-sm">
-              {t("panel.empty")}
-            </p>
+            <p className="empty">{t("panel.empty")}</p>
           ) : (
-            <ul className="flex flex-col gap-2">
+            <ul className="cards">
               {orders[status].map((order) => (
                 <OrderCard
                   key={order.id}

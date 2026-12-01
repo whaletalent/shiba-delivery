@@ -1,44 +1,61 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { EmptyState } from "@/components/common/states";
+import { MyOrderRow } from "@/components/my-orders/my-order-row";
+import { buttonVariants } from "@/components/ui/button";
+import { imageUrl } from "@/lib/image";
 import { useMyOrdersStore } from "@/stores/my-orders";
+import "@/components/my-orders/my-orders.css";
 
 export const Route = createFileRoute("/orders/")({
   component: MyOrdersPage,
 });
 
 function MyOrdersPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const orders = useMyOrdersStore((s) => s.orders);
-  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t("header.myOrders")}</h1>
-      {orders.length === 0 ? (
-        <div className="flex flex-col items-start gap-2">
-          <p className="text-muted-foreground">{t("order.myOrdersEmpty")}</p>
-          <Link to="/" className="text-brand font-medium underline">
-            {t("order.startOrdering")}
-          </Link>
-        </div>
-      ) : (
-        <ul className="flex flex-col gap-2">
-          {orders.map((o) => (
-            <li key={o.publicId}>
+    <div className="mo wrap">
+      <div className="apptitle">
+        <h1 className="d">{t("header.myOrders")}</h1>
+      </div>
+      <div className="side">
+        {orders.length === 0 ? (
+          <EmptyState
+            title={t("order.myOrdersEmpty")}
+            body={t("order.myOrdersEmptyBody")}
+            action={
               <Link
-                to="/orders/$publicId"
-                params={{ publicId: o.publicId }}
-                className="hover:bg-muted flex flex-col rounded-lg border p-3"
+                to="/"
+                className={buttonVariants({ variant: "shu", size: "lg" })}
               >
-                <span className="font-semibold">{o.restaurantName}</span>
-                <span className="text-muted-foreground text-sm">
-                  {date.format(new Date(o.createdAt))}
-                </span>
+                {t("order.startOrdering")}
               </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+            }
+          />
+        ) : (
+          <ul className="list">
+            {orders.map((o) => (
+              <MyOrderRow key={o.publicId} saved={o} />
+            ))}
+          </ul>
+        )}
+        <aside className="hint" aria-labelledby="my-orders-saved">
+          {/* The empty state already shows the shiba; show it once. */}
+          {orders.length > 0 && (
+            <img src={imageUrl("brand/shiba.webp")} alt="" />
+          )}
+          <h2 id="my-orders-saved">{t("order.savedTitle")}</h2>
+          <p>{t("order.savedBody")}</p>
+          <Link
+            to="/restaurants"
+            className={buttonVariants({ variant: "shu", size: "lg" })}
+          >
+            {t("order.orderAgain")}
+          </Link>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -59,6 +59,7 @@ describe("cart sheet", () => {
     const sheet = await screen.findByRole("dialog", { name: "Seu carrinho" });
     expect(sheet).toHaveTextContent(/R\$\s68,50/);
     expect(norm(sheet.textContent)).toContain("R$ 73,50");
+    expect(within(sheet).getByText("De Resto")).toBeInTheDocument();
     expect(
       within(sheet).getByRole("link", { name: "Finalizar pedido" }),
     ).toHaveAttribute("href", "/checkout");
@@ -96,6 +97,9 @@ describe("cart sheet", () => {
       within(sheet).getByRole("button", { name: "Remover Suco" }),
     );
     expect(within(sheet).getByText("Seu carrinho está vazio.")).toBeVisible();
+    expect(
+      within(sheet).getByText("Escolha um prato para começar um pedido."),
+    ).toBeVisible();
     expect(
       within(sheet).queryByRole("link", { name: "Finalizar pedido" }),
     ).not.toBeInTheDocument();

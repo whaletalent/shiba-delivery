@@ -3,13 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { orderQuery } from "@/api/queries";
 import { QueryError } from "@/components/common/query-error";
-import { Reconnecting } from "@/components/common/reconnecting";
+import { NotFoundState } from "@/components/common/states";
+import { OrderHero } from "@/components/order/order-hero";
+import { OrderTicket } from "@/components/order/order-ticket";
+import { RateLater } from "@/components/order/rate-later";
 import { ReviewForm, YourReview } from "@/components/order/review-form";
-import { OrderDetails } from "@/components/order/order-details";
-import { StatusTimeline } from "@/components/order/status-timeline";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
-import { imageUrl } from "@/lib/image";
+import "@/components/order/order.css";
 
 export const Route = createFileRoute("/orders/$publicId")({
   // Errors stay in the query cache; the page shows them through useQuery.
@@ -24,10 +26,11 @@ export const Route = createFileRoute("/orders/$publicId")({
 
 function OrderSkeleton() {
   return (
-    <div className="flex flex-col gap-4">
-      <Skeleton className="h-8 w-1/2" />
-      <Skeleton className="h-40 w-full" />
-      <Skeleton className="h-32 w-full" />
+    <div className="wrap flex flex-col gap-4 py-7">
+      <Skeleton className="h-5 w-48" />
+      <Skeleton className="h-16 w-3/4" />
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-64 w-full" />
     </div>
   );
 }
@@ -35,54 +38,57 @@ function OrderSkeleton() {
 function NotFound() {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center gap-3 py-10 text-center">
-      <h1 className="text-2xl font-bold">{t("order.notFound")}</h1>
-      <Link to="/" className="text-brand font-medium underline">
-        {t("order.backHome")}
-      </Link>
-    </div>
+    <NotFoundState
+      title={t("order.notFound")}
+      body={t("order.notFoundBody")}
+      action={
+        <Link
+          to="/"
+          className={buttonVariants({ variant: "peach", size: "lg" })}
+        >
+          {t("order.backHome")}
+        </Link>
+      }
+    />
   );
 }
 
 function OrderPage() {
-  const { t } = useTranslation();
   const { publicId } = Route.useParams();
   const query = useQuery(orderQuery(publicId));
 
   if (query.isPending) return <OrderSkeleton />;
-  if (!query.data) {
-    return query.error instanceof ApiError && query.error.status === 404 ? (
-      <NotFound />
-    ) : (
-      <QueryError onRetry={() => void query.refetch()} />
+  // A 404 wins over cached data: the order was deleted (48 h cleanup) and
+  // polling has stopped, so "reconnecting" would never end.
+  const gone = query.error instanceof ApiError && query.error.status === 404;
+  if (!query.data || gone) {
+    return (
+      <div className="op wrap">
+        {gone ? (
+          <NotFound />
+        ) : (
+          <QueryError onRetry={() => void query.refetch()} />
+        )}
+      </div>
     );
   }
 
   const order = query.data;
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6">
-      {query.isError && <Reconnecting />}
-      <h1 className="text-2xl font-bold">
-        {t("order.title", { number: order.number })}
-      </h1>
-      {order.status === "delivered" && (
-        <img
-          src={imageUrl("brand/order-done.webp")}
-          alt={t("order.deliveredAlt")}
-          className="mx-auto max-h-48"
-        />
-      )}
-      <StatusTimeline
-        status={order.status}
-        statusChangedAt={order.statusChangedAt}
-      />
-      <OrderDetails order={order} />
-      {order.status === "delivered" &&
-        (order.review ? (
-          <YourReview review={order.review} />
-        ) : (
-          <ReviewForm publicId={publicId} restaurantId={order.restaurant.id} />
-        ))}
+    <div className="op">
+      <OrderHero order={order} reconnecting={query.isError} />
+      <div className="wrap op__body">
+        <div>
+          {order.status !== "delivered" ? (
+            <RateLater />
+          ) : order.review ? (
+            <YourReview review={order.review} />
+          ) : (
+            <ReviewForm publicId={publicId} restaurant={order.restaurant} />
+          )}
+        </div>
+        <OrderTicket order={order} />
+      </div>
     </div>
   );
 }

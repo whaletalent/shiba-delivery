@@ -44,6 +44,53 @@ describe("AddressForm", () => {
     await waitFor(() => expect(city).toHaveTextContent("São Paulo - SP"));
   });
 
+  it("starts from a made-up São Paulo address when none is saved", async () => {
+    render(
+      <QueryClientProvider client={newClient()}>
+        <AddressForm onSaved={() => {}} />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByLabelText("Neighborhood")).toHaveValue("Pinheiros");
+    expect(screen.getByLabelText("Street")).toHaveValue("Rua dos Pinheiros");
+    expect(screen.getByLabelText("Number")).toHaveValue("100");
+    expect(screen.getByLabelText("ZIP code (CEP)")).toHaveValue("05422-001");
+  });
+
+  it("starts empty for Rio de Janeiro", () => {
+    render(
+      <QueryClientProvider client={newClient()}>
+        <AddressForm
+          onSaved={() => {}}
+          defaultCity={{ city: "Rio de Janeiro", state: "RJ" }}
+        />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByLabelText("Street")).toHaveValue("");
+  });
+
+  it("does not keep a saved street when another city is chosen", () => {
+    useAddressStore.setState({
+      address: {
+        state: "SP",
+        city: "São Paulo",
+        neighborhood: "Brás",
+        street: "Rua A",
+        number: "10",
+        cep: "01000-000",
+      },
+    });
+    render(
+      <QueryClientProvider client={newClient()}>
+        <AddressForm
+          onSaved={() => {}}
+          defaultCity={{ city: "Rio de Janeiro", state: "RJ" }}
+        />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByLabelText("Street")).toHaveValue("");
+    expect(screen.getByLabelText("ZIP code (CEP)")).toHaveValue("");
+  });
+
   it("shows a validation error for an invalid CEP", async () => {
     const user = userEvent.setup();
     const onSaved = vi.fn();
@@ -52,9 +99,7 @@ describe("AddressForm", () => {
         <AddressForm onSaved={onSaved} />
       </QueryClientProvider>,
     );
-    await user.type(screen.getByLabelText("Neighborhood"), "Centro");
-    await user.type(screen.getByLabelText("Street"), "Rua A");
-    await user.type(screen.getByLabelText("Number"), "10");
+    await user.clear(screen.getByLabelText("ZIP code (CEP)"));
     await user.type(screen.getByLabelText("ZIP code (CEP)"), "123");
     await user.click(screen.getByRole("button", { name: "Save address" }));
 
@@ -78,10 +123,17 @@ describe("AddressForm", () => {
     await user.click(
       await screen.findByRole("button", { name: "Find restaurants" }),
     );
-    await user.type(await screen.findByLabelText("Neighborhood"), "Centro");
-    await user.type(screen.getByLabelText("Street"), "Rua A");
-    await user.type(screen.getByLabelText("Number"), "10");
-    await user.type(screen.getByLabelText("ZIP code (CEP)"), "01000-000");
+    const fields = {
+      Neighborhood: "Centro",
+      Street: "Rua A",
+      Number: "10",
+      "ZIP code (CEP)": "01000-000",
+    };
+    for (const [label, value] of Object.entries(fields)) {
+      const input = await screen.findByLabelText(label);
+      await user.clear(input);
+      await user.type(input, value);
+    }
     await user.click(screen.getByRole("button", { name: "Save address" }));
 
     await waitFor(() =>

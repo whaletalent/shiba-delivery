@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { api, unwrap } from "@/lib/api";
+import { api, ApiError, unwrap } from "@/lib/api";
 
 export type RestaurantFilters = {
   city?: string;
@@ -32,13 +32,25 @@ export const restaurantQuery = (id: number) =>
       unwrap(api.restaurants[":id"].$get({ param: { id: String(id) } })),
   });
 
-export const orderQuery = (publicId: string) =>
+/** Order status page polling; lists of saved orders poll more slowly. */
+export const ORDER_POLL_MS = 5000;
+export const SAVED_ORDER_POLL_MS = 30_000;
+
+/**
+ * Polls every `pollMs` until the order is delivered or gone: a 404 means the
+ * 48 h cleanup deleted it, so it never comes back.
+ */
+export const orderQuery = (publicId: string, pollMs = ORDER_POLL_MS) =>
   queryOptions({
     queryKey: ["order", publicId],
     queryFn: () =>
       unwrap(api.orders[":publicId"].$get({ param: { publicId } })),
-    refetchInterval: (query) =>
-      query.state.data?.status === "delivered" ? false : 5000,
+    refetchInterval: (query) => {
+      const { data, error } = query.state;
+      if (data?.status === "delivered") return false;
+      if (error instanceof ApiError && error.status === 404) return false;
+      return pollMs;
+    },
   });
 
 export const panelOrdersQuery = (restaurantId: number) =>

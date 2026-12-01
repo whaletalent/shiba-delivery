@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Stars } from "@/components/common/stars";
 import type { RestaurantDetail } from "@/components/restaurant/types";
 
+/** Latest reviews as peach cards, with a decorative Japanese subtitle. */
 export function ReviewsList({
   reviews,
 }: {
@@ -10,22 +11,24 @@ export function ReviewsList({
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">{t("restaurant.reviews")}</h2>
+    <section className="sec">
+      <h2>
+        {t("restaurant.reviews")} <span aria-hidden="true">レビュー</span>
+      </h2>
       {reviews.length === 0 ? (
-        <p className="text-muted-foreground">{t("restaurant.noReviews")}</p>
+        <p className="text-ink-muted m-0">{t("restaurant.noReviews")}</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="reviews">
           {reviews.map((r) => (
-            <li key={r.id} className="bg-card rounded-xl border p-3">
-              <div className="flex items-center justify-between gap-2 text-sm">
-                <span className="font-semibold">{r.customerName}</span>
-                <time dateTime={r.createdAt} className="text-muted-foreground">
-                  {date.format(new Date(r.createdAt))}
-                </time>
+            <li key={r.id} className="rev">
+              <div className="rev__head">
+                <span className="min-w-0 break-words">{r.customerName}</span>
+                <Stars value={r.rating} />
               </div>
-              <Stars value={r.rating} />
-              {r.comment && <p className="mt-1 text-sm">{r.comment}</p>}
+              <time dateTime={r.createdAt}>
+                {date.format(new Date(r.createdAt))}
+              </time>
+              {r.comment && <p className="rev__text">{r.comment}</p>}
             </li>
           ))}
         </ul>

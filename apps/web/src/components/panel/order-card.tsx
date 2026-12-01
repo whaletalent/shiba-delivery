@@ -1,6 +1,5 @@
 import { type OrderStatus, nextStatus } from "@shiba/shared";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import type { PanelOrder } from "./types";
@@ -11,6 +10,7 @@ type Props = {
   onAdvance: (order: PanelOrder, next: OrderStatus) => void;
 };
 
+/** Ticket on the board: number, age, customer, items, total, move button. */
 export function OrderCard({ order, pending, onAdvance }: Props) {
   const { t, i18n } = useTranslation();
   const next = nextStatus(order.status);
@@ -22,38 +22,39 @@ export function OrderCard({ order, pending, onAdvance }: Props) {
   );
 
   return (
-    <li className="bg-card flex flex-col gap-2 rounded-lg border p-3 text-sm">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="font-bold">#{order.number}</span>
-        <span className="text-muted-foreground text-xs">
+    <li className="card">
+      <div className="card__top">
+        <b>#{order.number}</b>
+        <span>
           {minutes < 1
             ? t("panel.now")
             : t("panel.minutes", { count: minutes })}
         </span>
       </div>
-      <div>
+      <p className="card__who">
         {order.customerFirstName} · {order.neighborhood}
-      </div>
-      <ul className="text-muted-foreground">
+      </p>
+      <ul className="card__items">
         {order.items.map((item, i) => (
           <li key={i}>
             {item.quantity}× {item.name}
-            {item.comment ? ` (${item.comment})` : ""}
+            {item.comment && <small>{item.comment}</small>}
           </li>
         ))}
       </ul>
-      <div className="font-medium">
-        {formatBRL(order.totalCents, i18n.language)}
+      <div className="card__foot">
+        <b className="num">{formatBRL(order.totalCents, i18n.language)}</b>
+        {next && (
+          <button
+            type="button"
+            className="mv"
+            disabled={pending}
+            onClick={() => onAdvance(order, next)}
+          >
+            {t("panel.moveTo", { status: t(`order.status.${next}`) })}
+          </button>
+        )}
       </div>
-      {next && (
-        <Button
-          size="sm"
-          disabled={pending}
-          onClick={() => onAdvance(order, next)}
-        >
-          {t("panel.moveTo", { status: t(`order.status.${next}`) })}
-        </Button>
-      )}
     </li>
   );
 }

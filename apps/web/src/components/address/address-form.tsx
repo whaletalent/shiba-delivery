@@ -16,6 +16,13 @@ import {
 import { useAddressStore } from "@/stores/address";
 
 const DEFAULT_CITY = { city: "São Paulo", state: "SP" };
+/** A made-up São Paulo address so the demo can be tried in one click. */
+const DEMO_ADDRESS = {
+  neighborhood: "Pinheiros",
+  street: "Rua dos Pinheiros",
+  number: "100",
+  cep: "05422-001",
+};
 
 type TextField =
   "neighborhood" | "street" | "number" | "cep" | "complement" | "reference";
@@ -29,23 +36,36 @@ const TEXT_FIELDS: { name: TextField; autoComplete: string }[] = [
   { name: "reference", autoComplete: "off" },
 ];
 
-type Props = { onSaved: (address: Address) => void };
+type Props = {
+  onSaved: (address: Address) => void;
+  /** Preselects this city (e.g. picked on the landing) over the saved one. */
+  defaultCity?: Pick<Address, "city" | "state">;
+};
 
-export function AddressForm({ onSaved }: Props) {
+export function AddressForm({ onSaved, defaultCity }: Props) {
   const { t } = useTranslation();
   const saved = useAddressStore((s) => s.address);
   const setAddress = useAddressStore((s) => s.setAddress);
   const cities = useQuery(citiesQuery());
 
+  const city = defaultCity?.city ?? saved?.city ?? DEFAULT_CITY.city;
+  /** Street fields for a city: the saved ones when they belong to it, the demo address for São Paulo, else empty. */
+  const streetFor = (c: string) =>
+    saved?.city === c
+      ? saved
+      : c === DEFAULT_CITY.city
+        ? DEMO_ADDRESS
+        : { neighborhood: "", street: "", number: "", cep: "" };
+  const start = streetFor(city);
   const defaultValues: Address = {
-    state: saved?.state ?? DEFAULT_CITY.state,
-    city: saved?.city ?? DEFAULT_CITY.city,
-    neighborhood: saved?.neighborhood ?? "",
-    street: saved?.street ?? "",
-    number: saved?.number ?? "",
-    cep: saved?.cep ?? "",
-    complement: saved?.complement ?? "",
-    reference: saved?.reference ?? "",
+    state: defaultCity?.state ?? saved?.state ?? DEFAULT_CITY.state,
+    city,
+    neighborhood: start.neighborhood,
+    street: start.street,
+    number: start.number,
+    cep: start.cep,
+    complement: saved?.city === city ? (saved.complement ?? "") : "",
+    reference: saved?.city === city ? (saved.reference ?? "") : "",
   };
 
   const form = useForm({
@@ -74,7 +94,9 @@ export function AddressForm({ onSaved }: Props) {
       <form.Field name="city">
         {(field) => (
           <div className="grid gap-1.5">
-            <Label htmlFor="address-city">{t("address.city")}</Label>
+            <Label htmlFor="address-city" className="font-bold">
+              {t("address.city")}
+            </Label>
             {cities.isError ? (
               <div className="flex items-center gap-2 text-sm" role="alert">
                 <span className="text-destructive">
@@ -82,8 +104,8 @@ export function AddressForm({ onSaved }: Props) {
                 </span>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="ink"
+                  className="min-h-11"
                   onClick={() => void cities.refetch()}
                 >
                   {t("common.retry")}
@@ -95,11 +117,21 @@ export function AddressForm({ onSaved }: Props) {
                 onValueChange={(key) => {
                   const city = cities.data?.find((c) => c.key === key);
                   if (!city) return;
+                  if (city.city === field.state.value) return;
                   field.handleChange(city.city);
                   form.setFieldValue("state", city.state);
+                  // never keep one city's street under another city
+                  const next = streetFor(city.city);
+                  form.setFieldValue("neighborhood", next.neighborhood);
+                  form.setFieldValue("street", next.street);
+                  form.setFieldValue("number", next.number);
+                  form.setFieldValue("cep", next.cep);
                 }}
               >
-                <SelectTrigger id="address-city" className="w-full">
+                <SelectTrigger
+                  id="address-city"
+                  className="bg-surface min-h-12 w-full rounded-sm border-2"
+                >
                   <SelectValue placeholder={t("address.cityPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -125,7 +157,7 @@ export function AddressForm({ onSaved }: Props) {
             const invalid = field.state.meta.errors.length > 0;
             return (
               <div className="grid gap-1.5">
-                <Label htmlFor={`address-${name}`}>
+                <Label htmlFor={`address-${name}`} className="font-bold">
                   {t(`address.${name}`)}
                   {name === "complement" || name === "reference"
                     ? ` (${t("address.optional")})`
@@ -133,6 +165,7 @@ export function AddressForm({ onSaved }: Props) {
                 </Label>
                 <Input
                   id={`address-${name}`}
+                  className="bg-surface h-12 rounded-sm border-2 text-base"
                   name={name}
                   autoComplete={autoComplete}
                   value={field.state.value ?? ""}
@@ -157,7 +190,7 @@ export function AddressForm({ onSaved }: Props) {
         </form.Field>
       ))}
 
-      <Button type="submit" className="bg-brand hover:bg-brand/90 text-white">
+      <Button type="submit" variant="shu" size="lg" className="mt-1">
         {t("address.save")}
       </Button>
     </form>

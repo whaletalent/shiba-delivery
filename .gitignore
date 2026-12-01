@@ -30,3 +30,6 @@ npm-debug.log*
 .data/
 test-results/
 playwright-report/
+graphify-out/
+.design/
+.reanimate/
