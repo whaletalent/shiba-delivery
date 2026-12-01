@@ -5,7 +5,7 @@ import "@/i18n";
 import { mediaQueryList } from "./media";
 import { server } from "./msw";
 
-// jsdom lacks these browser APIs (Embla carousel, route scrolling).
+// jsdom lacks these browser APIs (route scrolling).
 window.scrollTo = vi.fn();
 window.matchMedia ??= (query: string) => mediaQueryList(query);
 globalThis.ResizeObserver ??= class {
