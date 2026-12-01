@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { OrderStatus } from "@shiba/shared";
@@ -41,10 +42,14 @@ export function PanelTeaser() {
   const { t } = useTranslation();
   return (
     <section className="sec kitchen" aria-labelledby="board-title">
-      <img
+      <span
         className="kitchen__carp"
-        src={imageUrl("illustrations/carp.svg")}
-        alt=""
+        aria-hidden="true"
+        style={
+          {
+            "--carp": `url(${imageUrl("illustrations/carp.svg")})`,
+          } as CSSProperties
+        }
       />
       <div className="wrap">
         <div className="sec__head">

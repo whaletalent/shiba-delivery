@@ -42,7 +42,7 @@ export function Featured() {
           {restaurants.isPending
             ? Array.from({ length: COUNT }, (_, i) => (
                 <li key={i}>
-                  <Skeleton className="aspect-[4/3] rounded-t-full" />
+                  <Skeleton className="aspect-[4/3] rounded-md" />
                 </li>
               ))
             : picks.map((r) => (
@@ -50,7 +50,7 @@ export function Featured() {
                   <Link
                     to="/restaurants/$restaurantId"
                     params={{ restaurantId: String(r.id) }}
-                    className="rcard lift"
+                    className="ocard rcard lift"
                   >
                     <Arch className={r.open ? undefined : "grayscale"}>
                       <img src={imageUrl(r.image)} alt="" />
@@ -68,18 +68,23 @@ export function Featured() {
                         {t("home.featured.open")}
                       </Stamp>
                     )}
-                    <h3>{r.name}</h3>
-                    <p>
-                      <span>{r.category.title}</span>
-                      <span>{r.neighborhood}</span>
-                      <span className="num">
-                        {r.deliveryFeeCents === 0
-                          ? t("restaurants.freeDelivery")
-                          : t("home.featured.fee", {
-                              fee: formatBRL(r.deliveryFeeCents, i18n.language),
-                            })}
-                      </span>
-                    </p>
+                    <div className="ocard__body">
+                      <h3>{r.name}</h3>
+                      <p>
+                        <span>{r.category.title}</span>
+                        <span>{r.neighborhood}</span>
+                        <span className="num">
+                          {r.deliveryFeeCents === 0
+                            ? t("restaurants.freeDelivery")
+                            : t("home.featured.fee", {
+                                fee: formatBRL(
+                                  r.deliveryFeeCents,
+                                  i18n.language,
+                                ),
+                              })}
+                        </span>
+                      </p>
+                    </div>
                   </Link>
                 </li>
               ))}

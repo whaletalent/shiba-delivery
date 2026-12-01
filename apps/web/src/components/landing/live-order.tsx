@@ -72,7 +72,10 @@ export function LiveOrder() {
                 <span className="road__fill" />
                 <span className="road__run">
                   <span className="road__dog">
-                    <img src={imageUrl("brand/shiba.webp")} alt="" />
+                    <img
+                      src={imageUrl("illustrations/shiba-run.webp")}
+                      alt=""
+                    />
                   </span>
                 </span>
               </div>

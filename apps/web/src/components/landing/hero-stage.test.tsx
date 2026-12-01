@@ -36,8 +36,10 @@ function renderStage() {
     ...view,
     area,
     circle: () => layer("circle").style.transform,
-    body: () => layer("body").style.transform,
     dog: () => layer("dog").style.transform,
+    ear: () => layer("earR").style.transform,
+    irises: () =>
+      shiba.querySelector<HTMLElement>(".shb__eyes img")!.style.transform,
   };
 }
 
@@ -69,7 +71,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("HeroStage pointer tracking", () => {
   it("starts centred", () => {
     const s = renderStage();
-    expect(s.circle()).toBe("translate(0px)");
+    expect(s.ear()).toBe("rotate(0deg)");
   });
 
   it("moves the layers once per frame", () => {
@@ -77,13 +79,14 @@ describe("HeroStage pointer tracking", () => {
     move(s.area);
     move(s.area);
     expect(frames.size).toBe(1);
-    expect(s.circle()).toBe("translate(0px)");
+    expect(s.ear()).toBe("rotate(0deg)");
 
     flushFrames();
-    expect(s.circle()).toBe("translate(-7.5px, -5px)");
-    // the body wrapper follows the circle; the dog moves relative to it
-    expect(s.body()).toBe("translate(-7.5px, -5px)");
-    expect(s.dog()).toBe("translate(11.5px, 7.5px) rotate(1.25deg)");
+    // the circle and the dog stay put; ears and eyes follow the pointer
+    expect(s.circle()).toBe("");
+    expect(s.dog()).toBe("");
+    expect(s.ear()).toBe("rotate(3.75deg)");
+    expect(s.irises()).toBe("translate(0.38%, 0.17%)");
   });
 
   it("goes back to the centre on pointer leave", () => {
@@ -92,7 +95,7 @@ describe("HeroStage pointer tracking", () => {
     flushFrames();
     fireEvent.pointerLeave(s.area);
     flushFrames();
-    expect(s.circle()).toBe("translate(0px)");
+    expect(s.ear()).toBe("rotate(0deg)");
   });
 
   it("ignores touch and coarse pointers", () => {
@@ -108,7 +111,7 @@ describe("HeroStage pointer tracking", () => {
     const s = renderStage();
     move(s.area);
     expect(frames.size).toBe(0);
-    expect(s.circle()).toBe("translate(0px)");
+    expect(s.ear()).toBe("rotate(0deg)");
   });
 
   it("cancels a pending frame on unmount", () => {

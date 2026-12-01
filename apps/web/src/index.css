@@ -406,6 +406,49 @@
     display: block;
     transition: transform 500ms var(--ease-out);
   }
+  /* card language (home + restaurant list): square-ish corners, a soft
+     shadow and a white panel that overlaps the bottom of the picture */
+  .ocard {
+    --card-r: 4px;
+    --card-shadow: 0 10px 24px rgba(61, 0, 32, 0.12);
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .ocard .arch {
+    border-radius: 6px;
+  }
+  .ocard__body {
+    position: relative;
+    margin: -56px 8% 0;
+    padding: var(--space-5) var(--space-4);
+    background: var(--surface-raised);
+    border-radius: var(--card-r);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+  }
+  /* lift the white panel on hover, not the (transparent) link box */
+  .ocard.lift:hover {
+    box-shadow: none;
+  }
+  .ocard__body {
+    transition: box-shadow var(--dur-ui) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ocard:hover .ocard__body {
+      box-shadow: 0 16px 32px rgba(61, 0, 32, 0.18);
+    }
+  }
+  .ocard h3 {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .ocard p {
+    margin: var(--space-2) 0 0;
+    font: 500 14px/1.5 var(--font-sans);
+    color: var(--ink-muted);
+  }
+
   .lift {
     transition:
       transform var(--dur-ui) var(--ease-out),

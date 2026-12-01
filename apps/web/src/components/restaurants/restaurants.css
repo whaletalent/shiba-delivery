@@ -150,14 +150,9 @@
       opacity: 0.6;
     }
     .card {
-      display: block;
+      display: flex;
+      flex-direction: column;
       height: 100%;
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--surface-raised);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--space-2) var(--space-2) var(--space-4);
     }
     .card__media {
       position: relative;
@@ -167,24 +162,24 @@
     }
     .card .stamp {
       position: absolute;
-      top: var(--space-2);
-      right: var(--space-2);
+      top: var(--space-3);
+      right: var(--space-3);
+    }
+    .card .ocard__body {
+      flex: 1;
     }
     .card h2 {
       font: 400 26px/1.1 var(--font-display);
-      margin: var(--space-3) var(--space-2) var(--space-1);
       overflow-wrap: anywhere;
     }
     .card[data-closed="true"] .arch img {
       filter: grayscale(0.75);
     }
     .meta {
-      margin: 0 var(--space-2);
-      font: 500 14px/1.5 var(--font-sans);
-      color: var(--ink-muted);
       display: flex;
-      column-gap: var(--space-3);
+      justify-content: center;
       flex-wrap: wrap;
+      column-gap: var(--space-3);
     }
     .meta b {
       color: var(--ink);

@@ -1,32 +1,41 @@
-import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { TextLoop } from "./text-loop";
 
 const PHRASES = ["ramen", "tacos", "sushi", "fogazza", "ceviche"] as const;
 
-/** Tilted indigo marquee under the hero; decorative, so hidden from readers. */
+/**
+ * Two crossing ribbons under the hero (React Bits' TextLoop, wave shape):
+ * an indigo band and a red one running the other way, in the brand fonts.
+ * Decorative, so hidden from readers.
+ */
 export function Ribbon() {
   const { t } = useTranslation();
-  const run = (
-    <span>
-      {PHRASES.map((key, i) => (
-        <Fragment key={key}>
-          {t(`home.ribbon.${key}`)} <i className="star">✦</i>
-          {i === 2 && (
-            <>
-              シバ便 <i className="star">✦</i>
-            </>
-          )}
-        </Fragment>
-      ))}
-    </span>
-  );
+  const words = PHRASES.map((key) => t(`home.ribbon.${key}`));
+  // Each band holds about one path length of text (the loop never squeezes it).
+  const text = [words[0], "シバ便", words[1]].join(" ✦ ");
+  const crossText = [words[2], words[3], "シバ便", words[4]].join(" ✦ ");
+
   return (
-    <div className="ribbon" aria-hidden="true">
-      {/* Two identical runs: the track slides by half its width and loops. */}
-      <div className="ribbon__track">
-        {run}
-        {run}
-      </div>
+    <div className="ribbon">
+      <TextLoop
+        text={text}
+        crossText={crossText}
+        shape="wave"
+        curviness={26}
+        speed={70}
+        ribbonWidth={84}
+        ribbonColor="#334C76"
+        color="#FFE5DA"
+        cross
+        crossAngle={10}
+        crossColor="#CF0414"
+        crossTextColor="#FFF5F0"
+        fontSize={38}
+        fontWeight={400}
+        fontFamily="var(--font-display)"
+        letterSpacing={1}
+        fit="slice"
+      />
     </div>
   );
 }

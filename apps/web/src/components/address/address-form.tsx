@@ -16,6 +16,13 @@ import {
 import { useAddressStore } from "@/stores/address";
 
 const DEFAULT_CITY = { city: "São Paulo", state: "SP" };
+/** A made-up São Paulo address so the demo can be tried in one click. */
+const DEMO_ADDRESS = {
+  neighborhood: "Pinheiros",
+  street: "Rua dos Pinheiros",
+  number: "100",
+  cep: "05422-001",
+};
 
 type TextField =
   "neighborhood" | "street" | "number" | "cep" | "complement" | "reference";
@@ -41,15 +48,24 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
   const setAddress = useAddressStore((s) => s.setAddress);
   const cities = useQuery(citiesQuery());
 
+  const city = defaultCity?.city ?? saved?.city ?? DEFAULT_CITY.city;
+  /** Street fields for a city: the saved ones when they belong to it, the demo address for São Paulo, else empty. */
+  const streetFor = (c: string) =>
+    saved?.city === c
+      ? saved
+      : c === DEFAULT_CITY.city
+        ? DEMO_ADDRESS
+        : { neighborhood: "", street: "", number: "", cep: "" };
+  const start = streetFor(city);
   const defaultValues: Address = {
     state: defaultCity?.state ?? saved?.state ?? DEFAULT_CITY.state,
-    city: defaultCity?.city ?? saved?.city ?? DEFAULT_CITY.city,
-    neighborhood: saved?.neighborhood ?? "",
-    street: saved?.street ?? "",
-    number: saved?.number ?? "",
-    cep: saved?.cep ?? "",
-    complement: saved?.complement ?? "",
-    reference: saved?.reference ?? "",
+    city,
+    neighborhood: start.neighborhood,
+    street: start.street,
+    number: start.number,
+    cep: start.cep,
+    complement: saved?.city === city ? (saved.complement ?? "") : "",
+    reference: saved?.city === city ? (saved.reference ?? "") : "",
   };
 
   const form = useForm({
@@ -101,8 +117,15 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
                 onValueChange={(key) => {
                   const city = cities.data?.find((c) => c.key === key);
                   if (!city) return;
+                  if (city.city === field.state.value) return;
                   field.handleChange(city.city);
                   form.setFieldValue("state", city.state);
+                  // never keep one city's street under another city
+                  const next = streetFor(city.city);
+                  form.setFieldValue("neighborhood", next.neighborhood);
+                  form.setFieldValue("street", next.street);
+                  form.setFieldValue("number", next.number);
+                  form.setFieldValue("cep", next.cep);
                 }}
               >
                 <SelectTrigger

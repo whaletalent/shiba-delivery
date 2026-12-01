@@ -58,10 +58,13 @@ function OrderPage() {
   const query = useQuery(orderQuery(publicId));
 
   if (query.isPending) return <OrderSkeleton />;
-  if (!query.data) {
+  // A 404 wins over cached data: the order was deleted (48 h cleanup) and
+  // polling has stopped, so "reconnecting" would never end.
+  const gone = query.error instanceof ApiError && query.error.status === 404;
+  if (!query.data || gone) {
     return (
       <div className="op wrap">
-        {query.error instanceof ApiError && query.error.status === 404 ? (
+        {gone ? (
           <NotFound />
         ) : (
           <QueryError onRetry={() => void query.refetch()} />

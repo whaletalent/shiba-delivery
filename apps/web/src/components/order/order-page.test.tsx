@@ -162,6 +162,33 @@ describe("order page", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
+  it("shows not found once an open order is deleted, not a reconnecting banner", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let calls = 0;
+    server.use(
+      http.get(`${API_URL}/orders/abc123`, () => {
+        calls += 1;
+        return calls === 1
+          ? HttpResponse.json(baseOrder)
+          : HttpResponse.json(
+              { error: { code: "not_found", message: "Order not found" } },
+              { status: 404 },
+            );
+      }),
+    );
+    renderAt("/orders/abc123");
+    await screen.findByRole("heading", { name: "The kitchen got it" });
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "This order took another road",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Connection lost. Reconnecting…")).toBeNull();
+  });
+
   it("shows not found for an unknown order and stops polling it", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     let calls = 0;

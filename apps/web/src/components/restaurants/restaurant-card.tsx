@@ -12,7 +12,7 @@ type RestaurantSummary = InferResponseType<
   200
 >[number];
 
-/** Arch photo card: Closed / New / Open stamp, cuisine, area, fee, rating. */
+/** Photo card with a white panel overlapping it (home card language): stamp, name, cuisine, area, fee, rating. */
 export function RestaurantCard({
   restaurant: r,
 }: {
@@ -24,7 +24,7 @@ export function RestaurantCard({
     <Link
       to="/restaurants/$restaurantId"
       params={{ restaurantId: String(r.id) }}
-      className="card lift"
+      className="ocard card lift"
       data-closed={!r.open}
     >
       {/* The stamp sits outside the arch so its rounded top cannot clip it. */}
@@ -40,23 +40,25 @@ export function RestaurantCard({
           <Stamp tone="ramune">{t("restaurants.open")}</Stamp>
         )}
       </div>
-      <h2>{r.name}</h2>
-      <p className="meta">
-        <span>{r.category.title}</span>
-        <span>{r.neighborhood}</span>
-        <span className="num">
-          {r.deliveryFeeCents === 0
-            ? t("restaurants.freeDelivery")
-            : t("restaurants.fee", {
-                price: formatBRL(r.deliveryFeeCents, i18n.language),
-              })}
-        </span>
-        {!isNew && (
-          <b className="num">
-            ★ {r.rating.average?.toFixed(1)} ({r.rating.count})
-          </b>
-        )}
-      </p>
+      <div className="ocard__body">
+        <h2>{r.name}</h2>
+        <p className="meta">
+          <span>{r.category.title}</span>
+          <span>{r.neighborhood}</span>
+          <span className="num">
+            {r.deliveryFeeCents === 0
+              ? t("restaurants.freeDelivery")
+              : t("restaurants.fee", {
+                  price: formatBRL(r.deliveryFeeCents, i18n.language),
+                })}
+          </span>
+          {!isNew && (
+            <b className="num">
+              ★ {r.rating.average?.toFixed(1)} ({r.rating.count})
+            </b>
+          )}
+        </p>
+      </div>
     </Link>
   );
 }

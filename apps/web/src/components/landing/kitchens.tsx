@@ -59,7 +59,7 @@ export function Kitchens() {
             {loading
               ? [0, 1, 2, 3, 4].map((i) => (
                   <li key={i}>
-                    <Skeleton className="aspect-[3/4] rounded-t-full" />
+                    <Skeleton className="aspect-[4/5] rounded-md" />
                   </li>
                 ))
               : cuisines.map((c) => (
@@ -67,13 +67,15 @@ export function Kitchens() {
                     <Link
                       to="/restaurants"
                       search={{ category: c.slug }}
-                      className="cui lift"
+                      className="ocard cui lift"
                     >
                       <Arch>
                         <img src={imageUrl(c.image)} alt="" />
                       </Arch>
-                      <h3>{c.title}</h3>
-                      <p>{c.names.join(", ")}</p>
+                      <div className="ocard__body">
+                        <h3>{c.title}</h3>
+                        <p>{c.names.join(", ")}</p>
+                      </div>
                     </Link>
                   </li>
                 ))}
