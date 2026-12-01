@@ -11,7 +11,7 @@ export function QueryError({ onRetry }: Props) {
       className="flex flex-col items-center gap-3 py-10 text-center"
     >
       <p className="text-muted-foreground">{t("common.error")}</p>
-      <Button variant="outline" onClick={onRetry}>
+      <Button variant="ink" size="lg" onClick={onRetry}>
         {t("common.retry")}
       </Button>
     </div>

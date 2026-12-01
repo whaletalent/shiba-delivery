@@ -78,7 +78,9 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
       <form.Field name="city">
         {(field) => (
           <div className="grid gap-1.5">
-            <Label htmlFor="address-city">{t("address.city")}</Label>
+            <Label htmlFor="address-city" className="font-bold">
+              {t("address.city")}
+            </Label>
             {cities.isError ? (
               <div className="flex items-center gap-2 text-sm" role="alert">
                 <span className="text-destructive">
@@ -86,8 +88,8 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
                 </span>
                 <Button
                   type="button"
-                  variant="outline"
-                  size="sm"
+                  variant="ink"
+                  className="min-h-11"
                   onClick={() => void cities.refetch()}
                 >
                   {t("common.retry")}
@@ -103,7 +105,10 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
                   form.setFieldValue("state", city.state);
                 }}
               >
-                <SelectTrigger id="address-city" className="w-full">
+                <SelectTrigger
+                  id="address-city"
+                  className="bg-surface min-h-12 w-full rounded-sm border-2"
+                >
                   <SelectValue placeholder={t("address.cityPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -129,7 +134,7 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
             const invalid = field.state.meta.errors.length > 0;
             return (
               <div className="grid gap-1.5">
-                <Label htmlFor={`address-${name}`}>
+                <Label htmlFor={`address-${name}`} className="font-bold">
                   {t(`address.${name}`)}
                   {name === "complement" || name === "reference"
                     ? ` (${t("address.optional")})`
@@ -137,6 +142,7 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
                 </Label>
                 <Input
                   id={`address-${name}`}
+                  className="bg-surface h-12 rounded-sm border-2 text-base"
                   name={name}
                   autoComplete={autoComplete}
                   value={field.state.value ?? ""}
@@ -161,7 +167,7 @@ export function AddressForm({ onSaved, defaultCity }: Props) {
         </form.Field>
       ))}
 
-      <Button type="submit" className="bg-brand hover:bg-brand/90 text-white">
+      <Button type="submit" variant="shu" size="lg" className="mt-1">
         {t("address.save")}
       </Button>
     </form>

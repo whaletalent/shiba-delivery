@@ -221,7 +221,12 @@
       "validation_error": "Some details are invalid. Check your information and try again.",
       "network_error": "Could not reach the server. Check your connection and try again.",
       "generic": "Could not place your order. Please try again."
-    }
+    },
+    "back": "Back to {{name}}",
+    "who": "Who is eating?",
+    "where": "Where to?",
+    "closedTitle": "{{name}} just closed",
+    "closedBody": "Your cart is saved. Pick another kitchen or come back later."
   },
   "order": {
     "title": "Order #{{number}}",
@@ -235,13 +240,32 @@
     },
     "progress": "Order progress",
     "items": "Items",
-    "subtotal": "Subtotal",
     "deliveryFee": "Delivery fee",
     "total": "Total",
     "deliveryTo": "Delivery to {{neighborhood}}, {{city}}",
-    "deliveredAlt": "Order delivered",
     "myOrdersEmpty": "No orders yet",
-    "startOrdering": "Find a restaurant"
+    "startOrdering": "Find a restaurant",
+    "headline": {
+      "received": "The kitchen got it",
+      "preparing": "{{restaurant}} is cooking",
+      "out_for_delivery": "Shiba is on the way",
+      "delivered": "Delivered. Itadakimasu!"
+    },
+    "subline": {
+      "received": "They will start cooking in a moment.",
+      "preparing": "Your order is in the pan.",
+      "out_for_delivery": "Left the kitchen at {{time}}. Heading to {{neighborhood}}.",
+      "delivered": "Arrived at {{time}}. Enjoy your meal."
+    },
+    "stepDone": "Done",
+    "stepNext": "Next",
+    "rateLaterTitle": "Rate your meal once it arrives",
+    "rateLaterBody": "This page updates by itself every few seconds. You can close it and come back from My orders.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "savedTitle": "Saved in this browser",
+    "savedBody": "No account needed. Orders older than 48 hours are cleared from the demo.",
+    "orderAgain": "Order again"
   },
   "panel": {
     "title": "Restaurant panel",
@@ -259,14 +283,16 @@
   "review": {
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars",
-    "title": "Rate your order",
+    "title": "How was {{name}}?",
     "rating": "Rating",
     "comment": "Comment (optional)",
     "submit": "Submit review",
     "submitting": "Sending…",
     "ratingRequired": "Choose a rating from 1 to 5 stars.",
-    "yourReview": "Your review",
     "alreadyReviewed": "You already reviewed this order.",
-    "error": "Could not send your review. Try again."
+    "error": "Could not send your review. Try again.",
+    "hint": "Your rating shows on the restaurant page with your first name.",
+    "commentPlaceholder": "Crispy nachos, fast delivery…",
+    "thanks": "Thanks for your review"
   }
 }

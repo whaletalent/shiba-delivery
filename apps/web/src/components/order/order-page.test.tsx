@@ -67,13 +67,21 @@ describe("order page", () => {
     );
     renderAt("/orders/abc123");
     expect(
-      await screen.findByRole("heading", { name: "Order #42" }),
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "The kitchen got it",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Order #42 · Los Sombreros")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Rate your meal once it arrives" }),
     ).toBeInTheDocument();
     const current = screen.getByText("Received").closest("li");
     expect(current).toHaveAttribute("aria-current", "step");
-    expect(screen.getByText("Preparing").closest("li")).not.toHaveAttribute(
-      "aria-current",
-    );
+    expect(current).toHaveAttribute("data-state", "current");
+    const next = screen.getByText("Preparing").closest("li");
+    expect(next).not.toHaveAttribute("aria-current");
+    expect(next).toHaveTextContent("Next");
     expect(screen.getByRole("link", { name: "Los Sombreros" })).toHaveAttribute(
       "href",
       "/restaurants/3",
@@ -107,7 +115,20 @@ describe("order page", () => {
         "step",
       ),
     );
-    expect(screen.getByAltText("Order delivered")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Delivered. Itadakimasu!",
+      }),
+    ).toBeInTheDocument();
+    // The last step shows as done (no ping) while still being the current one.
+    expect(screen.getByText("Delivered").closest("li")).toHaveAttribute(
+      "data-state",
+      "done",
+    );
+    expect(screen.getByText("Received").closest("li")).toHaveTextContent(
+      "Done",
+    );
     const after = calls;
     await vi.advanceTimersByTimeAsync(20000);
     expect(calls).toBe(after);
@@ -128,7 +149,7 @@ describe("order page", () => {
       }),
     );
     renderAt("/orders/abc123");
-    await screen.findByRole("heading", { name: "Order #42" });
+    await screen.findByRole("heading", { name: "The kitchen got it" });
     await vi.advanceTimersByTimeAsync(5000);
     await waitFor(() => expect(calls).toBeGreaterThan(1));
 
@@ -136,7 +157,7 @@ describe("order page", () => {
       await screen.findByText("Connection lost. Reconnecting…"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Order #42" }),
+      screen.getByRole("heading", { name: "The kitchen got it" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
@@ -160,7 +181,12 @@ describe("order page", () => {
 });
 
 describe("my orders", () => {
-  it("lists my orders", async () => {
+  it("lists my orders with their status and total", async () => {
+    server.use(
+      http.get(`${API_URL}/orders/abc123`, () =>
+        HttpResponse.json({ ...baseOrder, status: "out_for_delivery" }),
+      ),
+    );
     useMyOrdersStore.setState({
       orders: [
         {
@@ -173,6 +199,45 @@ describe("my orders", () => {
     renderAt("/orders");
     const link = await screen.findByRole("link", { name: /Los Sombreros/ });
     expect(link).toHaveAttribute("href", "/orders/abc123");
+    await waitFor(() => expect(link).toHaveTextContent("Out for delivery"));
+    expect(link).toHaveTextContent("Order #42");
+    expect(link).toHaveTextContent("2 items");
+    expect(link).toHaveTextContent("R$43.00");
+    expect(
+      screen.getByRole("heading", { name: "Saved in this browser" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Order again" })).toHaveAttribute(
+      "href",
+      "/restaurants",
+    );
+  });
+
+  it("keeps a saved order whose details are gone", async () => {
+    let calls = 0;
+    server.use(
+      http.get(`${API_URL}/orders/old1`, () => {
+        calls += 1;
+        return HttpResponse.json(
+          { error: { code: "not_found", message: "Order not found" } },
+          { status: 404 },
+        );
+      }),
+    );
+    useMyOrdersStore.setState({
+      orders: [
+        {
+          publicId: "old1",
+          restaurantName: "Bravo!",
+          createdAt: "2026-11-30T12:00:00.000Z",
+        },
+      ],
+    });
+    renderAt("/orders");
+    const link = await screen.findByRole("link", { name: /Bravo!/ });
+    expect(link).toHaveAttribute("href", "/orders/old1");
+    await waitFor(() => expect(calls).toBe(1));
+    expect(link).toHaveTextContent("Bravo!");
+    expect(link).not.toHaveTextContent("R$");
   });
 
   it("shows an empty state", async () => {

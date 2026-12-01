@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { formatBRL } from "@/lib/format";
+import { SummaryLines } from "@/components/cart/summary-lines";
 import { imageUrl } from "@/lib/image";
 import {
   selectSubtotalCents,
@@ -8,14 +8,16 @@ import {
 } from "@/stores/cart";
 import "@/components/cart/cart.css";
 
-/** Cart lines, subtotal, delivery fee and total; the shiba when empty. */
-export function CartSummary() {
-  const { t, i18n } = useTranslation();
+/**
+ * Cart lines, subtotal, delivery fee and total; the shiba when empty.
+ * `showFrom` adds the "From <restaurant>" line (off where a heading names it).
+ */
+export function CartSummary({ showFrom = true }: { showFrom?: boolean }) {
+  const { t } = useTranslation();
   const restaurant = useCartStore((s) => s.restaurant);
   const items = useCartStore((s) => s.items);
   const removeItem = useCartStore((s) => s.removeItem);
   const state = { restaurant, items };
-  const money = (cents: number) => formatBRL(cents, i18n.language);
 
   if (items.length === 0) {
     return (
@@ -29,22 +31,19 @@ export function CartSummary() {
 
   return (
     <div className="cartbox__body">
-      {restaurant && (
+      {showFrom && restaurant && (
         <p className="cartbox__from">
           {t("cart.from", { name: restaurant.name })}
         </p>
       )}
-      <ul className="cartbox__lines">
-        {items.map((item) => (
-          <li key={item.key} className="cartbox__line">
-            <span className="cartbox__q">{item.quantity}×</span>
-            <span className="cartbox__name">
-              {item.name}
-              {item.comment && <small>{item.comment}</small>}
-            </span>
-            <span className="num">
-              {money(item.priceCents * item.quantity)}
-            </span>
+      <SummaryLines
+        lines={items.map((item) => ({
+          key: item.key,
+          quantity: item.quantity,
+          name: item.name,
+          comment: item.comment,
+          totalCents: item.priceCents * item.quantity,
+          action: (
             <button
               type="button"
               className="cartbox__remove"
@@ -53,27 +52,12 @@ export function CartSummary() {
             >
               {t("cart.removeShort")}
             </button>
-          </li>
-        ))}
-      </ul>
-      <dl className="m-0">
-        <div className="cartbox__sum">
-          <dt>{t("cart.subtotal")}</dt>
-          <dd className="num">{money(selectSubtotalCents(state))}</dd>
-        </div>
-        <div className="cartbox__sum">
-          <dt>{t("cart.deliveryFee")}</dt>
-          <dd className="num">
-            {restaurant?.deliveryFeeCents
-              ? money(restaurant.deliveryFeeCents)
-              : t("restaurants.freeDelivery")}
-          </dd>
-        </div>
-        <div className="cartbox__total">
-          <dt>{t("cart.total")}</dt>
-          <dd className="num">{money(selectTotalCents(state))}</dd>
-        </div>
-      </dl>
+          ),
+        }))}
+        subtotalCents={selectSubtotalCents(state)}
+        deliveryFeeCents={restaurant?.deliveryFeeCents ?? 0}
+        totalCents={selectTotalCents(state)}
+      />
     </div>
   );
 }

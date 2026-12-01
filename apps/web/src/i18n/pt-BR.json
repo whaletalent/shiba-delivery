@@ -221,7 +221,12 @@
       "validation_error": "Alguns dados são inválidos. Confira as informações e tente novamente.",
       "network_error": "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
       "generic": "Não foi possível fazer seu pedido. Tente novamente."
-    }
+    },
+    "back": "Voltar para {{name}}",
+    "who": "Quem vai comer?",
+    "where": "Para onde?",
+    "closedTitle": "{{name}} acabou de fechar",
+    "closedBody": "Seu carrinho está salvo. Escolha outra cozinha ou volte mais tarde."
   },
   "order": {
     "title": "Pedido #{{number}}",
@@ -235,13 +240,32 @@
     },
     "progress": "Andamento do pedido",
     "items": "Itens",
-    "subtotal": "Subtotal",
     "deliveryFee": "Taxa de entrega",
     "total": "Total",
     "deliveryTo": "Entrega em {{neighborhood}}, {{city}}",
-    "deliveredAlt": "Pedido entregue",
     "myOrdersEmpty": "Nenhum pedido ainda",
-    "startOrdering": "Encontrar um restaurante"
+    "startOrdering": "Encontrar um restaurante",
+    "headline": {
+      "received": "A cozinha recebeu",
+      "preparing": "{{restaurant}} está cozinhando",
+      "out_for_delivery": "O Shiba está a caminho",
+      "delivered": "Entregue. Itadakimasu!"
+    },
+    "subline": {
+      "received": "O preparo começa em instantes.",
+      "preparing": "Seu pedido está no fogo.",
+      "out_for_delivery": "Saiu da cozinha às {{time}}. Indo para {{neighborhood}}.",
+      "delivered": "Chegou às {{time}}. Bom apetite!"
+    },
+    "stepDone": "Feito",
+    "stepNext": "Em seguida",
+    "rateLaterTitle": "Avalie sua refeição quando ela chegar",
+    "rateLaterBody": "Esta página se atualiza sozinha a cada poucos segundos. Você pode fechá-la e voltar por Meus pedidos.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} itens",
+    "savedTitle": "Salvo neste navegador",
+    "savedBody": "Não precisa de conta. Pedidos com mais de 48 horas são apagados da demonstração.",
+    "orderAgain": "Pedir de novo"
   },
   "panel": {
     "title": "Painel do restaurante",
@@ -259,14 +283,16 @@
   "review": {
     "stars_one": "{{count}} estrela",
     "stars_other": "{{count}} estrelas",
-    "title": "Avalie seu pedido",
+    "title": "O que achou de {{name}}?",
     "rating": "Nota",
     "comment": "Comentário (opcional)",
     "submit": "Enviar avaliação",
     "submitting": "Enviando…",
     "ratingRequired": "Escolha uma nota de 1 a 5 estrelas.",
-    "yourReview": "Sua avaliação",
     "alreadyReviewed": "Você já avaliou este pedido.",
-    "error": "Não foi possível enviar sua avaliação. Tente novamente."
+    "error": "Não foi possível enviar sua avaliação. Tente novamente.",
+    "hint": "Sua nota aparece na página do restaurante com seu primeiro nome.",
+    "commentPlaceholder": "Nachos crocantes, entrega rápida…",
+    "thanks": "Obrigado pela avaliação"
   }
 }
