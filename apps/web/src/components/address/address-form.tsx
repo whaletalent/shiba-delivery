@@ -29,17 +29,21 @@ const TEXT_FIELDS: { name: TextField; autoComplete: string }[] = [
   { name: "reference", autoComplete: "off" },
 ];
 
-type Props = { onSaved: (address: Address) => void };
+type Props = {
+  onSaved: (address: Address) => void;
+  /** Preselects this city (e.g. picked on the landing) over the saved one. */
+  defaultCity?: Pick<Address, "city" | "state">;
+};
 
-export function AddressForm({ onSaved }: Props) {
+export function AddressForm({ onSaved, defaultCity }: Props) {
   const { t } = useTranslation();
   const saved = useAddressStore((s) => s.address);
   const setAddress = useAddressStore((s) => s.setAddress);
   const cities = useQuery(citiesQuery());
 
   const defaultValues: Address = {
-    state: saved?.state ?? DEFAULT_CITY.state,
-    city: saved?.city ?? DEFAULT_CITY.city,
+    state: defaultCity?.state ?? saved?.state ?? DEFAULT_CITY.state,
+    city: defaultCity?.city ?? saved?.city ?? DEFAULT_CITY.city,
     neighborhood: saved?.neighborhood ?? "",
     street: saved?.street ?? "",
     number: saved?.number ?? "",

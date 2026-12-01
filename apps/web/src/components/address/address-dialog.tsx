@@ -13,9 +13,15 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved?: (address: Address) => void;
+  defaultCity?: Pick<Address, "city" | "state">;
 };
 
-export function AddressDialog({ open, onOpenChange, onSaved }: Props) {
+export function AddressDialog({
+  open,
+  onOpenChange,
+  onSaved,
+  defaultCity,
+}: Props) {
   const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -27,6 +33,7 @@ export function AddressDialog({ open, onOpenChange, onSaved }: Props) {
           </DialogDescription>
         </DialogHeader>
         <AddressForm
+          defaultCity={defaultCity}
           onSaved={(address) => {
             onSaved?.(address);
             onOpenChange(false);

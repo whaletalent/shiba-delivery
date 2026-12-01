@@ -1,0 +1,664 @@
+/*
+ * Landing page (canvas Main.dc.html + Mobile.dc.html first phone). Scoped to
+ * .landing and kept in the components layer so Tailwind utilities still win.
+ * Shared pieces (.wrap, .stamp, .arch, .lift, rise/fadeUp/bob/pop/drift/marq)
+ * live in index.css.
+ */
+@layer components {
+  .landing {
+    /* hero */
+    .hero {
+      --word: clamp(110px, 21vw, 320px);
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-8);
+      background: var(--wine);
+      color: var(--surface);
+    }
+    .hero__rail {
+      position: absolute;
+      top: 120px;
+      writing-mode: vertical-rl;
+      font: 400 15px/1 var(--font-display);
+      letter-spacing: 0.3em;
+      color: var(--peach);
+    }
+    .hero__rail--l {
+      left: max(1.2vw, 8px);
+    }
+    .hero__rail--r {
+      right: max(1.2vw, 8px);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 13px;
+    }
+    .hero__word {
+      display: flex;
+      justify-content: space-between;
+      font: 400 var(--word) / 0.82 var(--font-display);
+      letter-spacing: -0.04em;
+      color: var(--peach);
+      margin: 0;
+      user-select: none;
+    }
+    .hero__word span {
+      display: inline-block;
+      animation: rise var(--dur-hero) var(--ease-out) both;
+    }
+    .hero__stage {
+      position: relative;
+      height: clamp(420px, 46vw, 620px);
+      margin-top: calc(var(--word) * -0.42);
+    }
+    .hero__mascot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: clamp(320px, 40vw, 580px);
+      transform: translateX(-50%);
+      animation: mascotIn 1100ms var(--ease-out) 250ms both;
+    }
+
+    /* layered shiba: each layer is the full 1:1 canvas, stacked */
+    .shb {
+      position: relative;
+      aspect-ratio: 1;
+      animation: bob 4.5s ease-in-out 1.4s infinite alternate;
+    }
+    .shb__l {
+      position: absolute;
+      inset: 0;
+      transition: transform 900ms var(--ease-out);
+    }
+    .shb__l img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .shb__dog {
+      transform-origin: 50% 95%;
+    }
+    .shb__earL,
+    .shb__earL img {
+      transform-origin: 37.5% 23%;
+    }
+    .shb__earR,
+    .shb__earR img {
+      transform-origin: 70% 30%;
+    }
+    .shb__earL img {
+      animation: twitch 3.6s var(--ease-out) 2.4s infinite;
+    }
+    .shb__earR img {
+      animation: twitch 4.3s var(--ease-out) 3.1s infinite;
+    }
+    .shb__tongue,
+    .shb__tongue img {
+      transform-origin: 61% 52%;
+    }
+    .shb__tongue img {
+      animation: pant 420ms ease-in-out infinite alternate;
+    }
+    /* The mask (set inline) is the two eye openings: irises never leave them. */
+    .shb__eyes {
+      mask-position: center;
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+    }
+    .shb__eyes img {
+      transition: transform 380ms var(--ease-out);
+    }
+    .shb__lids img {
+      opacity: 0;
+      animation: blink 4.6s linear 1.8s infinite;
+    }
+    .shb__hint {
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      translate: -50% 0;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 229, 218, 0.14);
+      color: var(--peach);
+      font: 700 13px/1 var(--font-sans);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: opacity 400ms var(--ease-out);
+      animation: fadeUp 800ms var(--ease-out) 1600ms both;
+    }
+    .shb__hint[data-hidden="true"] {
+      opacity: 0;
+    }
+
+    .sticker {
+      position: absolute;
+      transition: transform 700ms var(--ease-out);
+    }
+    .sticker__in {
+      display: block;
+      width: calc(var(--s) * var(--sticker-k, 1));
+      height: calc(var(--s) * var(--sticker-k, 1));
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid var(--surface-raised);
+      box-shadow: var(--shadow-lift);
+      animation:
+        pop 700ms var(--ease-out) both,
+        drift 7s ease-in-out infinite alternate;
+    }
+    .sticker__in img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero__foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-7);
+      align-items: end;
+      margin-top: calc(var(--space-7) * -1);
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font: 400 clamp(32px, 3.6vw, 52px) / 1.02 var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+      overflow-wrap: break-word;
+      animation: fadeUp 800ms var(--ease-out) 500ms both;
+    }
+    .hero__lead {
+      margin: var(--space-4) 0 0;
+      font: 500 18px/1.6 var(--font-sans);
+      max-width: 560px;
+      color: var(--peach);
+      animation: fadeUp 800ms var(--ease-out) 600ms both;
+    }
+    .finder {
+      background: var(--surface-raised);
+      color: var(--ink);
+      border: 2px solid var(--surface-raised);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: 8px 8px 0 var(--shu);
+      animation: fadeUp 800ms var(--ease-out) 700ms both;
+    }
+    .finder__label {
+      font: 700 14px/1.3 var(--font-sans);
+      margin: 0 0 var(--space-3);
+    }
+    .finder__cities {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .city {
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: 700 16px/1.2 var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+      padding: var(--space-2) var(--space-4);
+      overflow-wrap: break-word;
+      transition:
+        transform var(--dur-press) var(--ease-out),
+        border-color var(--dur-ui) var(--ease-out),
+        background-color var(--dur-ui) var(--ease-out);
+    }
+    .city small {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .city:active {
+      transform: scale(0.97);
+    }
+    .city[aria-pressed="true"] {
+      border-color: var(--shu);
+      background: var(--surface-alt);
+    }
+    .finder__fact {
+      margin: var(--space-3) 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* marquee */
+    .ribbon {
+      background: var(--indigo);
+      color: var(--peach);
+      transform: rotate(-2deg) scale(1.02);
+      margin: -24px 0 0;
+      position: relative;
+      z-index: 3;
+      border-block: 3px solid var(--wine);
+      overflow: hidden;
+    }
+    .ribbon__track {
+      display: flex;
+      width: max-content;
+      animation: marq 28s linear infinite;
+      padding: var(--space-4) 0;
+      font: 400 28px/1 var(--font-display);
+    }
+    .ribbon__track > span {
+      display: inline-flex;
+      gap: var(--space-6);
+      padding-right: var(--space-6);
+      white-space: nowrap;
+      align-items: center;
+    }
+    .ribbon:hover .ribbon__track {
+      animation-play-state: paused;
+    }
+    .star {
+      color: var(--ramune);
+      font-style: normal;
+    }
+
+    /* sections */
+    .sec {
+      padding-top: var(--space-9);
+      padding-bottom: var(--space-9);
+    }
+    .sec__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-7);
+    }
+    .sec__head h2 {
+      font: 400 clamp(36px, 5.2vw, 72px) / 0.95 var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+      max-width: 820px;
+      overflow-wrap: break-word;
+    }
+    .sec__head p {
+      margin: 0;
+      max-width: 380px;
+      font: 500 17px/1.6 var(--font-sans);
+      color: var(--ink-muted);
+    }
+
+    /* cuisines */
+    .cuis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .cui {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      border-radius: var(--radius-md);
+    }
+    .cui .arch {
+      aspect-ratio: 3/4;
+    }
+    .cui h3 {
+      font: 400 24px/1 var(--font-display);
+      margin: var(--space-3) 0 var(--space-1);
+    }
+    .cui p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* moment: live order */
+    .live {
+      background: var(--wine);
+      color: var(--peach);
+    }
+    .live .sec__head p {
+      color: #e6b8c2;
+    }
+    .live__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-6);
+      align-items: stretch;
+    }
+    .road {
+      position: relative;
+      background: #52102f;
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .road__line {
+      position: relative;
+      height: 14px;
+      border-radius: 7px;
+      background: #6b2a47;
+      margin: 110px 34px 0;
+    }
+    /* Progress moves with transforms only: the fill scales, the dog slides. */
+    .road__fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 7px;
+      background: var(--ramune);
+      transform: scaleX(var(--progress));
+      transform-origin: left;
+      transition: transform 900ms var(--ease-in-out);
+    }
+    .road__run {
+      position: absolute;
+      inset: 0;
+      transform: translateX(calc(var(--progress) * 100%));
+      transition: transform 900ms var(--ease-in-out);
+    }
+    .road__dog {
+      position: absolute;
+      left: 0;
+      top: -104px;
+      width: 112px;
+      transform: translateX(-50%);
+    }
+    .road__dog img {
+      width: 100%;
+      display: block;
+      animation: bob 1.6s ease-in-out infinite alternate;
+    }
+    .road__stops {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin: var(--space-6) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .stop {
+      border-top: 4px solid #6b2a47;
+      padding-top: var(--space-3);
+      color: #e6b8c2;
+      transition:
+        border-color var(--dur-ui) var(--ease-out),
+        color var(--dur-ui) var(--ease-out);
+    }
+    .stop b {
+      display: block;
+      font: 700 17px/1.3 var(--font-sans);
+    }
+    .stop span {
+      font-size: 14px;
+    }
+    .stop[data-on="true"] {
+      border-color: var(--ramune);
+      color: var(--peach);
+    }
+    .road__ctl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+    .pause {
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--peach);
+      background: transparent;
+      color: var(--peach);
+      font: 700 14px/1 var(--font-sans);
+      cursor: pointer;
+      transition: transform var(--dur-press) var(--ease-out);
+    }
+    .pause:active {
+      transform: scale(0.97);
+    }
+    .ticket {
+      background: var(--peach);
+      color: var(--wine);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+    }
+    .ticket::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: -10px;
+      height: 20px;
+      background: radial-gradient(
+          circle at 10px 0,
+          var(--wine) 9px,
+          transparent 10px
+        )
+        0 0/20px 20px repeat-x;
+    }
+    .ticket__stamp {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+    }
+    .ticket h3 {
+      font: 400 30px/1 var(--font-display);
+      margin: 0;
+      padding-right: 96px;
+    }
+    .ticket__to {
+      margin: 0 0 var(--space-2);
+      color: var(--ink-muted);
+    }
+    .ticket .row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      border-bottom: 1px dashed var(--rosewood);
+      padding-bottom: var(--space-2);
+    }
+    .ticket .tot {
+      display: flex;
+      justify-content: space-between;
+      font: 700 22px/1 var(--font-sans);
+      padding-top: var(--space-2);
+    }
+
+    /* close */
+    .close {
+      background: var(--shu);
+      color: var(--on-shu);
+      position: relative;
+      overflow: hidden;
+    }
+    .close__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: var(--space-6);
+      align-items: center;
+    }
+    .close h2 {
+      font: 400 clamp(56px, 10vw, 150px) / 0.86 var(--font-display);
+      letter-spacing: -0.03em;
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+    .close p {
+      font: 500 19px/1.55 var(--font-sans);
+      max-width: 520px;
+      margin: var(--space-5) 0 var(--space-6);
+    }
+    .close__grid > img {
+      width: 100%;
+      display: block;
+      animation: bob 4s ease-in-out infinite alternate;
+    }
+    .arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.12;
+    }
+
+    @media (max-width: 1024px) {
+      .cuis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 820px) {
+      .hero__foot,
+      .live__grid,
+      .close__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero__rail {
+        display: none;
+      }
+    }
+    /* Phone (Mobile.dc.html, first screen): smaller word, shiba and stickers. */
+    @media (max-width: 600px) {
+      .hero {
+        --word: clamp(56px, 24vw, 112px);
+        --mascot: min(70vw, 280px);
+        padding-top: var(--space-4);
+      }
+      .hero__stage {
+        height: calc(var(--mascot) + 24px);
+      }
+      .hero__mascot {
+        width: var(--mascot);
+      }
+      .hero__foot {
+        margin-top: var(--space-4);
+      }
+      .sticker {
+        --sticker-k: 0.55;
+      }
+      .sticker:nth-child(2),
+      .sticker:nth-child(4),
+      .sticker:nth-child(5) {
+        display: none;
+      }
+      .sticker__in {
+        border-width: 4px;
+      }
+      .cuis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .road {
+        padding: var(--space-5);
+      }
+      .road__line {
+        margin: 90px 24px 0;
+      }
+      .road__dog {
+        width: 88px;
+        top: -84px;
+      }
+      .road__stops {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sec {
+        padding-top: var(--space-8);
+        padding-bottom: var(--space-8);
+      }
+    }
+    /* No pointer to follow on touch screens: drop the hint. */
+    @media (pointer: coarse) {
+      .shb__hint {
+        display: none;
+      }
+    }
+    /* Everything stays still and centred (the global rule only shortens). */
+    @media (prefers-reduced-motion: reduce) {
+      .shb,
+      .shb__l img,
+      .sticker__in,
+      .road__dog img,
+      .close__grid > img,
+      .ribbon__track {
+        animation: none;
+      }
+      .shb__l,
+      .sticker {
+        transition: none;
+      }
+      .shb__hint {
+        display: none;
+      }
+    }
+  }
+}
+
+@keyframes mascotIn {
+  from {
+    transform: translateX(-50%) scale(0.9) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes twitch {
+  0%,
+  82%,
+  100% {
+    rotate: 0deg;
+  }
+  86% {
+    rotate: -14deg;
+  }
+  90% {
+    rotate: 7deg;
+  }
+  94% {
+    rotate: -3deg;
+  }
+}
+@keyframes pant {
+  from {
+    rotate: -5deg;
+    scale: 1;
+  }
+  to {
+    rotate: 6deg;
+    scale: 1 1.08;
+  }
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  96.5%,
+  98% {
+    opacity: 1;
+  }
+}

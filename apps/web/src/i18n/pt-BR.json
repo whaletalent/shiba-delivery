@@ -11,10 +11,51 @@
     "cart_other": "Carrinho ({{count}} itens)"
   },
   "home": {
-    "title": "Delivery de comida rápido e fácil",
-    "subtitle": "Dos melhores restaurantes, direto para a sua casa!",
-    "tagline": "Conheça nossos restaurantes",
-    "cta": "Encontrar restaurantes"
+    "rail": "DESDE 2019 · REFEITO EM 2026",
+    "title": "Lámen, tacos e sushi de São Paulo e do Rio, na sua porta.",
+    "lead": "Cozinhas de bairro e um shiba muito rápido. Escolha sua cidade, monte o carrinho e acompanhe o pedido numa linha do tempo ao vivo.",
+    "shibaAlt": "Um shiba inu com a língua de fora, saindo de um círculo vermelho, com fome de jantar",
+    "hint": "← mexa o mouse →",
+    "finder": {
+      "label": "Onde devemos entregar?",
+      "cities": "Cidade",
+      "count_one": "{{count}} restaurante",
+      "count_other": "{{count}} restaurantes",
+      "fees": "Taxas de entrega a partir de {{fee}}"
+    },
+    "cta": "Encontrar restaurantes",
+    "ribbon": {
+      "ramen": "Lámen em 30 minutos",
+      "tacos": "Tacos hoje à noite",
+      "sushi": "Sushi na sua porta",
+      "fogazza": "Fogazza quentinha",
+      "ceviche": "Ceviche de Lima"
+    },
+    "kitchens": {
+      "title_one": "{{cuisines}} culinárias, {{count}} cozinha",
+      "title_other": "{{cuisines}} culinárias, {{count}} cozinhas",
+      "fallbackTitle": "Culinárias e cozinhas",
+      "seeAll": "Ver todos os restaurantes"
+    },
+    "live": {
+      "title": "Acompanhe cada etapa, ao vivo",
+      "lead": "A cozinha move seu pedido no quadro dela e a sua tela acompanha em segundos. Sem recarregar.",
+      "progress": "Progresso do pedido de exemplo",
+      "line": {
+        "received": "A cozinha recebeu seu pedido",
+        "preparing": "{{restaurant}} está cozinhando",
+        "out_for_delivery": "O shiba está a caminho",
+        "delivered": "Entregue. Avalie sua refeição"
+      },
+      "pause": "Pausar",
+      "play": "Continuar",
+      "cta": "Comece seu pedido"
+    },
+    "close": {
+      "title": "Com fome? O shiba corre.",
+      "lead": "Escolha uma cidade e veja quem está cozinhando hoje.",
+      "cta": "Encontrar restaurantes"
+    }
   },
   "wakeUp": {
     "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"

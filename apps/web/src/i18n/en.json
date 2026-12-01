@@ -11,10 +11,51 @@
     "cart_other": "Cart ({{count}} items)"
   },
   "home": {
-    "title": "Fast and easy food delivery",
-    "subtitle": "From the best restaurants, straight to your door!",
-    "tagline": "Discover our restaurants",
-    "cta": "Find restaurants"
+    "rail": "EST. 2019 · REBUILT 2026",
+    "title": "Ramen, tacos and sushi from São Paulo and Rio, at your door.",
+    "lead": "Neighbourhood kitchens and one very fast shiba. Pick your city, fill your cart and follow your order on a live timeline.",
+    "shibaAlt": "A shiba inu with its tongue out, leaning out of a red circle, hungry for dinner",
+    "hint": "← move your mouse →",
+    "finder": {
+      "label": "Where should we deliver?",
+      "cities": "City",
+      "count_one": "{{count}} restaurant",
+      "count_other": "{{count}} restaurants",
+      "fees": "Delivery fees from {{fee}}"
+    },
+    "cta": "Find restaurants",
+    "ribbon": {
+      "ramen": "Ramen in 30 minutes",
+      "tacos": "Tacos tonight",
+      "sushi": "Sushi at your door",
+      "fogazza": "Fresh fogazza",
+      "ceviche": "Ceviche from Lima"
+    },
+    "kitchens": {
+      "title_one": "{{cuisines}} cuisines, {{count}} kitchen",
+      "title_other": "{{cuisines}} cuisines, {{count}} kitchens",
+      "fallbackTitle": "Cuisines and kitchens",
+      "seeAll": "See all restaurants"
+    },
+    "live": {
+      "title": "Follow every step, live",
+      "lead": "The kitchen moves your order on its board and your screen follows within seconds. No refresh.",
+      "progress": "Sample order progress",
+      "line": {
+        "received": "The kitchen got your order",
+        "preparing": "{{restaurant}} is cooking",
+        "out_for_delivery": "Shiba is on the way",
+        "delivered": "Delivered. Rate your meal"
+      },
+      "pause": "Pause",
+      "play": "Play",
+      "cta": "Start your order"
+    },
+    "close": {
+      "title": "Hungry? Shiba runs.",
+      "lead": "Pick a city and see who is cooking tonight.",
+      "cta": "Find restaurants"
+    }
   },
   "wakeUp": {
     "message": "Waking up the demo server… (free hosting, up to a minute)"
