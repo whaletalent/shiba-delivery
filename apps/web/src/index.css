@@ -222,7 +222,7 @@
     overflow: hidden;
   }
   .lang button {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 var(--space-3);
     border: 0;
     background: transparent;
