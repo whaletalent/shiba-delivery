@@ -178,7 +178,7 @@
       border-top: 5px solid var(--c);
       border-radius: var(--radius-md);
       background: var(--surface-raised);
-      animation: land 420ms var(--ease-out);
+      animation: panel-land 420ms var(--ease-out);
     }
     .card__top {
       display: flex;
@@ -306,7 +306,7 @@
   }
 }
 
-@keyframes land {
+@keyframes panel-land {
   from {
     transform: translateY(10px) scale(0.98);
     opacity: 0;

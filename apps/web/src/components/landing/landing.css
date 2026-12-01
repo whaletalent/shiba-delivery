@@ -58,7 +58,7 @@
       top: 0;
       width: clamp(320px, 40vw, 580px);
       transform: translateX(-50%);
-      animation: mascotIn 1100ms var(--ease-out) 250ms both;
+      animation: landing-mascot-in 1100ms var(--ease-out) 250ms both;
     }
 
     /* layered shiba: each layer is the full 1:1 canvas, stacked */
@@ -90,17 +90,17 @@
       transform-origin: 70% 30%;
     }
     .shb__earL img {
-      animation: twitch 3.6s var(--ease-out) 2.4s infinite;
+      animation: shb-twitch 3.6s var(--ease-out) 2.4s infinite;
     }
     .shb__earR img {
-      animation: twitch 4.3s var(--ease-out) 3.1s infinite;
+      animation: shb-twitch 4.3s var(--ease-out) 3.1s infinite;
     }
     .shb__tongue,
     .shb__tongue img {
       transform-origin: 61% 52%;
     }
     .shb__tongue img {
-      animation: pant 420ms ease-in-out infinite alternate;
+      animation: shb-pant 420ms ease-in-out infinite alternate;
     }
     /* The mask (set inline) is the two eye openings: irises never leave them. */
     .shb__eyes {
@@ -116,7 +116,7 @@
     }
     .shb__lids img {
       opacity: 0;
-      animation: blink 4.6s linear 1.8s infinite;
+      animation: shb-blink 4.6s linear 1.8s infinite;
     }
     .shb__hint {
       position: absolute;
@@ -662,7 +662,7 @@
       font-size: 15px;
     }
     .tk--hot {
-      animation: nudge 2.6s var(--ease-in-out) infinite;
+      animation: landing-nudge 2.6s var(--ease-in-out) infinite;
     }
     .board__cta {
       margin: var(--space-6) 0 0;
@@ -811,7 +811,7 @@
   }
 }
 
-@keyframes mascotIn {
+@keyframes landing-mascot-in {
   from {
     transform: translateX(-50%) scale(0.9) rotate(-8deg);
     opacity: 0;
@@ -821,7 +821,7 @@
     opacity: 1;
   }
 }
-@keyframes nudge {
+@keyframes landing-nudge {
   0%,
   60%,
   100% {
@@ -834,7 +834,7 @@
     transform: translateX(-3px);
   }
 }
-@keyframes twitch {
+@keyframes shb-twitch {
   0%,
   82%,
   100% {
@@ -850,7 +850,7 @@
     rotate: -3deg;
   }
 }
-@keyframes pant {
+@keyframes shb-pant {
   from {
     rotate: -5deg;
     scale: 1;
@@ -860,7 +860,7 @@
     scale: 1 1.08;
   }
 }
-@keyframes blink {
+@keyframes shb-blink {
   0%,
   95%,
   100% {

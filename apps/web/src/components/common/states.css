@@ -67,7 +67,7 @@
     height: 8px;
     border-radius: 50%;
     background: var(--shu);
-    animation: hop 1s var(--ease-in-out) infinite;
+    animation: state-hop 1s var(--ease-in-out) infinite;
   }
   .dots i:nth-child(2) {
     animation-delay: 0.15s;
@@ -118,7 +118,7 @@
   }
 }
 
-@keyframes hop {
+@keyframes state-hop {
   50% {
     transform: translateY(-6px);
   }

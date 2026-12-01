@@ -76,7 +76,7 @@
       background: currentColor;
     }
     .badge[data-status="out_for_delivery"] i {
-      animation: blink 1.2s ease-in-out infinite;
+      animation: badge-blink 1.2s ease-in-out infinite;
     }
     .hint {
       display: grid;
@@ -126,7 +126,7 @@
   }
 }
 
-@keyframes blink {
+@keyframes badge-blink {
   50% {
     opacity: 0.25;
   }

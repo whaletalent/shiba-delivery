@@ -115,7 +115,7 @@
       inset: -10px;
       border-radius: 50%;
       background: color-mix(in srgb, var(--c) 22%, transparent);
-      animation: ping 1.6s var(--ease-out) infinite;
+      animation: order-ping 1.6s var(--ease-out) infinite;
     }
     .st b {
       display: block;
@@ -356,7 +356,7 @@
   }
 }
 
-@keyframes ping {
+@keyframes order-ping {
   from {
     transform: scale(0.6);
     opacity: 1;
