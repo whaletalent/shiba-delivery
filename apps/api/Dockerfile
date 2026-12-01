@@ -1,7 +1,7 @@
 # Build from the repository root (the lockfile lives there):
 #   docker build -f apps/api/Dockerfile -t shiba-api .
 
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
@@ -11,7 +11,7 @@ COPY packages/shared packages/shared
 COPY apps/api apps/api
 RUN npm run build -w @shiba/api
 
-FROM node:24-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 ENV PORT=8080
 WORKDIR /app
