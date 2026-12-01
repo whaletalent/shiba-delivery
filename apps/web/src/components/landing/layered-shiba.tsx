@@ -58,19 +58,19 @@ export function LayeredShiba({ pointer }: { pointer: HeroPointer }) {
             </span>
             <span
               className="shb__l shb__earL"
-              style={{ transform: `rotate(${f(px * 18 - py * 16)}deg)` }}
+              style={{ transform: `rotate(${f(px * 12 - py * 11)}deg)` }}
             >
               <img src={layer("ear-left")} alt="" />
             </span>
             <span
               className="shb__l shb__earR"
-              style={{ transform: `rotate(${f(px * 18 + py * 16)}deg)` }}
+              style={{ transform: `rotate(${f(px * 12 + py * 11)}deg)` }}
             >
               <img src={layer("ear-right")} alt="" />
             </span>
             <span
               className="shb__l shb__tongue"
-              style={{ transform: `rotate(${f(-px * 18)}deg)` }}
+              style={{ transform: `rotate(${f(-px * 12)}deg)` }}
             >
               <img src={layer("tongue")} alt="" />
             </span>
