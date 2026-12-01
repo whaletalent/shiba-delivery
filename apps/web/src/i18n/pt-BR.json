@@ -138,8 +138,6 @@
     "error": "Algo deu errado.",
     "reconnecting": "Conexão perdida. Reconectando…",
     "close": "Fechar",
-    "previousSlide": "Slide anterior",
-    "nextSlide": "Próximo slide",
     "errorBody": "O servidor da demo pode estar acordando. Espere um pouco e tente novamente."
   },
   "restaurants": {
@@ -180,7 +178,6 @@
     "notFound": "Restaurante não encontrado",
     "backToList": "Voltar aos restaurantes",
     "closedNotice": "Este restaurante está fechado agora. Não é possível pedir.",
-    "deliveryFee": "Taxa de entrega",
     "menu": "Cardápio",
     "reviews": "O que disseram",
     "noReviews": "Ainda não há avaliações.",

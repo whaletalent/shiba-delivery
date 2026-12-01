@@ -138,8 +138,6 @@
     "error": "Something went wrong.",
     "reconnecting": "Connection lost. Reconnecting…",
     "close": "Close",
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide",
     "errorBody": "The demo server may still be waking up. Give it a moment and try again."
   },
   "restaurants": {
@@ -180,7 +178,6 @@
     "notFound": "Restaurant not found",
     "backToList": "Back to restaurants",
     "closedNotice": "This restaurant is closed right now. Ordering is unavailable.",
-    "deliveryFee": "Delivery fee",
     "menu": "Menu",
     "reviews": "What people said",
     "noReviews": "No reviews yet.",
