@@ -40,6 +40,8 @@ describe("WakeUpBanner", () => {
 
     await act(() => vi.advanceTimersByTimeAsync(1));
     expect(screen.getByRole("status")).toHaveTextContent(BANNER);
+    // Floating card (fixed, styled by .wakebox) so the page does not jump.
+    expect(screen.getByRole("status").closest(".wakebox")).not.toBeNull();
     expect(
       screen.getByRole("heading", { name: "Free hosting takes a nap" }),
     ).toBeInTheDocument();

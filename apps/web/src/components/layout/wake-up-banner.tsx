@@ -6,8 +6,9 @@ import { ServerState } from "@/components/common/states";
 export const WAKE_UP_DELAY_MS = 3000;
 
 /**
- * Non-blocking wine box (canvas `.box--wake`) shown at the top of the page
- * while any request has been pending ≥ 3 s.
+ * Non-blocking wine box (canvas `.box--wake`) shown while any request has
+ * been pending ≥ 3 s. It floats at the bottom of the viewport (out of the page
+ * flow) so the content underneath does not jump.
  */
 export function WakeUpBanner() {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ export function WakeUpBanner() {
 
   // Nothing to retry yet: the request is still pending, so no action.
   return (
-    <div className="wrap">
+    <div className="wakebox">
       <ServerState
         pill={t("wakeUp.message")}
         title={t("wakeUp.title")}
