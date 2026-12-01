@@ -145,7 +145,17 @@
     "closed": "Fechado",
     "new": "Novo",
     "freeDelivery": "Entrega grátis",
-    "empty": "Nenhum restaurante encontrado. Tente outra cidade:"
+    "empty": "Ou tente outra cidade:",
+    "deliveringTo": "Entregando em",
+    "pickAddress": "Diga onde devemos entregar.",
+    "setAddress": "Definir endereço",
+    "open": "Aberto",
+    "fee": "Entrega {{price}}",
+    "count_one": "{{count}} restaurante",
+    "count_other": "{{count}} restaurantes",
+    "emptyTitle": "Nada no fogo por aqui",
+    "emptyBody": "Tente outro prato ou limpe a categoria.",
+    "showAll": "Ver todos os restaurantes"
   },
   "cart": {
     "title": "Seu carrinho",
@@ -155,7 +165,10 @@
     "subtotal": "Subtotal",
     "deliveryFee": "Taxa de entrega",
     "total": "Total",
-    "checkout": "Finalizar pedido"
+    "checkout": "Finalizar pedido",
+    "from": "De {{name}}",
+    "removeShort": "Remover",
+    "emptyHint": "Escolha um prato para começar um pedido."
   },
   "restaurant": {
     "notFound": "Restaurante não encontrado",
@@ -163,10 +176,13 @@
     "closedNotice": "Este restaurante está fechado agora. Não é possível pedir.",
     "deliveryFee": "Taxa de entrega",
     "menu": "Cardápio",
-    "reviews": "Avaliações",
+    "reviews": "O que disseram",
     "noReviews": "Ainda não há avaliações.",
     "add": "Adicionar",
-    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
+    "openNow": "Aberto agora",
+    "rating_one": "★ {{average}} · {{count}} avaliação",
+    "rating_other": "★ {{average}} · {{count}} avaliações"
   },
   "product": {
     "quantity": "Quantidade",

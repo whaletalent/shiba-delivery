@@ -9,6 +9,7 @@ import {
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
+import { useAddressStore } from "@/stores/address";
 import { API_URL, server } from "@/test/msw";
 
 const CATEGORIES = [
@@ -75,6 +76,7 @@ function renderAt(path: string) {
 
 beforeEach(() => {
   requests = [];
+  useAddressStore.setState({ address: null });
 });
 
 describe("restaurants page", () => {
@@ -83,18 +85,56 @@ describe("restaurants page", () => {
       HttpResponse.json([
         restaurant(1),
         restaurant(2, { open: false, rating: { average: null, count: 0 } }),
+        restaurant(3, { rating: { average: null, count: 0 } }),
       ]),
     );
     renderAt("/restaurants?city=sao%20paulo");
 
-    expect(await screen.findByText("Resto 1")).toBeInTheDocument();
+    const card = await screen.findByRole("link", { name: /Resto 1/ });
+    expect(card).toHaveTextContent("Open");
+    expect(card).toHaveTextContent("Centro");
+    expect(card).toHaveTextContent(/R\$\s?5\.00 delivery/);
     expect(screen.getByText("★ 4.5 (12)")).toBeInTheDocument();
-    expect(screen.getByText("Closed")).toBeInTheDocument();
-    expect(screen.getByText("New")).toBeInTheDocument();
+    const closed = screen.getByRole("link", { name: /Resto 2/ });
+    expect(closed).toHaveAttribute("data-closed", "true");
+    expect(closed).toHaveTextContent("Closed");
+    expect(screen.getByRole("link", { name: /Resto 3/ })).toHaveTextContent(
+      "New",
+    );
+    expect(screen.getByText("3 restaurants")).toBeInTheDocument();
+    // One h2 per card (the e2e counts them).
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
     expect(
       await screen.findByRole("heading", { name: "Restaurants in São Paulo" }),
     ).toBeInTheDocument();
     expect(requests[0]?.searchParams.get("city")).toBe("sao paulo");
+  });
+
+  it("shows the saved street when it is in the listed city", async () => {
+    useAddressStore.setState({
+      address: {
+        state: "SP",
+        city: "São Paulo",
+        neighborhood: "Pinheiros",
+        street: "Rua dos Pinheiros",
+        number: "100",
+        cep: "05422-001",
+      },
+    });
+    useApi(() => HttpResponse.json([restaurant(1)]));
+    renderAt("/restaurants?city=sao%20paulo");
+
+    expect(
+      await screen.findByText("· Pinheiros, Rua dos Pinheiros"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change" })).toBeInTheDocument();
+  });
+
+  it("names the category in the count line", async () => {
+    useApi(() => HttpResponse.json([restaurant(1)]));
+    renderAt("/restaurants?city=sao%20paulo&category=italiana");
+
+    expect(await screen.findByText("1 restaurant · Italiana")).toBeVisible();
   });
 
   it("selecting a category updates the URL", async () => {
@@ -175,6 +215,23 @@ describe("restaurants page", () => {
     await user.click(await screen.findByRole("link", { name: "São Paulo" }));
     expect(await screen.findByText("Resto 1")).toBeInTheDocument();
     expect(router.state.location.search).toEqual({ city: "sao paulo" });
+  });
+
+  it("empty state clears the search and category", async () => {
+    const user = userEvent.setup();
+    useApi((url) =>
+      HttpResponse.json(url.searchParams.get("q") ? [] : [restaurant(1)]),
+    );
+    const router = renderAt("/restaurants?city=rio&category=italiana&q=x");
+
+    expect(
+      await screen.findByRole("heading", { name: "Nothing cooking for that" }),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Show all restaurants" }),
+    );
+    expect(await screen.findByText("Resto 1")).toBeInTheDocument();
+    expect(router.state.location.search).toEqual({ city: "rio" });
   });
 
   it("shows retry on error", async () => {

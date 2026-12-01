@@ -43,15 +43,19 @@ export function ProductDialog({ restaurant, product, onClose }: Props) {
   const { t } = useTranslation();
   return (
     <Dialog open={!!product} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-dvh overflow-y-auto sm:max-w-md">
+      <DialogContent
+        showCloseButton={false}
+        className="bg-surface-raised max-h-dvh gap-0 overflow-y-auto rounded-[28px] border-0 p-0 data-[state=open]:slide-in-from-bottom-6 data-[state=open]:zoom-in-97 sm:max-w-[560px]"
+      >
         {product && (
           <ProductForm
             key={product.id}
             restaurant={restaurant}
             product={product}
+            onCancel={onClose}
             onDone={() => {
               onClose();
-              toast.success(t("product.added"));
+              showAddedToast(t("product.added"));
             }}
           />
         )}
@@ -60,13 +64,29 @@ export function ProductDialog({ restaurant, product, onClose }: Props) {
   );
 }
 
+/** "Added to cart": an ink pill at the bottom centre (canvas `.toast`). */
+function showAddedToast(message: string) {
+  toast.custom(
+    () => (
+      <div className="flex w-full justify-center">
+        <p className="bg-ink text-surface m-0 rounded-full px-6 py-3 font-bold shadow-[var(--shadow-lift)]">
+          {message}
+        </p>
+      </div>
+    ),
+    { position: "bottom-center", duration: 1800 },
+  );
+}
+
 function ProductForm({
   restaurant,
   product,
+  onCancel,
   onDone,
 }: {
   restaurant: RestaurantDetail;
   product: Product;
+  onCancel: () => void;
   onDone: () => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -105,39 +125,43 @@ function ProductForm({
 
   return (
     <>
-      <DialogHeader>
-        <DialogTitle>{product.name}</DialogTitle>
-        <DialogDescription>
-          {product.description || t("product.description")}
-        </DialogDescription>
-      </DialogHeader>
       <img
         src={imageUrl(product.image)}
         alt=""
-        className="h-40 w-full rounded-lg object-cover"
+        className="h-48 w-full object-cover sm:h-60"
       />
       <form
         noValidate
-        className="grid gap-4"
+        className="grid gap-4 p-5"
         onSubmit={(e) => {
           e.preventDefault();
           void form.handleSubmit();
         }}
       >
+        <DialogHeader className="gap-2 text-left">
+          <DialogTitle className="d text-[32px] leading-none font-normal break-words">
+            {product.name}
+          </DialogTitle>
+          <DialogDescription className="text-ink-muted text-base">
+            {product.description || t("product.description")}
+          </DialogDescription>
+        </DialogHeader>
         <form.Field name="quantity">
           {(field) => (
-            <div className="flex items-center justify-between gap-3">
-              <Label id="product-quantity-label">{t("product.quantity")}</Label>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Label id="product-quantity-label" className="text-base">
+                {t("product.quantity")}
+              </Label>
               <div
                 role="group"
                 aria-labelledby="product-quantity-label"
-                className="flex items-center gap-2"
+                className="border-border flex items-center gap-3 rounded-full border-2 p-1"
               >
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="icon"
-                  className="size-8"
+                  className="size-11 active:scale-[.92]"
                   aria-label={t("product.decrease")}
                   disabled={field.state.value <= MIN_QTY}
                   onClick={() => field.handleChange(field.state.value - 1)}
@@ -146,15 +170,15 @@ function ProductForm({
                 </Button>
                 <output
                   aria-live="polite"
-                  className="w-8 text-center font-semibold"
+                  className="num min-w-7 text-center text-lg font-bold"
                 >
                   {field.state.value}
                 </output>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="icon"
-                  className="size-8"
+                  className="size-11 active:scale-[.92]"
                   aria-label={t("product.increase")}
                   disabled={field.state.value >= MAX_QTY}
                   onClick={() => field.handleChange(field.state.value + 1)}
@@ -173,6 +197,7 @@ function ProductForm({
                 <Label htmlFor="product-comment">{t("product.comment")}</Label>
                 <Textarea
                   id="product-comment"
+                  className="bg-surface border-border min-h-22 rounded-[8px] border-2 text-base focus-visible:border-violet focus-visible:ring-0"
                   value={field.state.value ?? ""}
                   placeholder={t("product.commentPlaceholder")}
                   aria-invalid={invalid}
@@ -184,8 +209,8 @@ function ProductForm({
                   id="product-comment-counter"
                   className={
                     invalid
-                      ? "text-destructive text-right text-sm"
-                      : "text-muted-foreground text-right text-sm"
+                      ? "text-destructive m-0 text-right text-sm"
+                      : "text-muted-foreground m-0 text-right text-sm"
                   }
                 >
                   {(field.state.value ?? "").length}/{MAX_COMMENT}
@@ -201,36 +226,55 @@ function ProductForm({
         </form.Field>
         <form.Subscribe selector={(s) => [s.values.quantity, s.canSubmit]}>
           {([quantity, canSubmit]) => (
-            <Button
-              type="submit"
-              disabled={!canSubmit}
-              className="bg-brand hover:bg-brand/90 text-white"
-            >
-              {t("product.addFor", {
-                price: formatBRL(
-                  product.priceCents * Number(quantity),
-                  i18n.language,
-                ),
-              })}
-            </Button>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Button
+                type="button"
+                variant="ink"
+                size="lg"
+                className="grow sm:grow-0"
+                onClick={onCancel}
+              >
+                {t("product.cancel")}
+              </Button>
+              <Button
+                type="submit"
+                variant="shu"
+                size="lg"
+                disabled={!canSubmit}
+                className="num grow sm:grow-0"
+              >
+                {t("product.addFor", {
+                  price: formatBRL(
+                    product.priceCents * Number(quantity),
+                    i18n.language,
+                  ),
+                })}
+              </Button>
+            </div>
           )}
         </form.Subscribe>
       </form>
 
       <Dialog open={!!pending} onOpenChange={(o) => !o && setPending(null)}>
-        <DialogContent showCloseButton={false} className="sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle>{t("product.replaceTitle")}</DialogTitle>
-            <DialogDescription>
+        <DialogContent
+          showCloseButton={false}
+          className="bg-surface-raised gap-5 rounded-[28px] border-0 p-6 sm:max-w-md"
+        >
+          <DialogHeader className="text-left">
+            <DialogTitle className="d text-[26px] leading-[1.05] font-normal">
+              {t("product.replaceTitle")}
+            </DialogTitle>
+            <DialogDescription className="text-ink-muted text-base break-words">
               {t("product.replaceBody", { name: currentRestaurant?.name })}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPending(null)}>
+          <DialogFooter className="gap-3">
+            <Button variant="ink" size="lg" onClick={() => setPending(null)}>
               {t("product.cancel")}
             </Button>
             <Button
-              className="bg-brand hover:bg-brand/90 text-white"
+              variant="shu"
+              size="lg"
               onClick={() => {
                 if (pending) replaceWith(cartRestaurant, pending);
                 setPending(null);

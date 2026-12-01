@@ -145,7 +145,17 @@
     "closed": "Closed",
     "new": "New",
     "freeDelivery": "Free delivery",
-    "empty": "No restaurants found. Try another city:"
+    "empty": "Or try another city:",
+    "deliveringTo": "Delivering to",
+    "pickAddress": "Tell us where to deliver.",
+    "setAddress": "Set address",
+    "open": "Open",
+    "fee": "{{price}} delivery",
+    "count_one": "{{count}} restaurant",
+    "count_other": "{{count}} restaurants",
+    "emptyTitle": "Nothing cooking for that",
+    "emptyBody": "Try another dish or clear the category.",
+    "showAll": "Show all restaurants"
   },
   "cart": {
     "title": "Your cart",
@@ -155,7 +165,10 @@
     "subtotal": "Subtotal",
     "deliveryFee": "Delivery fee",
     "total": "Total",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "from": "From {{name}}",
+    "removeShort": "Remove",
+    "emptyHint": "Pick a dish to start an order."
   },
   "restaurant": {
     "notFound": "Restaurant not found",
@@ -163,10 +176,13 @@
     "closedNotice": "This restaurant is closed right now. Ordering is unavailable.",
     "deliveryFee": "Delivery fee",
     "menu": "Menu",
-    "reviews": "Reviews",
+    "reviews": "What people said",
     "noReviews": "No reviews yet.",
     "add": "Add",
-    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}"
+    "address": "{{street}}, {{number}} - {{neighborhood}}, {{city}}/{{state}}",
+    "openNow": "Open now",
+    "rating_one": "★ {{average}} · {{count}} review",
+    "rating_other": "★ {{average}} · {{count}} reviews"
   },
   "product": {
     "quantity": "Quantity",

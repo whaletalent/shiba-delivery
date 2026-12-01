@@ -1,13 +1,14 @@
-import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import { formatBRL } from "@/lib/format";
+import { imageUrl } from "@/lib/image";
 import {
   selectSubtotalCents,
   selectTotalCents,
   useCartStore,
 } from "@/stores/cart";
+import "@/components/cart/cart.css";
 
+/** Cart lines, subtotal, delivery fee and total; the shiba when empty. */
 export function CartSummary() {
   const { t, i18n } = useTranslation();
   const restaurant = useCartStore((s) => s.restaurant);
@@ -18,57 +19,60 @@ export function CartSummary() {
 
   if (items.length === 0) {
     return (
-      <p className="text-muted-foreground py-6 text-center">
-        {t("cart.empty")}
-      </p>
+      <div className="cartbox__empty">
+        <img src={imageUrl("brand/shiba.webp")} alt="" />
+        <p className="font-bold">{t("cart.empty")}</p>
+        <p className="text-ink-muted">{t("cart.emptyHint")}</p>
+      </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      {restaurant && <p className="font-semibold">{restaurant.name}</p>}
-      <ul className="flex flex-col gap-3">
+    <div>
+      {restaurant && (
+        <p className="cartbox__from">
+          {t("cart.from", { name: restaurant.name })}
+        </p>
+      )}
+      <ul className="cartbox__lines">
         {items.map((item) => (
-          <li key={item.key} className="flex items-start gap-3">
-            <div className="min-w-0 flex-1">
-              <p className="font-medium">
-                {item.quantity}× {item.name}
-              </p>
-              {item.comment && (
-                <p className="text-muted-foreground text-sm break-words">
-                  {item.comment}
-                </p>
-              )}
-            </div>
-            <span className="text-sm">
+          <li key={item.key} className="cartbox__line">
+            <span className="cartbox__q">{item.quantity}×</span>
+            <span className="cartbox__name">
+              {item.name}
+              {item.comment && <small>{item.comment}</small>}
+            </span>
+            <span className="num">
               {money(item.priceCents * item.quantity)}
             </span>
-            <Button
+            <button
               type="button"
-              variant="ghost"
-              size="icon"
-              className="size-8"
+              className="cartbox__remove"
               aria-label={t("cart.remove", { name: item.name })}
               onClick={() => removeItem(item.key)}
             >
-              <Trash2 className="size-4" />
-            </Button>
+              {t("cart.removeShort")}
+            </button>
           </li>
         ))}
       </ul>
-      <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t pt-3 text-sm">
-        <dt>{t("cart.subtotal")}</dt>
-        <dd>{money(selectSubtotalCents(state))}</dd>
-        <dt>{t("cart.deliveryFee")}</dt>
-        <dd>
-          {restaurant?.deliveryFeeCents
-            ? money(restaurant.deliveryFeeCents)
-            : t("restaurants.freeDelivery")}
-        </dd>
-        <dt className="text-base font-bold">{t("cart.total")}</dt>
-        <dd className="text-base font-bold">
-          {money(selectTotalCents(state))}
-        </dd>
+      <dl className="m-0">
+        <div className="cartbox__sum">
+          <dt>{t("cart.subtotal")}</dt>
+          <dd className="num">{money(selectSubtotalCents(state))}</dd>
+        </div>
+        <div className="cartbox__sum">
+          <dt>{t("cart.deliveryFee")}</dt>
+          <dd className="num">
+            {restaurant?.deliveryFeeCents
+              ? money(restaurant.deliveryFeeCents)
+              : t("restaurants.freeDelivery")}
+          </dd>
+        </div>
+        <div className="cartbox__total">
+          <dt>{t("cart.total")}</dt>
+          <dd className="num">{money(selectTotalCents(state))}</dd>
+        </div>
       </dl>
     </div>
   );

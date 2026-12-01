@@ -271,7 +271,10 @@ describe("landing page", () => {
       (query: string) =>
         ({
           matches: query.includes("prefers-reduced-motion"),
-        }) as MediaQueryList,
+          // The header's cart sheet subscribes to its own query.
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
     );
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderLanding();
