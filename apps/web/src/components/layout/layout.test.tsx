@@ -151,6 +151,11 @@ describe("mobile menu", () => {
       expect(dialog).toContainElement(document.activeElement as HTMLElement);
     }
 
+    // The language switch is in the sheet too (the header hides it on small phones).
+    expect(
+      within(dialog).getByRole("group", { name: "Language" }),
+    ).toBeInTheDocument();
+
     await user.click(within(nav).getByRole("link", { name: "My orders" }));
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
@@ -160,14 +165,25 @@ describe("mobile menu", () => {
     ).toBeInTheDocument();
   });
 
-  it("adds How it works on the landing and follows the language", async () => {
+  it("adds How it works on the landing and switches the language from the sheet", async () => {
     const user = userEvent.setup();
     renderApp("/");
     const h = await header();
 
-    await user.click(h.getByRole("button", { name: "PT" }));
+    await user.click(h.getByRole("button", { name: "Open menu" }));
+    let dialog = await screen.findByRole("dialog", { name: "Menu" });
+    await user.click(within(dialog).getByRole("button", { name: "PT" }));
+    expect(within(dialog).getByRole("button", { name: "PT" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+
     await user.click(h.getByRole("button", { name: "Abrir menu" }));
-    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    dialog = await screen.findByRole("dialog", { name: "Menu" });
     expect(
       within(dialog)
         .getAllByRole("link")

@@ -3,20 +3,17 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CartSheet } from "@/components/cart/cart-sheet";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import { MobileMenu } from "@/components/layout/mobile-menu";
-import { LANGUAGES, type Language } from "@/i18n";
 import { imageUrl } from "@/lib/image";
 import { useCartStore } from "@/stores/cart";
 
-const LANGUAGE_LABELS: Record<Language, string> = { en: "EN", "pt-BR": "PT" };
-
 /**
  * Sticky header: logo, main nav (under 820px it moves into the burger menu),
- * language and cart pills.
+ * language and cart pills (under 440px the language lives only in the menu).
  */
 export function Header() {
-  const { t, i18n } = useTranslation();
-  const current = i18n.resolvedLanguage;
+  const { t } = useTranslation();
   const [cartOpen, setCartOpen] = useState(false);
   // "How it works" is a section of the landing, so it is linked only there.
   const isLanding = useRouterState({
@@ -49,18 +46,7 @@ export function Header() {
           <Link to="/panel">{t("header.forRestaurants")}</Link>
         </nav>
         <div className="hdr__tools">
-          <div className="lang" role="group" aria-label={t("header.language")}>
-            {LANGUAGES.map((lng) => (
-              <button
-                key={lng}
-                type="button"
-                aria-pressed={current === lng}
-                onClick={() => void i18n.changeLanguage(lng)}
-              >
-                {LANGUAGE_LABELS[lng]}
-              </button>
-            ))}
-          </div>
+          <LanguageSwitch className="hdr__lang" />
           <button
             type="button"
             className="cartpill"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import {
   Sheet,
   SheetClose,
@@ -14,8 +15,9 @@ import {
 /**
  * Phone navigation (canvas Mobile.dc.html `.burger`): a round button, shown
  * under 820px where `.hdr__nav` is hidden, opening a side sheet with the main
- * links. Radix traps focus inside the sheet and returns it to the button;
- * following a link closes the sheet.
+ * links and the language switch (hidden from the header under 440px). Radix
+ * traps focus inside the sheet and returns it to the button; following a link
+ * closes the sheet.
  */
 export function MobileMenu({ isLanding }: { isLanding: boolean }) {
   const { t } = useTranslation();
@@ -64,6 +66,7 @@ export function MobileMenu({ isLanding }: { isLanding: boolean }) {
             {t("header.forRestaurants")}
           </Link>
         </nav>
+        <LanguageSwitch className="menubox__lang" />
       </SheetContent>
     </Sheet>
   );

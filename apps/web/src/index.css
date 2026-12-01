@@ -315,6 +315,10 @@
     text-decoration: none;
     overflow-wrap: anywhere;
   }
+  .menubox__lang {
+    align-self: flex-start;
+    margin-top: var(--space-5);
+  }
   .menubox__nav a[aria-current="page"] {
     background: var(--peach);
     box-shadow: inset 4px 0 0 var(--shu);
@@ -341,7 +345,18 @@
       height: 40px;
     }
   }
-  @media (max-width: 480px) {
+  /* Logo + language + cart + burger stop fitting on one row here. */
+  @media (max-width: 440px) {
+    .hdr__lang {
+      display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .hdr__logo {
+      height: 32px;
+    }
+  }
+  @media (max-width: 500px) {
     .cartpill {
       padding: 0 var(--space-3);
     }
