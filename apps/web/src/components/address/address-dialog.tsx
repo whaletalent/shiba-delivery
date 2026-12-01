@@ -26,7 +26,7 @@ export function AddressDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-dvh overflow-y-auto sm:max-w-lg">
-        <DialogHeader>
+        <DialogHeader className="pr-12 text-left">
           <DialogTitle>{t("address.title")}</DialogTitle>
           <DialogDescription className="sr-only">
             {t("address.description")}
