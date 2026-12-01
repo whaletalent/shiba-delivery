@@ -99,6 +99,14 @@ describe("restaurant page", () => {
     expect(screen.getByText("Tasty!")).toBeInTheDocument();
   });
 
+  it("names each dish card 'Add {dish}' and describes it with its description and price", async () => {
+    useRestaurants(detail(1));
+    renderAt("/restaurants/1");
+
+    const card = await screen.findByRole("button", { name: "Add Margherita" });
+    expect(card).toHaveAccessibleDescription("Tomato and basil R$25.00");
+  });
+
   it("opens the dialog from a product card and closes by clearing the URL", async () => {
     const user = userEvent.setup();
     useRestaurants(detail(1));
