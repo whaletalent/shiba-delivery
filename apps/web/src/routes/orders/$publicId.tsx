@@ -18,8 +18,16 @@ export const Route = createFileRoute("/orders/$publicId")({
       () => undefined,
       () => undefined,
     ),
-  pendingComponent: OrderSkeleton,
-  component: OrderPage,
+  pendingComponent: () => (
+    <div className="wrap py-6">
+      <OrderSkeleton />
+    </div>
+  ),
+  component: () => (
+    <div className="wrap py-6">
+      <OrderPage />
+    </div>
+  ),
 });
 
 function OrderSkeleton() {

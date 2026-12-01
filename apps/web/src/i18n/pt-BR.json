@@ -1,9 +1,12 @@
 {
   "header": {
     "home": "Início do Shiba Delivery",
+    "mainNav": "Principal",
+    "restaurants": "Restaurantes",
     "myOrders": "Meus pedidos",
-    "panel": "Painel",
+    "forRestaurants": "Para restaurantes",
     "language": "Idioma",
+    "cartLabel": "Carrinho",
     "cart_one": "Carrinho ({{count}} item)",
     "cart_other": "Carrinho ({{count}} itens)"
   },
@@ -17,7 +20,18 @@
     "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
   },
   "demoNotice": {
-    "message": "Isto é uma demonstração. Não informe dados pessoais reais."
+    "message": "Projeto de demonstração: pedidos e avaliações são apagados após 48 horas. Não informe dados pessoais reais."
+  },
+  "footer": {
+    "tagline": "Comida de cozinhas de bairro em São Paulo e no Rio de Janeiro, entregue por um shiba.",
+    "order": "Pedir",
+    "kitchens": "Cozinhas",
+    "restaurantPanel": "Painel do restaurante",
+    "source": "Código no GitHub",
+    "language": "Idioma",
+    "english": "English",
+    "portuguese": "Português (Brasil)",
+    "copyright": "© {{year}} Shiba Delivery"
   },
   "address": {
     "title": "Onde devemos entregar?",

@@ -63,70 +63,76 @@ function RestaurantsPage() {
   });
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">
-          {cityName
-            ? t("restaurants.titleIn", { city: cityName })
-            : t("restaurants.title")}
-        </h1>
-        <Button variant="outline" size="sm" onClick={() => setDialogOpen(true)}>
-          {t("restaurants.change")}
-        </Button>
-      </div>
-      <SearchBox
-        value={q ?? ""}
-        onChange={(value) =>
-          void navigate({
-            search: (prev) => ({ ...prev, q: value || undefined }),
-            replace: true,
-          })
-        }
-      />
-      <CategoryCarousel
-        active={category}
-        onSelect={(slug) =>
-          void navigate({ search: (prev) => ({ ...prev, category: slug }) })
-        }
-      />
-      {restaurants.isPending ? (
-        <ListSkeleton />
-      ) : !restaurants.data ? (
-        <QueryError onRetry={() => void restaurants.refetch()} />
-      ) : restaurants.data.length === 0 ? (
-        <p className="text-muted-foreground py-10 text-center">
-          {t("restaurants.empty")}{" "}
-          <Link
-            to="/restaurants"
-            search={{ city: "sao paulo" }}
-            className="text-brand font-medium underline"
+    <div className="wrap py-6">
+      <div className="flex flex-col gap-5">
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold">
+            {cityName
+              ? t("restaurants.titleIn", { city: cityName })
+              : t("restaurants.title")}
+          </h1>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setDialogOpen(true)}
           >
-            São Paulo
-          </Link>
-        </p>
-      ) : (
-        <div
-          data-testid="restaurant-list"
-          aria-busy={restaurants.isPlaceholderData || undefined}
-          className={cn(
-            "grid gap-3 transition-opacity sm:grid-cols-2",
-            restaurants.isPlaceholderData && "opacity-60",
-          )}
-        >
-          {restaurants.data.map((r) => (
-            <RestaurantCard key={r.id} restaurant={r} />
-          ))}
+            {t("restaurants.change")}
+          </Button>
         </div>
-      )}
-      <AddressDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSaved={(address) =>
-          void navigate({
-            search: (prev) => ({ ...prev, city: toCityKey(address.city) }),
-          })
-        }
-      />
+        <SearchBox
+          value={q ?? ""}
+          onChange={(value) =>
+            void navigate({
+              search: (prev) => ({ ...prev, q: value || undefined }),
+              replace: true,
+            })
+          }
+        />
+        <CategoryCarousel
+          active={category}
+          onSelect={(slug) =>
+            void navigate({ search: (prev) => ({ ...prev, category: slug }) })
+          }
+        />
+        {restaurants.isPending ? (
+          <ListSkeleton />
+        ) : !restaurants.data ? (
+          <QueryError onRetry={() => void restaurants.refetch()} />
+        ) : restaurants.data.length === 0 ? (
+          <p className="text-muted-foreground py-10 text-center">
+            {t("restaurants.empty")}{" "}
+            <Link
+              to="/restaurants"
+              search={{ city: "sao paulo" }}
+              className="text-brand font-medium underline"
+            >
+              São Paulo
+            </Link>
+          </p>
+        ) : (
+          <div
+            data-testid="restaurant-list"
+            aria-busy={restaurants.isPlaceholderData || undefined}
+            className={cn(
+              "grid gap-3 transition-opacity sm:grid-cols-2",
+              restaurants.isPlaceholderData && "opacity-60",
+            )}
+          >
+            {restaurants.data.map((r) => (
+              <RestaurantCard key={r.id} restaurant={r} />
+            ))}
+          </div>
+        )}
+        <AddressDialog
+          open={dialogOpen}
+          onOpenChange={setDialogOpen}
+          onSaved={(address) =>
+            void navigate({
+              search: (prev) => ({ ...prev, city: toCityKey(address.city) }),
+            })
+          }
+        />
+      </div>
     </div>
   );
 }

@@ -1,9 +1,12 @@
 {
   "header": {
     "home": "Shiba Delivery home",
+    "mainNav": "Main",
+    "restaurants": "Restaurants",
     "myOrders": "My orders",
-    "panel": "Panel",
+    "forRestaurants": "For restaurants",
     "language": "Language",
+    "cartLabel": "Cart",
     "cart_one": "Cart ({{count}} item)",
     "cart_other": "Cart ({{count}} items)"
   },
@@ -17,7 +20,18 @@
     "message": "Waking up the demo server… (free hosting, up to a minute)"
   },
   "demoNotice": {
-    "message": "This is a demo. Do not enter real personal data."
+    "message": "Demo project: orders and reviews are deleted after 48 hours. Don't enter real personal data."
+  },
+  "footer": {
+    "tagline": "Food from neighbourhood kitchens in São Paulo and Rio de Janeiro, delivered by a shiba.",
+    "order": "Order",
+    "kitchens": "Kitchens",
+    "restaurantPanel": "Restaurant panel",
+    "source": "Source on GitHub",
+    "language": "Language",
+    "english": "English",
+    "portuguese": "Português (Brasil)",
+    "copyright": "© {{year}} Shiba Delivery"
   },
   "address": {
     "title": "Where should we deliver?",

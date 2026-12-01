@@ -18,8 +18,16 @@ export const Route = createFileRoute("/panel/$restaurantId")({
       .ensureQueryData(panelOrdersQuery(id))
       .catch(() => undefined);
   },
-  pendingComponent: PanelSkeleton,
-  component: PanelRestaurantPage,
+  pendingComponent: () => (
+    <div className="wrap py-6">
+      <PanelSkeleton />
+    </div>
+  ),
+  component: () => (
+    <div className="wrap py-6">
+      <PanelRestaurantPage />
+    </div>
+  ),
 });
 
 function PanelSkeleton() {

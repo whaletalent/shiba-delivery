@@ -26,8 +26,16 @@ export const Route = createFileRoute("/restaurants/$restaurantId")({
       .ensureQueryData(restaurantQuery(id))
       .catch(() => undefined);
   },
-  pendingComponent: RestaurantSkeleton,
-  component: RestaurantPage,
+  pendingComponent: () => (
+    <div className="wrap py-6">
+      <RestaurantSkeleton />
+    </div>
+  ),
+  component: () => (
+    <div className="wrap py-6">
+      <RestaurantPage />
+    </div>
+  ),
 });
 
 function RestaurantSkeleton() {

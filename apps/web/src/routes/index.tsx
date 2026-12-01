@@ -16,7 +16,7 @@ function HomePage() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="mx-auto flex max-w-xl flex-col items-center gap-5 py-10 text-center sm:py-16">
+    <section className="wrap flex max-w-xl flex-col items-center gap-5 py-10 text-center sm:py-16">
       <img
         src={imageUrl("brand/logo.webp")}
         alt="Shiba Delivery"

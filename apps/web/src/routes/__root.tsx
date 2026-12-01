@@ -1,6 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { DemoNotice } from "@/components/layout/demo-notice";
+import {
+  createRootRouteWithContext,
+  Outlet,
+  useRouterState,
+} from "@tanstack/react-router";
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WakeUpBanner } from "@/components/layout/wake-up-banner";
 import { Toaster } from "@/components/ui/sonner";
@@ -11,17 +15,19 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
 });
 
+/** Full-width shell: each route sets its own width (usually `.wrap`). */
 function RootLayout() {
+  const isLanding = useRouterState({
+    select: (s) => s.matches.some((m) => m.routeId === "/"),
+  });
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <WakeUpBanner />
       <Header />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+      <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t px-4 py-4">
-        <DemoNotice />
-      </footer>
+      <Footer variant={isLanding ? "full" : "base"} />
       <Toaster />
     </div>
   );

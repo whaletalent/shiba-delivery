@@ -15,9 +15,11 @@ export const Route = createFileRoute("/checkout")({
 function CheckoutPage() {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-5">
-      <h1 className="text-2xl font-bold">{t("checkout.title")}</h1>
-      <CheckoutForm />
+    <div className="wrap py-6">
+      <div className="mx-auto flex max-w-xl flex-col gap-5">
+        <h1 className="text-2xl font-bold">{t("checkout.title")}</h1>
+        <CheckoutForm />
+      </div>
     </div>
   );
 }
