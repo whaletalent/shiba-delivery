@@ -72,7 +72,9 @@ test("customer orders, restaurant delivers, customer reviews", async ({
   await page.getByRole("radio", { name: "5 stars" }).locator("..").click();
   await page.getByLabel("Comment (optional)").fill("Muito bom");
   await page.getByRole("button", { name: "Submit review" }).click();
-  await expect(page.getByText("Your review")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Thanks for your review" }),
+  ).toBeVisible();
 
   await page.goto(restaurantUrl);
   const review = page
