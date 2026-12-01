@@ -117,6 +117,9 @@
     .chip:focus-visible {
       outline-offset: -2px;
     }
+    .chip[aria-pressed="true"]:focus-visible {
+      outline-color: var(--focus-on-dark);
+    }
     .chip[aria-pressed="true"] {
       background: var(--shu);
       border-color: var(--shu);

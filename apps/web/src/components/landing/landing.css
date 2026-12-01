@@ -8,6 +8,7 @@
   .landing {
     /* hero */
     .hero {
+      --focus: var(--focus-on-dark);
       --word: clamp(110px, 21vw, 320px);
       position: relative;
       overflow: hidden;
@@ -184,6 +185,7 @@
       animation: fadeUp 800ms var(--ease-out) 600ms both;
     }
     .finder {
+      --focus: var(--focus-on-light);
       background: var(--surface-raised);
       color: var(--ink);
       border: 2px solid var(--surface-raised);
@@ -460,6 +462,7 @@
 
     /* moment: live order */
     .live {
+      --focus: var(--focus-on-dark);
       background: var(--wine);
       color: var(--peach);
     }
@@ -571,6 +574,7 @@
       transform: scale(0.97);
     }
     .ticket {
+      --focus: var(--focus-on-light);
       background: var(--peach);
       color: var(--wine);
       border-radius: var(--radius-lg);
@@ -624,6 +628,7 @@
 
     /* panel teaser */
     .kitchen {
+      --focus: var(--focus-on-dark);
       background: var(--nori);
       color: var(--peach);
     }
@@ -670,6 +675,7 @@
 
     /* close */
     .close {
+      --focus: var(--focus-on-dark);
       background: var(--shu);
       color: var(--on-shu);
       position: relative;

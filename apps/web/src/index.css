@@ -32,7 +32,10 @@
   --ramune-ink: #1c6e75;
   --rosewood: #bf8478;
   --wine: #3d0020;
-  --focus: #5f4587;
+  --focus-on-light: #5f4587;
+  /* Peach ring on wine, shu, nori and indigo grounds (violet falls below 3:1 there). */
+  --focus-on-dark: var(--peach);
+  --focus: var(--focus-on-light);
   --font-display:
     "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Arial Black", sans-serif;
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
@@ -237,6 +240,9 @@
   .lang button:focus-visible {
     outline-offset: -4px;
   }
+  .lang button[aria-pressed="true"]:focus-visible {
+    outline-color: var(--focus-on-dark);
+  }
   .cartpill {
     display: inline-flex;
     align-items: center;
@@ -356,6 +362,7 @@
 
   /* footer */
   .ftr {
+    --focus: var(--focus-on-dark);
     background: var(--wine);
     color: var(--peach);
     padding-top: var(--space-8);

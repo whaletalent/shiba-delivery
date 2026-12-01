@@ -160,6 +160,7 @@
 
     /* review card on wine */
     .review {
+      --focus: var(--focus-on-dark);
       background: var(--wine);
       color: var(--peach);
       border-radius: var(--radius-lg);
@@ -207,7 +208,7 @@
       transform: scale(0.88);
     }
     .star:has(:focus-visible) {
-      outline: 2px solid var(--peach);
+      outline: 2px solid var(--focus-on-dark);
       outline-offset: 2px;
     }
     .star svg {
@@ -235,7 +236,7 @@
       color: #c896a6;
     }
     .review textarea:focus-visible {
-      outline: 2px solid var(--peach);
+      outline: 2px solid var(--focus-on-dark);
       outline-offset: 2px;
       border-color: var(--peach);
     }

@@ -30,6 +30,7 @@
     width: 200px;
   }
   .state--404 {
+    --focus: var(--focus-on-dark);
     margin: var(--space-6) 0 var(--space-9);
     background: var(--shu);
     color: var(--on-shu);
@@ -47,6 +48,7 @@
   }
 
   .state--server {
+    --focus: var(--focus-on-dark);
     margin: var(--space-6) 0;
     background: var(--wine);
     color: var(--peach);
