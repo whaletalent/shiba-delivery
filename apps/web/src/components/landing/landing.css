@@ -856,13 +856,13 @@
     rotate: 0deg;
   }
   86% {
-    rotate: -9deg;
+    rotate: -6deg;
   }
   90% {
-    rotate: 4deg;
+    rotate: 3deg;
   }
   94% {
-    rotate: -2deg;
+    rotate: -1deg;
   }
 }
 @keyframes shb-pant {
