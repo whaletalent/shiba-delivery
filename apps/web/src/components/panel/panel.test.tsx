@@ -67,6 +67,15 @@ function renderPanel(path = "/panel/3") {
   return router;
 }
 
+/** The band keeps the picker (on the route's restaurant) and the exit link. */
+function expectBarControls(id: string) {
+  expect(screen.getByRole("combobox", { name: "Showing" })).toHaveValue(id);
+  expect(screen.getByRole("link", { name: "Exit panel" })).toHaveAttribute(
+    "href",
+    "/panel",
+  );
+}
+
 const column = (name: string) =>
   screen.getByRole("region", { name: new RegExp(`^${name}`) });
 
@@ -272,6 +281,23 @@ describe("restaurant panel", () => {
     );
   });
 
+  it("keeps the picker and exit link while the board loads", async () => {
+    server.use(
+      http.get(`${API_URL}/panel/restaurants/3/orders`, async () => {
+        await delay("infinite");
+        return HttpResponse.json(board());
+      }),
+    );
+    renderPanel();
+    await screen.findByRole("combobox", { name: "Showing" });
+    expectBarControls("3");
+    await waitFor(() =>
+      expect(
+        screen.getByRole("option", { name: "Los Sombreros" }),
+      ).toBeInTheDocument(),
+    );
+  });
+
   it("shows the 404 box for an unknown restaurant", async () => {
     server.use(
       http.get(`${API_URL}/panel/restaurants/3/orders`, () =>
@@ -288,6 +314,7 @@ describe("restaurant panel", () => {
         name: "Restaurant not found",
       }),
     ).toBeInTheDocument();
+    expectBarControls("3");
     expect(
       screen.getByRole("link", { name: "Back to panels" }),
     ).toHaveAttribute("href", "/panel");
@@ -304,6 +331,7 @@ describe("restaurant panel", () => {
     );
     renderPanel();
     const alert = await screen.findByRole("alert");
+    expectBarControls("3");
     expect(
       within(alert).getByText("Something went wrong."),
     ).toBeInTheDocument();

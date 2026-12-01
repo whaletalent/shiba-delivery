@@ -46,13 +46,13 @@
     background: var(--surface-alt);
   }
 
-  .state--error {
+  .state--server {
     margin: var(--space-6) 0;
     background: var(--wine);
     color: var(--peach);
     min-height: 0;
   }
-  .state--error p {
+  .state--server > p:not(.wake) {
     color: #e6b8c2;
   }
 
@@ -76,14 +76,8 @@
     animation-delay: 0.3s;
   }
 
-  /* wake-up banner: wine strip holding the peach pill */
-  .wakebar {
-    display: flex;
-    justify-content: center;
-    padding: var(--space-2) var(--space-4);
-    background: var(--wine);
-  }
-  .wake {
+  /* peach status pill of the wake-up box */
+  .state .wake {
     display: inline-flex;
     gap: var(--space-3);
     align-items: center;
@@ -91,6 +85,7 @@
     border-radius: var(--radius-pill);
     background: var(--peach);
     color: var(--wine);
+    margin: 0;
     font: 700 15px/1.3 var(--font-sans);
     overflow-wrap: anywhere;
   }

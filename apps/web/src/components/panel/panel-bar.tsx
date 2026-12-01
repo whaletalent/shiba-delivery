@@ -4,11 +4,13 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { restaurantsQuery } from "@/api/queries";
 
-type Current = { id: number; name: string };
+/** The board's restaurant: id from the route, name once the board loaded. */
+type Current = { id: number; name?: string };
 
 /**
  * Band under the global header (the canvas panel's own top bar): title and,
- * on a restaurant's board, the restaurant picker and the exit link.
+ * on a restaurant's board, the restaurant picker and the exit link (kept
+ * while the board loads, fails or is not found).
  */
 export function PanelBar({ current }: { current?: Current }) {
   const { t } = useTranslation();
@@ -31,9 +33,7 @@ function RestaurantPicker({ current }: { current: Current }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const query = useQuery(restaurantsQuery({}));
-  const options = query.data?.some((r) => r.id === current.id)
-    ? query.data
-    : [current, ...(query.data ?? [])];
+  const listed = query.data?.some((r) => r.id === current.id) ?? false;
 
   return (
     <>
@@ -41,7 +41,7 @@ function RestaurantPicker({ current }: { current: Current }) {
       <span className="pick">
         <select
           id="panel-pick"
-          value={current.id}
+          value={String(current.id)}
           onChange={(e) =>
             void navigate({
               to: "/panel/$restaurantId",
@@ -49,7 +49,13 @@ function RestaurantPicker({ current }: { current: Current }) {
             })
           }
         >
-          {options.map((r) => (
+          {!listed && (
+            // Placeholder until the list loads, or for an unknown id.
+            <option value={String(current.id)} disabled hidden>
+              {current.name ?? t("panel.choose")}
+            </option>
+          )}
+          {query.data?.map((r) => (
             <option key={r.id} value={r.id}>
               {r.name}
             </option>

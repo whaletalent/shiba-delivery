@@ -42,7 +42,10 @@ function MyOrdersPage() {
           </ul>
         )}
         <aside className="hint" aria-labelledby="my-orders-saved">
-          <img src={imageUrl("brand/shiba.webp")} alt="" />
+          {/* The empty state already shows the shiba; show it once. */}
+          {orders.length > 0 && (
+            <img src={imageUrl("brand/shiba.webp")} alt="" />
+          )}
           <h2 id="my-orders-saved">{t("order.savedTitle")}</h2>
           <p>{t("order.savedBody")}</p>
           <Link

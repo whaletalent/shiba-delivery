@@ -89,7 +89,9 @@
     }
   },
   "wakeUp": {
-    "message": "Acordando o servidor da demo… (hospedagem gratuita, até um minuto)"
+    "message": "Acordando o servidor da demo…",
+    "title": "A hospedagem gratuita tira uma soneca",
+    "body": "Depois de 15 minutos sem uso a API dorme. A primeira requisição leva até um minuto; este aviso aparece após três segundos e some sozinho."
   },
   "demoNotice": {
     "message": "Projeto de demonstração: pedidos e avaliações são apagados após 48 horas. Não informe dados pessoais reais."
@@ -290,7 +292,8 @@
     "boardSubtitle": "Últimas 24 horas · atualiza a cada 5 segundos",
     "notFoundBody": "O link pode estar antigo, ou esta cozinha não está mais na demo.",
     "noKitchens": "Nenhuma cozinha ainda",
-    "noKitchensBody": "A demo está sem restaurantes agora. Volte daqui a pouco."
+    "noKitchensBody": "A demo está sem restaurantes agora. Volte daqui a pouco.",
+    "choose": "Escolha um restaurante"
   },
   "review": {
     "stars_one": "{{count}} estrela",

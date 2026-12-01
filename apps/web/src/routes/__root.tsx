@@ -47,9 +47,9 @@ function RootLayout() {
   });
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
-      <WakeUpBanner />
       <Header />
       <main className="flex-1">
+        <WakeUpBanner />
         <Outlet />
       </main>
       <Footer variant={isLanding ? "full" : "base"} />

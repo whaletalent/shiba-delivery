@@ -293,5 +293,9 @@ describe("my orders", () => {
     expect(
       screen.getByRole("link", { name: "Find a restaurant" }),
     ).toHaveAttribute("href", "/");
+    // One shiba: the empty box has it, the aside drops its own.
+    expect(
+      document.querySelectorAll('img[src$="brand/shiba.webp"]'),
+    ).toHaveLength(1);
   });
 });

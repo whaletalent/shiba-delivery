@@ -35,6 +35,38 @@ export function EmptyState({ title, body, action }: StateProps) {
   );
 }
 
+/**
+ * Wine box of the demo server states (canvas States.dc.html `.box--wake`):
+ * optional peach status pill, heading, explanation, optional action.
+ */
+export function ServerState({
+  pill,
+  title,
+  body,
+  action,
+  role,
+}: {
+  pill?: string;
+  title: string;
+  body: string;
+  action?: ReactNode;
+  role?: "alert";
+}) {
+  return (
+    <div role={role} className="state state--server">
+      {pill && (
+        <p role="status" className="wake">
+          <HoppingDots />
+          {pill}
+        </p>
+      )}
+      <h2>{title}</h2>
+      <p>{body}</p>
+      {action}
+    </div>
+  );
+}
+
 /** Three hopping dots; still under reduced motion (global rule). */
 export function HoppingDots() {
   return (

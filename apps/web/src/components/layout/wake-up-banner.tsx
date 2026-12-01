@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { HoppingDots } from "@/components/common/states";
+import { ServerState } from "@/components/common/states";
 
 export const WAKE_UP_DELAY_MS = 3000;
 
-/** Non-blocking notice shown while any request has been pending ≥ 3 s. */
+/**
+ * Non-blocking wine box (canvas `.box--wake`) shown at the top of the page
+ * while any request has been pending ≥ 3 s.
+ */
 export function WakeUpBanner() {
   const { t } = useTranslation();
   const pending = useIsFetching() + useIsMutating() > 0;
@@ -22,12 +25,14 @@ export function WakeUpBanner() {
 
   if (!pending || !slow) return null;
 
+  // Nothing to retry yet: the request is still pending, so no action.
   return (
-    <div className="wakebar">
-      <p role="status" className="wake m-0">
-        <HoppingDots />
-        {t("wakeUp.message")}
-      </p>
+    <div className="wrap">
+      <ServerState
+        pill={t("wakeUp.message")}
+        title={t("wakeUp.title")}
+        body={t("wakeUp.body")}
+      />
     </div>
   );
 }

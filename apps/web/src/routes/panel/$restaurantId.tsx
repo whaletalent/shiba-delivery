@@ -24,16 +24,21 @@ export const Route = createFileRoute("/panel/$restaurantId")({
       .ensureQueryData(panelOrdersQuery(id))
       .catch(() => undefined);
   },
-  pendingComponent: () => (
+  pendingComponent: PanelPending,
+  component: PanelRestaurantPage,
+});
+
+function PanelPending() {
+  const id = parseRouteId(Route.useParams().restaurantId);
+  return (
     <div className="pn">
-      <PanelBar />
+      <PanelBar current={{ id }} />
       <div className="wrap pt-7">
         <PanelSkeleton />
       </div>
     </div>
-  ),
-  component: PanelRestaurantPage,
-});
+  );
+}
 
 function PanelSkeleton() {
   return (
@@ -79,7 +84,7 @@ function PanelRestaurantPage() {
 
   return (
     <div className="pn">
-      <PanelBar current={query.data?.restaurant} />
+      <PanelBar current={{ id, name: query.data?.restaurant.name }} />
       {id === 0 ? (
         <div className="wrap">
           <NotFound />

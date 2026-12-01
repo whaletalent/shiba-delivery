@@ -89,7 +89,9 @@
     }
   },
   "wakeUp": {
-    "message": "Waking up the demo server… (free hosting, up to a minute)"
+    "message": "Waking up the demo server…",
+    "title": "Free hosting takes a nap",
+    "body": "After 15 quiet minutes the API sleeps. The first request takes up to a minute; this box shows after three seconds and leaves on its own."
   },
   "demoNotice": {
     "message": "Demo project: orders and reviews are deleted after 48 hours. Don't enter real personal data."
@@ -290,7 +292,8 @@
     "boardSubtitle": "Last 24 hours · updates every 5 seconds",
     "notFoundBody": "The link may be old, or this kitchen is no longer in the demo.",
     "noKitchens": "No kitchens yet",
-    "noKitchensBody": "The demo has no restaurants right now. Come back in a moment."
+    "noKitchensBody": "The demo has no restaurants right now. Come back in a moment.",
+    "choose": "Choose a restaurant"
   },
   "review": {
     "stars_one": "{{count}} star",

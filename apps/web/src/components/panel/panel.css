@@ -60,6 +60,10 @@
       text-overflow: ellipsis;
       cursor: pointer;
     }
+    .pick select:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
     .pick svg {
       position: absolute;
       right: var(--space-3);
@@ -147,7 +151,8 @@
       padding: 0 var(--space-2);
       border-radius: 16px;
       background: var(--c);
-      color: var(--surface);
+      /* White on every status colour: shu 5.7:1, ramune-ink 5.9:1, plum 7:1, indigo 8.6:1. */
+      color: var(--surface-raised);
       font: 700 14px/1 var(--font-sans);
     }
     .cards {
