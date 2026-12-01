@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { routeTree } from "@/routeTree.gen";
 import { useAddressStore } from "@/stores/address";
+import { stubMatchMedia } from "@/test/media";
 import { API_URL, server } from "@/test/msw";
 
 const CITIES = [
@@ -267,15 +268,7 @@ describe("landing page", () => {
   });
 
   it("starts the live order paused under reduced motion", async () => {
-    vi.spyOn(window, "matchMedia").mockImplementation(
-      (query: string) =>
-        ({
-          matches: query.includes("prefers-reduced-motion"),
-          // The header's cart sheet subscribes to its own query.
-          addEventListener: () => {},
-          removeEventListener: () => {},
-        }) as unknown as MediaQueryList,
-    );
+    stubMatchMedia((query) => query.includes("prefers-reduced-motion"));
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderLanding();
     const progress = await screen.findByRole("list", {

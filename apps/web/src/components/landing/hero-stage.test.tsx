@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { stubMatchMedia } from "@/test/media";
 import { HeroStage } from "./hero-stage";
 
 let frames: Map<number, FrameRequestCallback>;
@@ -57,13 +58,10 @@ beforeEach(() => {
   vi.spyOn(window, "cancelAnimationFrame").mockImplementation((id) => {
     frames.delete(id);
   });
-  vi.spyOn(window, "matchMedia").mockImplementation(
-    (query: string) =>
-      ({
-        matches:
-          (media.coarse && query.includes("pointer: coarse")) ||
-          (media.reduce && query.includes("prefers-reduced-motion")),
-      }) as MediaQueryList,
+  stubMatchMedia(
+    (query) =>
+      (media.coarse && query.includes("pointer: coarse")) ||
+      (media.reduce && query.includes("prefers-reduced-motion")),
   );
 });
 

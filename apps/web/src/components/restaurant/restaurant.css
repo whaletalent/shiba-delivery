@@ -243,9 +243,16 @@
       overflow-wrap: anywhere;
     }
 
+    /*
+     * Sticky beside the menu and never taller than the viewport: the lines
+     * scroll (cart.css) while the totals and Checkout stay in view.
+     */
     .cart-aside {
       position: sticky;
       top: 104px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100dvh - 104px - var(--space-5));
     }
 
     /* not found */
@@ -269,6 +276,7 @@
       }
       .cart-aside {
         position: static;
+        max-height: none;
       }
       .reviews {
         grid-template-columns: repeat(2, minmax(0, 1fr));

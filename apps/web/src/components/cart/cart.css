@@ -100,6 +100,23 @@
     border-radius: var(--radius-lg);
     padding: var(--space-5);
   }
+  /* When the aside is height-capped, only the line list scrolls. */
+  .cartbox--aside .cartbox__body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .cartbox--aside .cartbox__lines {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for the focus ring of the Remove buttons inside the scroller. */
+    margin: 0 -6px;
+    padding: 0 6px 6px;
+  }
+  .cartbox--aside .cartbox__go {
+    flex: none;
+  }
   /* Grab handle of the bottom sheet (phones). */
   .cartbox__grab {
     width: 44px;

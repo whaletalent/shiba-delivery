@@ -28,7 +28,7 @@ export function CartSummary() {
   }
 
   return (
-    <div>
+    <div className="cartbox__body">
       {restaurant && (
         <p className="cartbox__from">
           {t("cart.from", { name: restaurant.name })}
