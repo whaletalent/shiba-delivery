@@ -111,6 +111,11 @@ async function main() {
   const page = await context.newPage();
 
   await page.goto("/");
+  // Landing hero: let the entrance animations settle first.
+  await page.getByRole("img", { name: /shiba inu/i }).waitFor();
+  await page.waitForTimeout(2500);
+  await save(page, "landing");
+
   await page.getByRole("button", { name: "Find restaurants" }).click();
   await setAddress(page, "São Paulo - SP");
   await page

@@ -10,7 +10,7 @@ A food delivery demo: pick a city, order from a restaurant, follow the order liv
 
 > The API runs on Render's free tier: it sleeps after about 15 minutes without traffic, and the first request can take up to a minute. The app shows a "waking up" banner while it starts.
 
-![Shiba Delivery's restaurant list for São Paulo: search box, cuisine filter and restaurant cards with arched photos and Open or Closed tags](docs/screenshots/restaurants.webp)
+![Shiba Delivery's landing page: a wine-red hero with the word SHIBA, an illustrated shiba inu in a red circle and illustrated dishes around it](docs/screenshots/landing.webp)
 
 ## What it is
 
@@ -18,19 +18,20 @@ Shiba Delivery started in 2019 as a Rails API with a small client. It was rebuil
 
 ## Features
 
-| Area                 | What it does                                                                                                                                 |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Customer flow**    | Choose a city and address, browse restaurants (search, cuisine filter, closed restaurants flagged), add dishes with a comment, check out.    |
-| **Cart**             | A cart that belongs to one restaurant, kept in the browser, with subtotal, delivery fee and total.                                           |
-| **Order status**     | A public link per order with a Received, Preparing, Out for delivery, Delivered timeline that refreshes on its own. "My orders" lists yours. |
-| **Restaurant panel** | A board of four columns per restaurant; move an order forward one step at a time. Conflicting moves are rejected and the board catches up.   |
-| **Reviews**          | Once an order is delivered the customer can rate it (1 to 5 stars) and comment; reviews show on the restaurant page.                         |
-| **EN / PT**          | English and Brazilian Portuguese; follows the browser language and has a switch in the header.                                               |
+| Area                 | What it does                                                                                                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Customer flow**    | Choose a city and address (São Paulo starts with a sample address), browse restaurants (search, cuisine filter, closed restaurants flagged), add dishes with a comment, check out. |
+| **Cart**             | A cart that belongs to one restaurant, kept in the browser, with subtotal, delivery fee and total.                                                                                 |
+| **Order status**     | A public link per order with a Received, Preparing, Out for delivery, Delivered timeline that refreshes on its own. "My orders" lists yours.                                       |
+| **Restaurant panel** | A board of four columns per restaurant; move an order forward one step at a time. Conflicting moves are rejected and the board catches up.                                         |
+| **Reviews**          | Once an order is delivered the customer can rate it (1 to 5 stars) and comment; reviews show on the restaurant page.                                                               |
+| **EN / PT**          | English and Brazilian Portuguese; follows the browser language and has a switch in the header.                                                                                     |
 
-|                                                                                                    |                                                                                 |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| ![A restaurant page with the cart sheet open](docs/screenshots/restaurant-cart.webp)               | ![The order timeline at the Preparing step](docs/screenshots/order-status.webp) |
-| ![The restaurant panel with orders in Preparing and Out for delivery](docs/screenshots/panel.webp) | ![The restaurant list on a phone](docs/screenshots/restaurants-mobile.webp)     |
+|                                                                                                                                         |                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![The restaurant list for São Paulo: search, cuisine chips and photo cards with Open or Closed tags](docs/screenshots/restaurants.webp) | ![A restaurant page with the cart sheet open](docs/screenshots/restaurant-cart.webp)               |
+| ![The order timeline at the Preparing step](docs/screenshots/order-status.webp)                                                         | ![The restaurant panel with orders in Preparing and Out for delivery](docs/screenshots/panel.webp) |
+| ![The restaurant list on a phone](docs/screenshots/restaurants-mobile.webp)                                                             |                                                                                                    |
 
 ## How it works
 
@@ -48,6 +49,7 @@ e2e/              Playwright end-to-end tests
 - **Server state.** TanStack Query holds API data through a set of query factories. The order page polls until the order is delivered, and the panel polls every 5 seconds, pausing while a move is in flight.
 - **Client state.** Zustand stores, persisted to `localStorage`: the address, the cart and the list of your orders.
 - **Forms** use TanStack Form with the shared Zod schemas; UI is Tailwind 4 with shadcn/ui components; text goes through i18next, with a test that keeps the English and Portuguese files in sync.
+- **Look and motion.** The design tokens (palette, Dela Gothic One and Zen Kaku Gothic New, spacing, easing) live as CSS variables and Tailwind theme entries in `apps/web/src/index.css`. The landing's shiba is built from stacked image layers whose ears, tongue and eyes follow the pointer; the crossing text ribbons are a dependency-free port of React Bits' TextLoop. Motion uses only transforms and opacity and stops under `prefers-reduced-motion`.
 
 **Data and hosting**
 
