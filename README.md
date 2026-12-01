@@ -10,7 +10,7 @@ A food delivery demo: pick a city, order from a restaurant, follow the order liv
 
 > The API runs on Render's free tier: it sleeps after about 15 minutes without traffic, and the first request can take up to a minute. The app shows a "waking up" banner while it starts.
 
-![Shiba Delivery's restaurant list for São Paulo: search box, cuisine carousel and six restaurant cards, one of them marked Closed](docs/screenshots/restaurants.webp)
+![Shiba Delivery's restaurant list for São Paulo: search box, cuisine filter and restaurant cards with arched photos and Open or Closed tags](docs/screenshots/restaurants.webp)
 
 ## What it is
 
@@ -20,7 +20,7 @@ Shiba Delivery started in 2019 as a Rails API with a small client. It was rebuil
 
 | Area                 | What it does                                                                                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Customer flow**    | Choose a city and address, browse restaurants (search, cuisine carousel, closed restaurants flagged), add dishes with a comment, check out.  |
+| **Customer flow**    | Choose a city and address, browse restaurants (search, cuisine filter, closed restaurants flagged), add dishes with a comment, check out.    |
 | **Cart**             | A cart that belongs to one restaurant, kept in the browser, with subtotal, delivery fee and total.                                           |
 | **Order status**     | A public link per order with a Received, Preparing, Out for delivery, Delivered timeline that refreshes on its own. "My orders" lists yours. |
 | **Restaurant panel** | A board of four columns per restaurant; move an order forward one step at a time. Conflicting moves are rejected and the board catches up.   |
