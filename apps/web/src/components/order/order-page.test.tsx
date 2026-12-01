@@ -162,14 +162,17 @@ describe("order page", () => {
     expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
-  it("shows not found for an unknown order", async () => {
+  it("shows not found for an unknown order and stops polling it", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    let calls = 0;
     server.use(
-      http.get(`${API_URL}/orders/nope`, () =>
-        HttpResponse.json(
+      http.get(`${API_URL}/orders/nope`, () => {
+        calls += 1;
+        return HttpResponse.json(
           { error: { code: "not_found", message: "Order not found" } },
           { status: 404 },
-        ),
-      ),
+        );
+      }),
     );
     renderAt("/orders/nope");
     expect(await screen.findByText("Order not found")).toBeInTheDocument();
@@ -177,6 +180,9 @@ describe("order page", () => {
       "href",
       "/",
     );
+    const after = calls;
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(calls).toBe(after);
   });
 });
 
@@ -212,7 +218,8 @@ describe("my orders", () => {
     );
   });
 
-  it("keeps a saved order whose details are gone", async () => {
+  it("keeps a saved order whose details are gone and stops polling it", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     let calls = 0;
     server.use(
       http.get(`${API_URL}/orders/old1`, () => {
@@ -238,6 +245,41 @@ describe("my orders", () => {
     await waitFor(() => expect(calls).toBe(1));
     expect(link).toHaveTextContent("Bravo!");
     expect(link).not.toHaveTextContent("R$");
+    await vi.advanceTimersByTimeAsync(120000);
+    expect(calls).toBe(1);
+  });
+
+  it("refreshes rows slowly and stops once delivered", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const statuses = ["preparing", "delivered"];
+    let calls = 0;
+    server.use(
+      http.get(`${API_URL}/orders/abc123`, () => {
+        const status = statuses[Math.min(calls, statuses.length - 1)];
+        calls += 1;
+        return HttpResponse.json({ ...baseOrder, status });
+      }),
+    );
+    useMyOrdersStore.setState({
+      orders: [
+        {
+          publicId: "abc123",
+          restaurantName: "Los Sombreros",
+          createdAt: "2026-11-30T12:00:00.000Z",
+        },
+      ],
+    });
+    renderAt("/orders");
+    const link = await screen.findByRole("link", { name: /Los Sombreros/ });
+    await waitFor(() => expect(link).toHaveTextContent("Preparing"));
+    // Slower than the order page: nothing new after 10 s.
+    await vi.advanceTimersByTimeAsync(10000);
+    expect(calls).toBe(1);
+    await vi.advanceTimersByTimeAsync(20000);
+    await waitFor(() => expect(link).toHaveTextContent("Delivered"));
+    expect(calls).toBe(2);
+    await vi.advanceTimersByTimeAsync(120000);
+    expect(calls).toBe(2);
   });
 
   it("shows an empty state", async () => {

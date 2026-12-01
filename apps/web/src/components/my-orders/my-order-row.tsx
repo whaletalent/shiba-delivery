@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { orderQuery } from "@/api/queries";
+import { orderQuery, SAVED_ORDER_POLL_MS } from "@/api/queries";
 import { Arch } from "@/components/common/arch";
 import { STATUS_COLOR } from "@/components/order/status";
 import { formatBRL } from "@/lib/format";
@@ -16,7 +16,9 @@ import type { MyOrder } from "@/stores/my-orders";
  */
 export function MyOrderRow({ saved }: { saved: MyOrder }) {
   const { t, i18n } = useTranslation();
-  const { data: order } = useQuery(orderQuery(saved.publicId));
+  const { data: order } = useQuery(
+    orderQuery(saved.publicId, SAVED_ORDER_POLL_MS),
+  );
   const date = new Intl.DateTimeFormat(i18n.language, {
     dateStyle: "medium",
     timeStyle: "short",
