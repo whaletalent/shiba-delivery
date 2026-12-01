@@ -30,13 +30,14 @@ function renderStage() {
   area.getBoundingClientRect = () =>
     ({ left: 0, top: 0, width: 200, height: 100 }) as DOMRect;
   const shiba = screen.getByRole("img", { name: /shiba inu/ });
-  const layer = (n: number) =>
-    shiba.querySelectorAll<HTMLElement>(":scope > .shb__l, .shb__dog")[n];
+  const layer = (name: string) =>
+    shiba.querySelector<HTMLElement>(`.shb__${name}`)!;
   return {
     ...view,
     area,
-    circle: () => layer(0).style.transform,
-    dog: () => layer(1).style.transform,
+    circle: () => layer("circle").style.transform,
+    body: () => layer("body").style.transform,
+    dog: () => layer("dog").style.transform,
     hint: () =>
       view.container.querySelector(".shb__hint")?.getAttribute("data-hidden"),
   };
@@ -83,7 +84,9 @@ describe("HeroStage pointer tracking", () => {
 
     flushFrames();
     expect(s.circle()).toBe("translate(-7.5px, -5px)");
-    expect(s.dog()).toBe("translate(4px, 2.5px) rotate(1.25deg)");
+    // the body wrapper follows the circle; the dog moves relative to it
+    expect(s.body()).toBe("translate(-7.5px, -5px)");
+    expect(s.dog()).toBe("translate(11.5px, 7.5px) rotate(1.25deg)");
     expect(s.hint()).toBe("true");
   });
 

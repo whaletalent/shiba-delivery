@@ -103,6 +103,15 @@
     .shb__tongue img {
       animation: shb-pant 420ms ease-in-out infinite alternate;
     }
+    /* The body mask (set inline) is the circle plus the head and paw areas. */
+    .shb__body {
+      mask-position: center;
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+    }
     /* The mask (set inline) is the two eye openings: irises never leave them. */
     .shb__eyes {
       mask-position: center;
