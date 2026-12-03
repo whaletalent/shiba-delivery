@@ -90,6 +90,28 @@ describe("order page", () => {
     expect(screen.getByText(/Brás/)).toBeInTheDocument();
   });
 
+  it.each([
+    ["received", "brand/shiba.webp"],
+    ["preparing", "illustrations/preparing.webp"],
+    ["out_for_delivery", "illustrations/deliver.webp"],
+    ["delivered", "illustrations/delivered.webp"],
+  ])("shows the %s shiba", async (status, image) => {
+    let calls = 0;
+    server.use(
+      http.get(`${API_URL}/orders/abc123`, () => {
+        calls += 1;
+        return HttpResponse.json({ ...baseOrder, status });
+      }),
+    );
+    renderAt("/orders/abc123");
+    await screen.findByRole("heading", { level: 1 });
+    // Let the refetch on mount finish so it can't reach the next test's handler.
+    await waitFor(() => expect(calls).toBe(2));
+    expect(
+      document.querySelector(".hero__mascot img")?.getAttribute("src"),
+    ).toMatch(new RegExp(`${image}$`));
+  });
+
   it("updates when polling returns a new status", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const statuses = ["preparing", "delivered"];
