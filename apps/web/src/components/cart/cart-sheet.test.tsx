@@ -101,6 +101,9 @@ describe("cart sheet", () => {
       within(sheet).getByText("Escolha um prato para começar um pedido."),
     ).toBeVisible();
     expect(
+      sheet.querySelector('img[src$="illustrations/empty-cart.webp"]'),
+    ).not.toBeNull();
+    expect(
       within(sheet).queryByRole("link", { name: "Finalizar pedido" }),
     ).not.toBeInTheDocument();
   });

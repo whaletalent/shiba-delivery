@@ -9,7 +9,8 @@ import {
 import "@/components/cart/cart.css";
 
 /**
- * Cart lines, subtotal, delivery fee and total; the shiba when empty.
+ * Cart lines, subtotal, delivery fee and total; the shiba and its empty box
+ * when empty.
  * `showFrom` adds the "From <restaurant>" line (off where a heading names it).
  */
 export function CartSummary({ showFrom = true }: { showFrom?: boolean }) {
@@ -22,7 +23,7 @@ export function CartSummary({ showFrom = true }: { showFrom?: boolean }) {
   if (items.length === 0) {
     return (
       <div className="cartbox__empty">
-        <img src={imageUrl("brand/shiba.webp")} alt="" />
+        <img src={imageUrl("illustrations/empty-cart.webp")} alt="" />
         <p className="font-bold">{t("cart.empty")}</p>
         <p className="text-ink-muted">{t("cart.emptyHint")}</p>
       </div>
