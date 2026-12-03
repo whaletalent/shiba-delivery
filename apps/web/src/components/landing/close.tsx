@@ -31,7 +31,7 @@ export function Close() {
             {t("home.close.cta")}
           </Link>
         </div>
-        <img src={imageUrl("illustrations/shiba-delivery.webp")} alt="" />
+        <img src={imageUrl("illustrations/deliver.webp")} alt="" />
       </div>
     </section>
   );
